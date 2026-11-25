@@ -1,0 +1,8 @@
+# Bỏ qua các tệp tạm của hệ điều hành và Excel
+Thumbs.db
+Desktop.ini
+.DS_Store
+~$*.xlsx
+~$*.xls
+*.tmp
+*.bak

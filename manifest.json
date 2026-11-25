@@ -1,0 +1,19 @@
+{
+  "name": "GIA PHẢ HỌ TRẦN VIỆT NAM — Hào Khí Đông A",
+  "short_name": "Gia Phả Họ Trần",
+  "description": "Website Gia Phả Số đa nền tảng (Offline-first / PWA) Đại Tộc Họ Trần Việt Nam & Chi Họ Trần Làng Nam — Khởi xướng & Số hóa: Trần Văn Thuần (Đời 23).",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1C0505",
+  "theme_color": "#4A0808",
+  "icons": [
+    {
+      "src": "assets/icon_seal.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

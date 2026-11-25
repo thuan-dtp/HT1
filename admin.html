@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Quản Trị Gia Phả — GIA PHẢ HỌ TRẦN VIỆT NAM</title>
+    <link rel="icon" type="image/svg+xml" href="assets/icon_seal.svg">
+    <meta name="theme-color" content="#4A0808">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        /* Chữ to, nút bấm lớn, rõ ràng, thân thiện để bà con nông dân & người cao tuổi dễ dàng tự thao tác */
+        .admin-easy-shell {
+            max-width: 1340px;
+            margin: 20px auto;
+            padding: 0 16px 48px;
+            width: 100%;
+            flex: 1;
+            font-size: 1.05rem;
+        }
+        .easy-login-box {
+            max-width: 540px;
+            margin: 34px auto;
+            background: var(--paper-card);
+            border: 3px solid var(--gold-primary);
+            border-radius: 18px;
+            padding: 32px 28px;
+            box-shadow: var(--shadow-gold);
+        }
+        .easy-label {
+            display: block;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--lacquer-primary);
+            margin-bottom: 6px;
+        }
+        body.candle-mode .easy-label { color: var(--gold-bright); }
+        .easy-input {
+            width: 100%;
+            min-height: 50px;
+            padding: 11px 14px;
+            font-size: 1.08rem;
+            font-weight: 600;
+            border: 2px solid var(--border-warm);
+            border-radius: 10px;
+            background: var(--paper-bg);
+            color: var(--text-dark);
+        }
+        .easy-input:focus {
+            outline: none;
+            border-color: var(--lacquer-secondary);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.28);
+        }
+        .easy-input[readonly], .easy-input:disabled {
+            background: #F3E8D2;
+            color: #4A0808;
+            border-color: var(--gold-primary);
+            cursor: not-allowed;
+        }
+        .pw-row {
+            display: flex;
+            gap: 8px;
+            align-items: stretch;
+        }
+        .btn-show-pw {
+            min-width: 118px;
+            padding: 0 14px;
+            border-radius: 10px;
+            border: 2px solid var(--gold-primary);
+            background: var(--paper-alt);
+            color: var(--lacquer-primary);
+            font-size: 0.96rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .btn-show-pw:hover {
+            background: var(--gold-primary);
+            color: #1C0505;
+        }
+        .btn-big-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 54px;
+            padding: 12px 24px;
+            border-radius: 12px;
+            border: 2px solid var(--gold-bright);
+            background: linear-gradient(135deg, var(--lacquer-primary), var(--lacquer-secondary));
+            color: var(--gold-pale) !important;
+            font-size: 1.12rem;
+            font-weight: 800;
+            cursor: pointer;
+            text-decoration: none !important;
+            box-shadow: 0 4px 14px rgba(74, 8, 8, 0.25);
+        }
+        .btn-big-primary:hover {
+            background: linear-gradient(135deg, var(--gold-primary), #B8860B);
+            color: #1C0505 !important;
+        }
+        .btn-big-gold {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 48px;
+            padding: 10px 18px;
+            border-radius: 10px;
+            border: 2px solid #FFF3B0;
+            background: linear-gradient(135deg, #C8961E, #D4AF37);
+            color: #1C0505 !important;
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            text-decoration: none !important;
+        }
+        .btn-big-blue {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 48px;
+            padding: 10px 18px;
+            border-radius: 10px;
+            border: 2px solid #93C5FD;
+            background: linear-gradient(135deg, #1D4ED8, #2563EB);
+            color: #FFFFFF !important;
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            text-decoration: none !important;
+            box-shadow: 0 4px 12px rgba(29, 78, 216, 0.3);
+        }
+        .btn-big-blue:hover {
+            background: linear-gradient(135deg, #1E40AF, #1D4ED8);
+            border-color: #DBEAFE;
+            color: #FFFFFF !important;
+            transform: translateY(-1px);
+        }
+        .btn-big-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 48px;
+            padding: 10px 16px;
+            border-radius: 10px;
+            border: 2px solid var(--gold-primary);
+            background: var(--paper-bg);
+            color: var(--lacquer-primary) !important;
+            font-size: 0.98rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none !important;
+        }
+        .btn-big-outline:hover {
+            background: var(--gold-primary);
+            color: #1C0505 !important;
+        }
+        .scope-banner {
+            background: linear-gradient(135deg, #FFFBEB, #FEF3C7);
+            border: 2px solid var(--gold-primary);
+            border-left: 7px solid var(--lacquer-primary);
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin-bottom: 18px;
+            color: #260B0B;
+            font-size: 1.04rem;
+            line-height: 1.55;
+        }
+        .easy-card {
+            background: var(--paper-card);
+            border: 2px solid var(--border-warm);
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: var(--shadow-soft);
+        }
+        .easy-card-title {
+            font-family: var(--font-royal);
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--lacquer-primary);
+            margin-bottom: 6px;
+        }
+        .easy-card-sub {
+            font-size: 0.96rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+        .permission-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.35fr;
+            gap: 20px;
+            align-items: start;
+        }
+        .easy-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.98rem;
+        }
+        .easy-table th, .easy-table td {
+            padding: 12px 10px;
+            border-bottom: 1.5px solid var(--border-warm);
+            text-align: left;
+            vertical-align: middle;
+        }
+        .easy-table th {
+            background: var(--paper-alt);
+            color: var(--lacquer-primary);
+            font-weight: 800;
+            font-size: 0.98rem;
+        }
+        .action-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 99px;
+            font-weight: 800;
+            font-size: 0.86rem;
+        }
+        .tag-add { background: #DCFCE7; color: #166534; border: 1px solid #22C55E; }
+        .tag-edit { background: #FEF3C7; color: #92400E; border: 1px solid #F59E0B; }
+        .tag-del { background: #FEE2E2; color: #991B1B; border: 1px solid #EF4444; }
+        .tag-perm { background: #DBEAFE; color: #1E40AF; border: 1px solid #3B82F6; }
+        .btn-row-action {
+            padding: 8px 13px;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1.5px solid var(--gold-primary);
+        }
+        @media (max-width: 900px) {
+            .permission-grid { grid-template-columns: 1fr; }
+            .easy-login-box { padding: 22px 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER QUẢN TRỊ SƠN SON THIẾP VÀNG -->
+    <header class="app-header">
+        <div class="header-top">
+            <div class="brand-section">
+                <div class="brand-seal"><span>陳</span></div>
+                <div class="brand-text">
+                    <h1>QUẢN TRỊ GIA PHẢ HỌ TRẦN VIỆT NAM</h1>
+                    <div class="brand-sub">Trang Cập Nhật Gia Phả Dễ Dùng • Phân Quyền Từng Chi &amp; Tự Động Đồng Bộ</div>
+                </div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <a href="index.html" class="util-btn" style="font-size:0.95rem; padding:9px 15px;">⬅️ Quay Về Xem Gia Phả</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-easy-shell">
+
+        <!-- ================= 1. MÀN HÌNH ĐĂNG NHẬP CHỮ TO, CỰC KỲ ĐƠN GIẢN ================= -->
+        <section id="admin-login-section">
+            <div class="easy-login-box">
+                <div class="text-center" style="margin-bottom: 18px;">
+                    <div style="font-size: 48px; line-height: 1;">🔐</div>
+                    <h2 style="font-family:var(--font-royal); font-size:1.5rem; color:var(--lacquer-primary); margin-top:8px;">
+                        ĐĂNG NHẬP QUẢN TRỊ GIA PHẢ
+                    </h2>
+                    <p style="font-size:0.98rem; color:var(--text-muted); margin-top:4px;">
+                        Bà con nhập <strong>Số điện thoại</strong> (hoặc Tên đăng nhập) và <strong>Mật khẩu</strong> đã được cấp rồi bấm nút Đăng nhập bên dưới:
+                    </p>
+                </div>
+
+                <form id="form-admin-login">
+                    <div class="form-group" style="margin-bottom: 16px;">
+                        <label class="easy-label" for="input-admin-username">1. Số điện thoại hoặc Tên đăng nhập (*):</label>
+                        <input type="text" id="input-admin-username" class="easy-input" placeholder="Ví dụ: 0977181611" required autofocus autocomplete="username">
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label class="easy-label" for="input-admin-password">2. Mật khẩu (*):</label>
+                        <div class="pw-row">
+                            <input type="password" id="input-admin-password" class="easy-input" maxlength="30" placeholder="Nhập mật khẩu vào đây..." required autocomplete="current-password">
+                            <button type="button" class="btn-show-pw" id="btn-toggle-login-pw">👁️ Hiện chữ</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-big-primary w-100">
+                        🔓 ĐĂNG NHẬP VÀO QUẢN TRỊ
+                    </button>
+                </form>
+
+                <div style="margin-top:18px; padding-top:14px; border-top:1px dashed var(--border-warm); text-align:center; font-size:0.96rem;">
+                    Nếu quên mật khẩu hoặc cần cấp quyền phụ trách Chi, vui lòng gọi / nhắn Zalo cho<br>
+                    <strong>Tổng Quản Trị Trần Văn Thuần: <a href="tel:0977181611" style="color:var(--cinnabar-bright); font-size:1.08rem;">0977.181.611</a></strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 2. BẢNG ĐIỀU KHIỂN SAU KHI ĐĂNG NHẬP ================= -->
+        <section id="admin-dashboard-section" style="display:none;">
+
+            <!-- THANH CHÀO MỪNG & NÚT CHỨC NĂNG CHỮ TO -->
+            <div class="easy-card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
+                <div>
+                    <div style="font-size:0.92rem; color:var(--text-muted);">Người đang đăng nhập:</div>
+                    <div id="admin-session-name" style="font-family:var(--font-royal); font-size:1.32rem; font-weight:800; color:var(--lacquer-primary);">
+                        Trần Văn Thuần (Tổng Quản Trị)
+                    </div>
+                </div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <button type="button" class="btn-big-blue" id="btn-open-github-sync" title="Đồng bộ dữ liệu gia phả lên Website chung GitHub HT1">
+                        ☁️ Đồng Bộ Lên Web Chung (GitHub HT1)
+                    </button>
+                    <button type="button" class="btn-big-gold" id="btn-export-data-js" title="Tải tệp data_gia_pha.js về máy tính/điện thoại để sao lưu dữ liệu gốc">
+                        📦 Tải tệp data_gia_pha.js (Sao lưu)
+                    </button>
+                    <button type="button" class="btn-big-outline" id="btn-open-change-pw">🔑 Đổi mật khẩu</button>
+                    <button type="button" class="btn-big-outline" id="btn-export-excel">📊 Xuất Excel</button>
+                    <label class="btn-big-outline" id="wrap-import-excel" style="cursor:pointer;">
+                        📥 Nhập Excel
+                        <input type="file" id="input-import-excel" accept=".xlsx,.xls" style="display:none;">
+                    </label>
+                    <button type="button" class="btn-big-outline" id="btn-reset-default">♻️ Khôi phục gốc</button>
+                    <button type="button" class="btn-big-outline" id="btn-admin-logout" style="border-color:var(--danger-red); color:var(--danger-red) !important;">🚪 Đăng xuất</button>
+                </div>
+            </div>
+
+            <!-- HỘP THÔNG BÁO PHẠM VI QUYỀN HẠN RÕ RÀNG CHO BÀ CON -->
+            <div id="admin-scope-banner" class="scope-banner"></div>
+
+            <!-- THỐNG KÊ NHANH -->
+            <div class="admin-stats-grid">
+                <div class="stat-card">
+                    <div class="stat-num" id="stat-total">0</div>
+                    <div class="stat-label" id="stat-total-label" style="font-size:0.92rem;">Thành viên đang quản lý</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num" id="stat-gens">24</div>
+                    <div class="stat-label" style="font-size:0.92rem;">Số Đời trong phả hệ</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num" id="stat-links">0</div>
+                    <div class="stat-label" style="font-size:0.92rem;">Kết nối Cha – Con</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num" id="stat-alive">0</div>
+                    <div class="stat-label" style="font-size:0.92rem;">Đang còn sống</div>
+                </div>
+            </div>
+
+            <!-- ================= BIỂU MẪU THÊM / SỬA THÀNH VIÊN (ĐƠN GIẢN, CHỮ TO) ================= -->
+            <div class="easy-card" id="member-form-card">
+                <div class="easy-card-title" id="form-mode-title">➕ THÊM NGƯỜI MỚI VÀO GIA PHẢ</div>
+                <div class="easy-card-sub">
+                    💡 <strong>Hướng dẫn nhanh:</strong> Bà con chỉ cần nhập <strong>Họ tên</strong> và chọn <strong>Con của ai (Cha/Mẹ)</strong>, máy sẽ tự tính số Đời và tự đồng bộ ngay sang trang Gia Phả chính!
+                </div>
+
+                <form id="member-form">
+                    <input type="hidden" id="m-id">
+                    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px;">
+                        <div>
+                            <label class="easy-label" for="m-ho-ten">1. Họ và Tên đầy đủ (*):</label>
+                            <input type="text" id="m-ho-ten" class="easy-input" required placeholder="Ví dụ: Trần Văn An">
+                        </div>
+
+                        <div>
+                            <label class="easy-label" for="m-parent-id">2. Con của ai (Chọn Cha hoặc Mẹ):</label>
+                            <select id="m-parent-id" class="easy-input"></select>
+                        </div>
+
+                        <div>
+                            <label class="easy-label" for="m-gioi-tinh">3. Giới tính:</label>
+                            <select id="m-gioi-tinh" class="easy-input">
+                                <option value="Nam">👨 Nam (Con trai)</option>
+                                <option value="Nữ">👩 Nữ (Con gái)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="easy-label" for="m-chi-nhanh">4. Thuộc Chi / Nhánh nào (*):</label>
+                            <select id="m-chi-nhanh" class="easy-input"></select>
+                        </div>
+
+                        <div>
+                            <label class="easy-label" for="m-doi-thu">5. Đời thứ mấy (*):</label>
+                            <input type="number" id="m-doi-thu" class="easy-input" min="1" max="40" value="24" required>
+                        </div>
+
+                        <div>
+                            <label class="easy-label" for="m-thu-tu">6. Con thứ mấy trong nhà (1 = Con cả):</label>
+                            <input type="number" id="m-thu-tu" class="easy-input" min="1" max="30" value="1">
+                        </div>
+
+                        <div>
+                            <label class="easy-label" for="m-ten-hieu">7. Thứ bậc / Tên thường gọi:</label>
+                            <input type="text" id="m-ten-hieu" class="easy-input" placeholder="Ví dụ: Trưởng nam, Thứ nam, Ông Hai...">
+                        </div>
+
+                        <div>
+                            <label class="easy-label" for="m-con-song">8. Tình trạng hiện nay:</label>
+                            <select id="m-con-song" class="easy-input">
+                                <option value="true">🟢 Đang còn sống</option>
+                                <option value="false">🕊️ Đã mất (Tiền nhân)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="easy-label" for="m-ngay-sinh">9. Năm sinh (hoặc Ngày/Tháng/Năm):</label>
+                            <input type="text" id="m-ngay-sinh" class="easy-input" placeholder="Ví dụ: 1985 hoặc 15/08/1985">
+                        </div>
+
+                        <div>
+                            <label class="easy-label" for="m-ngay-mat-am">10. Ngày Giỗ Âm lịch (nếu đã mất):</label>
+                            <input type="text" id="m-ngay-mat-am" class="easy-input" placeholder="Ví dụ: 15/05 (Ngày 15 tháng 5 ÂL)">
+                        </div>
+
+                        <div>
+                            <label class="easy-label" for="m-vo-chong">11. Họ tên Vợ / Chồng:</label>
+                            <input type="text" id="m-vo-chong" class="easy-input" placeholder="Ví dụ: Bà Nguyễn Thị ... (nhiều vợ ngăn dấu ;)">
+                        </div>
+
+                        <div>
+                            <label class="easy-label" for="m-mo-phan">12. Quê quán / Chỗ ở / Nơi an táng:</label>
+                            <input type="text" id="m-mo-phan" class="easy-input" placeholder="Ví dụ: Làng Nam, Ninh Cường, Nam Định">
+                        </div>
+                    </div>
+
+                    <div id="wrap-truc-chinh" style="margin-top:14px; padding:10px 14px; background:var(--paper-alt); border-radius:10px; border:1px solid var(--border-warm);">
+                        <label style="display:inline-flex; align-items:center; gap:10px; cursor:pointer; font-size:1rem;">
+                            <input type="checkbox" id="m-truc-chinh" style="width:20px; height:20px; accent-color:var(--lacquer-primary);">
+                            <span><strong>★ Đánh dấu thuộc Trục Chính Thống (tô đậm viền vàng trên sơ đồ cây)</strong></span>
+                        </label>
+                    </div>
+
+                    <div style="margin-top:14px;">
+                        <label class="easy-label" for="m-danh-hieu">13. Nghề nghiệp / Học vị / Chức danh (nếu có):</label>
+                        <input type="text" id="m-danh-hieu" class="easy-input" placeholder="Ví dụ: Giáo viên, Kỹ sư, Trưởng cành...">
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px; margin-top:14px;">
+                        <div>
+                            <label class="easy-label" for="m-tieu-su">14. Đôi dòng tiểu sử / Ghi chú:</label>
+                            <textarea id="m-tieu-su" class="easy-input" rows="3" placeholder="Ghi chép ngắn gọn về cuộc đời, con cái..."></textarea>
+                        </div>
+                        <div>
+                            <label class="easy-label" for="m-cong-duc">15. Công đức với dòng họ / quê hương:</label>
+                            <textarea id="m-cong-duc" class="easy-input" rows="3" placeholder="Đóng góp xây dựng từ đường, khuyến học..."></textarea>
+                        </div>
+                    </div>
+
+                    <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:18px;">
+                        <button type="submit" class="btn-big-primary">
+                            💾 BẤM LƯU THÀNH VIÊN VÀO GIA PHẢ
+                        </button>
+                        <button type="button" class="btn-big-outline" id="btn-reset-form">
+                            ✖ Xóa trắng để nhập người mới
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- ================= BẢNG DANH SÁCH THÀNH VIÊN ================= -->
+            <div class="easy-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+                    <div>
+                        <div class="easy-card-title" style="margin-bottom:2px;">📋 DANH SÁCH THÀNH VIÊN HIỆN CÓ</div>
+                        <div style="font-size:0.94rem; color:var(--text-muted);">Muốn sửa ai thì bấm nút <strong>"✏️ Sửa"</strong> ở dòng của người đó.</div>
+                    </div>
+                    <input type="text" id="admin-filter-input" class="easy-input" style="max-width:360px;" placeholder="🔍 Gõ tên để tìm nhanh...">
+                </div>
+
+                <div class="admin-table-wrap">
+                    <table class="easy-table">
+                        <thead>
+                            <tr>
+                                <th>Đời</th>
+                                <th>Họ và Tên</th>
+                                <th>Giới tính</th>
+                                <th>Con của (Cha/Mẹ)</th>
+                                <th>Chi / Nhánh</th>
+                                <th>Tình trạng</th>
+                                <th>Bấm thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-members-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ================= 3. PHÂN QUYỀN CHO NGƯỜI PHỤ TRÁCH CHI (CHỈ TỔNG QUẢN TRỊ MỚI THẤY) ================= -->
+            <div class="easy-card" id="tong-quan-permission-section" style="display:none; border-color:var(--gold-primary); border-width:2.5px;">
+                <div class="easy-card-title">👥 PHÂN QUYỀN CHO NGƯỜI PHỤ TRÁCH CHI (DÀNH RIÊNG TỔNG QUẢN TRỊ)</div>
+                <div class="easy-card-sub">
+                    Tổng Quản Trị cấp quyền bằng <strong>Số điện thoại + Mật khẩu dễ nhớ</strong>. Người được cấp khi đăng nhập sẽ tự động khóa đúng vào Chi đó (chỉ thêm, sửa, xóa được người trong Chi mình phụ trách).
+                </div>
+
+                <div class="permission-grid">
+                    <!-- CỘT TRÁI: FORM CẤP QUYỀN MỚI -->
+                    <div style="background:var(--paper-alt); padding:18px; border-radius:12px; border:1.5px solid var(--border-warm);">
+                        <h4 style="font-family:var(--font-royal); font-size:1.15rem; color:var(--lacquer-primary); margin-bottom:12px;">
+                            ➕ Cấp Quyền Mới Cho Người Phụ Trách Chi
+                        </h4>
+                        <form id="form-branch-acc">
+                            <div class="form-group" style="margin-bottom:12px;">
+                                <label class="easy-label" for="ba-holder">Họ và tên người phụ trách (*):</label>
+                                <input type="text" id="ba-holder" class="easy-input" required placeholder="Ví dụ: Trần Văn Thoan">
+                            </div>
+
+                            <div class="form-group" style="margin-bottom:12px;">
+                                <label class="easy-label" for="ba-phone">Số điện thoại (dùng làm Tên đăng nhập) (*):</label>
+                                <input type="text" id="ba-phone" class="easy-input" required placeholder="Ví dụ: 0912345678">
+                            </div>
+
+                            <div class="form-group" style="margin-bottom:12px;">
+                                <label class="easy-label" for="ba-pw">Mật khẩu dễ nhớ (*):</label>
+                                <div class="pw-row">
+                                    <input type="text" id="ba-pw" class="easy-input" required minlength="4" maxlength="24" placeholder="Ví dụ: langnam123">
+                                </div>
+                            </div>
+
+                            <div class="form-group" style="margin-bottom:16px;">
+                                <label class="easy-label" for="ba-branch">Chọn Chi giao phụ trách (*):</label>
+                                <select id="ba-branch" class="easy-input">
+                                    <option value="Chi Họ Trần Làng Nam">🌾 Chi Họ Trần Làng Nam (Toàn chi Làng Nam)</option>
+                                    <option value="Chi Cụ Chí Hòa">🏡 Phân Nhánh Cụ Chí Hòa</option>
+                                    <option value="Chi Cụ Chí Hòa - Nhánh ông Long">🔹 Chi Cụ Chí Hòa - Nhánh ông Long</option>
+                                    <option value="Chi Cụ Chí Hòa - Nhánh ông Thịnh">🔹 Chi Cụ Chí Hòa - Nhánh ông Thịnh</option>
+                                    <option value="Chi Cụ Chí Hòa - Nhánh ông Vượng">🔹 Chi Cụ Chí Hòa - Nhánh ông Vượng</option>
+                                    <option value="Trục Chính Thống">★ Trục Chính Thống</option>
+                                    <option value="Chi 1 (An Sinh Vương & Hưng Đạo Vương)">⚔️ Chi 1 (An Sinh Vương &amp; Hưng Đạo Vương)</option>
+                                    <option value="Chi 2 (Chiêu Minh Vương & Chiêu Văn Vương)">📜 Chi 2 (Chiêu Minh Vương &amp; Chiêu Văn Vương)</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="btn-big-primary w-100">
+                                ✅ CẤP QUYỀN PHỤ TRÁCH CHI
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- CỘT PHẢI: DANH SÁCH TÀI KHOẢN ĐÃ CẤP & NÚT THU HỒI QUYỀN -->
+                    <div>
+                        <h4 style="font-family:var(--font-royal); font-size:1.15rem; color:var(--lacquer-primary); margin-bottom:12px;">
+                            📋 Danh Sách Tài Khoản Đã Cấp Quyền (Cấp Lại / Thu Hồi Quyền)
+                        </h4>
+                        <div class="admin-table-wrap">
+                            <table class="easy-table">
+                                <thead>
+                                    <tr>
+                                        <th>Họ tên &amp; SĐT đăng nhập</th>
+                                        <th>Chi phụ trách</th>
+                                        <th>Trạng thái</th>
+                                        <th>Quản lý quyền</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="branch-accounts-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= 4. NHẬT KÝ GIÁM SÁT TOÀN BỘ THAY ĐỔI (CHỈ TỔNG QUẢN TRỊ MỚI XEM ĐƯỢC HẾT) ================= -->
+            <div class="easy-card" id="tong-quan-audit-section" style="display:none; border-color:var(--gold-primary); border-width:2.5px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+                    <div>
+                        <div class="easy-card-title" style="margin-bottom:2px;">🛡️ NHẬT KÝ GIÁM SÁT TOÀN BỘ THAY ĐỔI CỦA MỌI CHI</div>
+                        <div style="font-size:0.94rem; color:var(--text-muted);">
+                            Tự động ghi vào <code>localStorage</code> thời gian, người thực hiện, hành động (Thêm / Sửa / Xóa), Chi nào và tên thành viên bị tác động.
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <select id="audit-action-filter" class="easy-input" style="width:auto; min-width:190px; min-height:44px; padding:6px 12px;">
+                            <option value="ALL">📌 Tất cả hành động</option>
+                            <option value="Thêm">➕ Chỉ xem: Thêm mới</option>
+                            <option value="Sửa">✏️ Chỉ xem: Sửa đổi</option>
+                            <option value="Xóa">🗑️ Chỉ xem: Xóa</option>
+                            <option value="QUYEN">👥 Chỉ xem: Cấp / Thu hồi quyền</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="admin-table-wrap" style="max-height:460px; overflow-y:auto;">
+                    <table class="easy-table">
+                        <thead>
+                            <tr>
+                                <th>Thời gian</th>
+                                <th>Người thực hiện</th>
+                                <th>Hành động</th>
+                                <th>Chi nào</th>
+                                <th>Thành viên tác động</th>
+                                <th>Chi tiết</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-audit-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- PHIẾU GÓP Ý BỔ SUNG TỪ CON CHÁU -->
+            <div class="easy-card">
+                <div class="easy-card-title">✍️ GÓP Ý BỔ SUNG SỬ LIỆU TỪ BÀ CON DÒNG HỌ</div>
+                <div id="admin-contrib-list" class="guestbook-list-container"></div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- FOOTER BẢN QUYỀN -->
+    <footer class="app-royal-footer">
+        <div class="footer-inner">
+            <div class="footer-seal-mini">陳</div>
+            <div>
+                <p class="footer-main-text">QUẢN TRỊ GIA PHẢ HỌ TRẦN VIỆT NAM — HÀO KHÍ ĐÔNG A</p>
+                <p class="footer-copyright">
+                    Khởi xướng &amp; Số hóa: <strong>Trần Văn Thuần</strong> — Hậu duệ Đời 23 • Chi Họ Trần Làng Nam • ĐT/Zalo: <a href="tel:0977181611" style="color:#FFE49E;">0977.181.611</a> • Lưu truyền vạn thế
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL ĐỔI MẬT KHẨU CÁ NHÂN -->
+    <div class="modal-overlay" id="modal-change-pw">
+        <div class="modal-container" style="max-width:480px;">
+            <button type="button" class="modal-close-btn">&times;</button>
+            <h3 style="font-family:var(--font-royal); font-size:1.3rem; color:var(--lacquer-primary); margin-bottom:14px;">🔑 ĐỔI MẬT KHẨU CÁ NHÂN</h3>
+            <form id="form-change-pw">
+                <div class="form-group" style="margin-bottom:12px;">
+                    <label class="easy-label">Mật khẩu hiện tại (*):</label>
+                    <input type="text" id="pw-old" class="easy-input" required maxlength="30" placeholder="Nhập mật khẩu đang dùng...">
+                </div>
+                <div class="form-group" style="margin-bottom:12px;">
+                    <label class="easy-label">Mật khẩu mới dễ nhớ (*):</label>
+                    <input type="text" id="pw-new" class="easy-input" required minlength="4" maxlength="30" placeholder="Nhập mật khẩu mới...">
+                </div>
+                <div class="form-group" style="margin-bottom:16px;">
+                    <label class="easy-label">Nhập lại mật khẩu mới (*):</label>
+                    <input type="text" id="pw-confirm" class="easy-input" required minlength="4" maxlength="30" placeholder="Gõ lại mật khẩu mới một lần nữa...">
+                </div>
+                <button type="submit" class="btn-big-primary w-100">✅ LƯU MẬT KHẨU MỚI</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL ĐỒNG BỘ LÊN WEB CHUNG (GITHUB HT1) — 2 CÁCH CỰC KỲ ĐƠN GIẢN -->
+    <div class="modal-overlay" id="modal-github-sync">
+        <div class="modal-container" style="max-width:740px;">
+            <button type="button" class="modal-close-btn">&times;</button>
+            <h3 style="font-family:var(--font-royal); font-size:1.36rem; color:#1D4ED8; margin-bottom:6px;">
+                ☁️ ĐỒNG BỘ LÊN WEB CHUNG (GITHUB HT1)
+            </h3>
+            <p style="font-size:0.96rem; color:var(--text-muted); margin-bottom:14px;">
+                Đưa danh sách thành viên vừa thêm/sửa lên trang web chung <strong><a href="https://thuan-dtp.github.io/HT1/" target="_blank" rel="noopener noreferrer" style="color:#1D4ED8;">https://thuan-dtp.github.io/HT1/</a></strong> để bà con toàn quốc cùng xem:
+            </p>
+
+            <!-- CÁCH 1: 2 BƯỚC ĐƠN GIẢN TRÊN MÁY TÍNH -->
+            <div style="background:#EFF6FF; border:2px solid #60A5FA; border-radius:12px; padding:16px 18px; margin-bottom:16px; color:#1E3A8A;">
+                <div style="font-size:1.08rem; font-weight:800; margin-bottom:10px;">
+                    💻 CÁCH 1: ĐỒNG BỘ TRÊN MÁY TÍNH (2 BƯỚC CỰC DỄ — KHÔNG CẦN MÃ TOKEN)
+                </div>
+                <div style="font-size:1rem; line-height:1.7;">
+                    <div><strong>• Bước 1:</strong> Bấm nút bên dưới để lưu tệp <code>data_gia_pha.js</code> đè vào thư mục <code>data/</code> của dự án trên máy tính:</div>
+                    <div style="margin:8px 0 12px;">
+                        <button type="button" class="btn-big-gold" id="btn-step1-download-js">
+                            📦 Bước 1: Bấm lưu tệp data_gia_pha.js
+                        </button>
+                    </div>
+                    <div><strong>• Bước 2:</strong> Mở thư mục dự án <code>Gia phả họ Trần 21 11 2026</code> trên máy tính, <strong>nhấp đúp chuột vào tệp <code>DONG_BO_LEN_GITHUB_HT1.bat</code></strong> — tự động đẩy lên GitHub <code>HT1</code> chỉ trong vài giây!</div>
+                </div>
+            </div>
+
+            <!-- CÁCH 2: ĐẨY THẲNG QUA GITHUB API (KHÔNG CẦN MỞ MÁY TÍNH) -->
+            <div style="background:var(--paper-alt); border:2px solid var(--border-warm); border-radius:12px; padding:16px 18px;">
+                <div style="font-size:1.06rem; font-weight:800; color:var(--lacquer-primary); margin-bottom:6px;">
+                    🚀 CÁCH 2: TỰ ĐẨY THẲNG TỪ TRÌNH DUYỆT / ĐIỆN THOẠI (QUA GITHUB API)
+                </div>
+                <p style="font-size:0.93rem; color:var(--text-muted); margin-bottom:12px;">
+                    Chỉ cần nhập <strong>GitHub Token</strong> 1 lần duy nhất (lưu trên trình duyệt máy này), từ lần sau bấm 1 nút là tự đẩy thẳng <code>data/data_gia_pha.js</code> lên kho <code>thuan-dtp/HT1</code> mà không cần mở máy tính:
+                </p>
+
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px; margin-bottom:10px;">
+                    <div>
+                        <label class="easy-label" style="font-size:0.92rem;">Kho GitHub (Owner/Repo):</label>
+                        <input type="text" id="gh-repo-slug" class="easy-input" value="thuan-dtp/HT1" style="min-height:44px; font-size:0.98rem;">
+                    </div>
+                    <div>
+                        <label class="easy-label" style="font-size:0.92rem;">Nhánh (Branch):</label>
+                        <input type="text" id="gh-repo-branch" class="easy-input" value="main" style="min-height:44px; font-size:0.98rem;">
+                    </div>
+                </div>
+
+                <div style="margin-bottom:12px;">
+                    <label class="easy-label" style="font-size:0.92rem;">GitHub Personal Access Token (quyền <code>repo</code> / Contents Read &amp; Write):</label>
+                    <div class="pw-row">
+                        <input type="password" id="gh-api-token" class="easy-input" placeholder="Dán mã ghp_... hoặc github_pat_... (chỉ cần nhập 1 lần)" style="min-height:44px; font-size:0.98rem;">
+                        <button type="button" class="btn-show-pw" id="btn-toggle-gh-token">👁️ Hiện mã</button>
+                    </div>
+                </div>
+
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <button type="button" class="btn-big-blue" id="btn-push-github-api" style="flex:1 1 260px;">
+                        ☁️ Đẩy Thẳng Lên GitHub HT1 Ngay
+                    </button>
+                    <button type="button" class="btn-big-outline" id="btn-pull-github-api">
+                        🔄 Tải Bản Mới Nhất Từ HT1 Về
+                    </button>
+                </div>
+
+                <div id="gh-sync-status" style="display:none; margin-top:12px; padding:12px; border-radius:8px; font-size:0.95rem; font-weight:600;"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="admin-toast" class="app-toast" style="font-size:1.02rem; padding:14px 20px;"></div>
+
+    <script src="libs/xlsx.full.min.js"></script>
+    <script src="data/data_gia_pha.js"></script>
+    <script src="js/auth_manager.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

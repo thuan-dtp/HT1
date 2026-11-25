@@ -1,0 +1,1981 @@
+/* ==========================================================================
+   GIA PHẢ HỌ TRẦN VIỆT NAM — MỸ THUẬT HOÀNG GIA ĐÔNG A (SƠN SON THIẾP VÀNG)
+   - Nền đỏ son sơn mài trầm: #4A0808 / #6E1010 / #1C0505
+   - Viền & chữ nhấn vàng kim: #D4AF37 / #F3D06B / #FFE49E
+   - Nền Giấy Dó cổ ban ngày: #FFFDF7 / #FAF5E8
+   - Chế độ Ánh Nến / Đêm dịu mắt: #160606 / #220909
+   - Tương thích 100% Máy tính & Di động (<= 768px), không cuộn ngang thừa
+   ========================================================================== */
+
+:root {
+    --lacquer-deepest: #1C0505;
+    --lacquer-primary: #4A0808;
+    --lacquer-secondary: #6E1010;
+    --lacquer-crimson: #8B1A1A;
+    --cinnabar-bright: #B91C1C;
+    --gold-primary: #D4AF37;
+    --gold-bright: #F3D06B;
+    --gold-pale: #FFE49E;
+    --gold-bronze: #B8860B;
+    --paper-bg: #FFFDF7;
+    --paper-card: #FFFEFA;
+    --paper-alt: #F9F2E2;
+    --border-warm: #E5D2AA;
+    --border-gold: rgba(212, 175, 55, 0.55);
+    --text-dark: #260B0B;
+    --text-body: #3A1616;
+    --text-muted: #6E473B;
+    --seal-red: #B91C1C;
+    --success-green: #15803D;
+    --danger-red: #DC2626;
+    --font-royal: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif;
+    --font-sans: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    --shadow-soft: 0 4px 16px rgba(74, 8, 8, 0.08);
+    --shadow-gold: 0 8px 26px rgba(74, 8, 8, 0.16);
+    --font-scale: 1;
+}
+
+/* Chế độ Ánh Nến / Đêm */
+body.candle-mode {
+    --paper-bg: #150505;
+    --paper-card: #220909;
+    --paper-alt: #2E0D0D;
+    --border-warm: #5C2318;
+    --border-gold: rgba(243, 208, 107, 0.45);
+    --text-dark: #FFE49E;
+    --text-body: #F5E6CE;
+    --text-muted: #CBB299;
+    --shadow-soft: 0 6px 20px rgba(0, 0, 0, 0.55);
+    --shadow-gold: 0 8px 28px rgba(0, 0, 0, 0.65);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: calc(16px * var(--font-scale));
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--paper-bg);
+    color: var(--text-body);
+    line-height: 1.65;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    background-image:
+        radial-gradient(circle at 10% 8%, rgba(212, 175, 55, 0.07) 0%, transparent 40%),
+        radial-gradient(circle at 90% 92%, rgba(110, 16, 16, 0.05) 0%, transparent 40%);
+}
+
+a {
+    color: var(--lacquer-secondary);
+    text-decoration: none;
+}
+body.candle-mode a {
+    color: var(--gold-bright);
+}
+a:hover {
+    text-decoration: underline;
+}
+
+.text-center { text-align: center; }
+.text-gold { color: var(--gold-bronze); }
+body.candle-mode .text-gold { color: var(--gold-bright); }
+.text-red { color: var(--cinnabar-bright); }
+body.candle-mode .text-red { color: #FCA5A5; }
+.font-bold { font-weight: 700; }
+.w-100 { width: 100%; }
+.mt-3 { margin-top: 14px; }
+.mt-4 { margin-top: 20px; }
+
+/* ================= HEADER SƠN SON THIẾP VÀNG ================= */
+.app-header {
+    background: linear-gradient(135deg, var(--lacquer-deepest) 0%, var(--lacquer-primary) 52%, var(--lacquer-secondary) 100%);
+    color: var(--gold-pale);
+    border-bottom: 3px solid var(--gold-primary);
+    box-shadow: 0 5px 22px rgba(28, 5, 5, 0.48);
+    position: sticky;
+    top: 0;
+    z-index: 900;
+}
+
+.header-top {
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 12px 18px 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+/* Bên trái: Ấn tròn chữ Hán 陳 + Tên Đại Tộc + Khẩu hiệu in nghiêng + GPS */
+.brand-section {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    flex: 1 1 440px;
+}
+
+.brand-seal {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #991B1B 0%, #4A0808 65%, #1C0505 100%);
+    border: 2.5px solid var(--gold-bright);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.25), inset 0 0 14px rgba(255, 228, 158, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "KaiTi", "STKaiti", "Songti SC", "Noto Serif TC", "PMingLiU", serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--gold-pale);
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+    user-select: none;
+}
+
+.brand-text {
+    min-width: 0;
+}
+
+.brand-text h1 {
+    font-family: var(--font-royal);
+    font-size: 1.42rem;
+    letter-spacing: 0.7px;
+    color: var(--gold-bright);
+    line-height: 1.22;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
+}
+
+.brand-sub {
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--gold-pale);
+    margin-top: 2px;
+    opacity: 0.95;
+}
+
+.brand-location-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 5px;
+    font-size: 0.76rem;
+    color: #F6DFB7;
+}
+
+.btn-gps-mini {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 9px;
+    border-radius: 99px;
+    background: rgba(212, 175, 55, 0.18);
+    border: 1px solid var(--gold-primary);
+    color: var(--gold-pale) !important;
+    font-size: 0.73rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    text-decoration: none !important;
+}
+
+.btn-gps-mini:hover {
+    background: var(--gold-primary);
+    color: var(--lacquer-deepest) !important;
+}
+
+/* Bên phải: Huy hiệu viền vàng kim + Triện đỏ vuông 純 THUẦN */
+.header-author-badge {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(28, 5, 5, 0.85), rgba(110, 16, 16, 0.78));
+    border: 1.8px solid var(--gold-primary);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 228, 158, 0.18);
+    flex-shrink: 0;
+}
+
+.author-seal-square {
+    width: 48px;
+    height: 48px;
+    border-radius: 6px;
+    background: linear-gradient(145deg, #DC2626, #991B1B);
+    border: 2px solid var(--gold-bright);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #FFFBEB;
+    line-height: 1;
+    box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.35);
+    flex-shrink: 0;
+}
+
+.author-seal-square .seal-char-han {
+    font-family: "KaiTi", "STKaiti", "Noto Serif TC", serif;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.author-seal-square .seal-sub {
+    font-size: 8.5px;
+    letter-spacing: 0.8px;
+    margin-top: 2px;
+    font-weight: 800;
+}
+
+.author-badge-text {
+    font-size: 0.79rem;
+    line-height: 1.42;
+    color: #FBEBD1;
+}
+
+.author-name {
+    color: var(--gold-bright);
+    font-size: 0.86rem;
+}
+
+.author-phone-link {
+    color: var(--gold-pale) !important;
+    font-weight: 700;
+}
+
+/* ================= THANH CÔNG CỤ 2 HÀNG CHUẨN BỐ CỤC ================= */
+.utility-toolbar {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    padding-top: 9px;
+    border-top: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.toolbar-break-line {
+    flex-basis: 100%;
+    height: 0;
+}
+
+.util-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    border-radius: 7px;
+    border: 1px solid rgba(243, 208, 107, 0.55);
+    background: rgba(28, 5, 5, 0.62);
+    color: var(--gold-pale);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.util-btn:hover {
+    background: var(--gold-primary);
+    border-color: var(--gold-pale);
+    color: var(--lacquer-deepest);
+    text-decoration: none;
+}
+
+/* Nút Thắp Hương & Lưu Bút nổi bật màu đỏ son */
+.util-btn-incense {
+    background: linear-gradient(135deg, #B91C1C 0%, #DC2626 55%, #991B1B 100%);
+    border: 1.5px solid var(--gold-bright);
+    color: #FFFBEB !important;
+    font-weight: 700;
+    box-shadow: 0 0 12px rgba(220, 38, 38, 0.45);
+}
+
+.util-btn-incense:hover {
+    background: linear-gradient(135deg, #DC2626, #EF4444);
+    color: #FFFFFF !important;
+    transform: translateY(-1px);
+}
+
+.util-btn-search {
+    background: linear-gradient(135deg, #5C0A0A, #7F1D1D);
+    border-color: var(--gold-bright);
+}
+
+/* Hàng 2: Nút vàng đồng Quản Trị Chi ở góc trái */
+.util-btn-admin-row2 {
+    background: linear-gradient(135deg, #C8961E 0%, #D4AF37 50%, #9A6E08 100%);
+    border: 1.5px solid var(--gold-pale);
+    color: #1C0505 !important;
+    font-weight: 800;
+    padding: 6px 15px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.util-btn-admin-row2:hover {
+    background: linear-gradient(135deg, #F3D06B, #D4AF37);
+    color: #1C0505 !important;
+    transform: translateY(-1px);
+}
+
+.privacy-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 7px;
+    border: 1px solid rgba(243, 208, 107, 0.45);
+    background: rgba(28, 5, 5, 0.52);
+    color: var(--gold-pale);
+    font-size: 0.79rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.privacy-toggle input {
+    accent-color: var(--gold-primary);
+    cursor: pointer;
+}
+
+.branch-select {
+    background: rgba(28, 5, 5, 0.78);
+    color: var(--gold-pale);
+    max-width: 260px;
+}
+
+.branch-select option {
+    background: #2B0707;
+    color: var(--gold-pale);
+}
+
+.network-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 11px;
+    border-radius: 99px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    margin-left: auto;
+}
+
+.network-badge.online {
+    background: rgba(21, 128, 61, 0.28);
+    border: 1px solid #4ADE80;
+    color: #DCFCE7;
+}
+
+.network-badge.offline {
+    background: rgba(217, 119, 6, 0.32);
+    border: 1px solid #FBBF24;
+    color: #FEF3C7;
+}
+
+/* Tìm kiếm thành viên dạng nút kính lúp sổ xuống */
+.quick-search-wrapper {
+    position: relative;
+}
+
+.quick-search-popover {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    width: 400px;
+    max-width: 92vw;
+    background: var(--paper-card);
+    color: var(--text-dark);
+    border: 2px solid var(--gold-primary);
+    border-radius: 12px;
+    box-shadow: 0 16px 40px rgba(28, 5, 5, 0.45);
+    padding: 12px;
+    z-index: 1250;
+}
+
+.quick-search-popover-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-weight: 700;
+    color: var(--lacquer-primary);
+    font-size: 0.88rem;
+}
+body.candle-mode .quick-search-popover-header { color: var(--gold-bright); }
+
+.popover-close-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 16px;
+    cursor: pointer;
+    padding: 2px 6px;
+}
+
+.quick-search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.quick-search-input {
+    width: 100%;
+    padding: 9px 32px 9px 12px;
+    border: 1.5px solid var(--border-warm);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    background: var(--paper-bg);
+    color: var(--text-dark);
+}
+.quick-search-input:focus {
+    outline: none;
+    border-color: var(--gold-primary);
+}
+
+.quick-search-clear-btn {
+    position: absolute;
+    right: 8px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.quick-search-dropdown {
+    margin-top: 8px;
+    max-height: 300px;
+    overflow-y: auto;
+    border-top: 1px dashed var(--border-warm);
+    padding-top: 6px;
+}
+
+.quick-search-item {
+    padding: 8px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 0.86rem;
+    color: var(--text-dark);
+    transition: background 0.15s;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+}
+
+.quick-search-item:hover {
+    background: rgba(212, 175, 55, 0.22);
+    color: var(--lacquer-primary);
+}
+body.candle-mode .quick-search-item:hover {
+    background: rgba(212, 175, 55, 0.25);
+    color: #FFFFFF;
+}
+
+/* ================= THANH 5 TAB CHẾ ĐỘ XEM ================= */
+.main-nav-bar {
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 0 18px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.main-nav-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    background: rgba(28, 5, 5, 0.52);
+    color: #F3DFC1;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-bottom: none;
+}
+
+.main-nav-item:hover {
+    background: rgba(212, 175, 55, 0.24);
+    color: #FFFFFF;
+}
+
+.main-nav-item.active {
+    background: var(--paper-bg);
+    color: var(--lacquer-primary);
+    border-color: var(--gold-bright);
+    box-shadow: 0 -2px 12px rgba(212, 175, 55, 0.28);
+}
+
+body.candle-mode .main-nav-item.active {
+    background: var(--paper-bg);
+    color: var(--gold-bright);
+}
+
+/* ================= KHU VỰC NỘI DUNG CHÍNH ================= */
+.main-content-area {
+    flex: 1;
+    max-width: 1480px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 18px;
+}
+
+.tab-pane { display: none; }
+.tab-pane.active {
+    display: block;
+    animation: fadeInTab 0.24s ease;
+}
+
+@keyframes fadeInTab {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Hệ thống nút bấm Sơn Son Thiếp Vàng */
+.btn-royal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 18px;
+    border-radius: 8px;
+    border: 1.5px solid var(--gold-bright);
+    background: linear-gradient(135deg, var(--lacquer-primary), var(--lacquer-secondary));
+    color: var(--gold-pale);
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none !important;
+}
+
+.btn-royal:hover {
+    background: linear-gradient(135deg, var(--gold-primary), #B8860B);
+    color: #1C0505;
+    transform: translateY(-1px);
+}
+
+.btn-royal-sm {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 6px 12px;
+    border-radius: 7px;
+    border: 1px solid var(--gold-primary);
+    background: linear-gradient(135deg, var(--lacquer-primary), var(--lacquer-secondary));
+    color: var(--gold-pale);
+    font-weight: 600;
+    font-size: 0.81rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none !important;
+}
+
+.btn-royal-sm:hover, .btn-royal-sm.active {
+    background: linear-gradient(135deg, var(--gold-bright), var(--gold-primary));
+    color: #1C0505;
+    border-color: #FFF;
+}
+
+.btn-royal-outline, .btn-royal-sm-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 6px 12px;
+    border-radius: 7px;
+    border: 1.5px solid var(--gold-primary);
+    background: transparent;
+    color: var(--lacquer-primary);
+    font-weight: 600;
+    font-size: 0.81rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none !important;
+}
+
+body.candle-mode .btn-royal-outline,
+body.candle-mode .btn-royal-sm-outline {
+    color: var(--gold-bright);
+}
+
+.btn-royal-outline:hover, .btn-royal-sm-outline:hover {
+    background: var(--gold-primary);
+    color: #1C0505;
+}
+
+.btn-gps {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    border-radius: 99px;
+    border: 1.5px solid #15803D;
+    background: rgba(21, 128, 61, 0.1);
+    color: #166534 !important;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-decoration: none !important;
+    transition: all 0.2s;
+}
+body.candle-mode .btn-gps {
+    color: #86EFAC !important;
+    border-color: #4ADE80;
+}
+.btn-gps:hover {
+    background: #15803D;
+    color: #FFFFFF !important;
+}
+
+/* ================= TAB 1: SÁCH GIA PHẢ ================= */
+.book-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.book-toc {
+    background: var(--paper-card);
+    border: 1.5px solid var(--border-warm);
+    border-top: 4px solid var(--lacquer-primary);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: var(--shadow-soft);
+    position: sticky;
+    top: 175px;
+    max-height: calc(100vh - 195px);
+    overflow-y: auto;
+}
+
+.book-toc-title {
+    font-family: var(--font-royal);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--lacquer-primary);
+    border-bottom: 1.5px dashed var(--border-gold);
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+}
+body.candle-mode .book-toc-title { color: var(--gold-bright); }
+
+.toc-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.toc-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    color: var(--text-dark);
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.15s;
+    text-decoration: none !important;
+}
+
+.toc-link:hover, .toc-link.active {
+    background: rgba(212, 175, 55, 0.2);
+    border-color: var(--gold-primary);
+    color: var(--lacquer-primary);
+}
+body.candle-mode .toc-link:hover,
+body.candle-mode .toc-link.active {
+    background: rgba(212, 175, 55, 0.24);
+    color: var(--gold-pale);
+}
+
+.book-paper {
+    background: var(--paper-card);
+    border: 2px solid var(--gold-primary);
+    border-radius: 14px;
+    padding: 28px 34px;
+    box-shadow: var(--shadow-gold);
+}
+
+.book-cover-banner {
+    text-align: center;
+    padding: 26px 20px;
+    border: 3px double var(--gold-primary);
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(110, 16, 16, 0.06), rgba(212, 175, 55, 0.08));
+    margin-bottom: 26px;
+}
+
+.book-cover-han {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #8B1A1A, #4A0808);
+    border: 2.5px solid var(--gold-bright);
+    color: var(--gold-pale);
+    font-family: "KaiTi", "STKaiti", "Noto Serif TC", serif;
+    font-size: 40px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 12px rgba(74, 8, 8, 0.3);
+}
+
+.book-cover-banner h2 {
+    font-family: var(--font-royal);
+    font-size: 1.62rem;
+    color: var(--lacquer-primary);
+    margin-bottom: 6px;
+}
+body.candle-mode .book-cover-banner h2 { color: var(--gold-bright); }
+
+.book-couplet {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0 6px;
+}
+
+.couplet-box {
+    background: linear-gradient(135deg, var(--lacquer-deepest), var(--lacquer-primary), var(--lacquer-secondary));
+    color: var(--gold-bright);
+    border: 1.5px solid var(--gold-primary);
+    border-radius: 8px;
+    padding: 12px 14px;
+    text-align: center;
+    font-family: var(--font-royal);
+    font-size: 0.98rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+.book-section {
+    margin-bottom: 30px;
+    padding-bottom: 24px;
+    border-bottom: 1.5px dashed var(--border-warm);
+}
+.book-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.book-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.book-section-title {
+    font-family: var(--font-royal);
+    font-size: 1.26rem;
+    color: var(--lacquer-primary);
+    border-left: 4px solid var(--gold-primary);
+    padding-left: 12px;
+}
+body.candle-mode .book-section-title { color: var(--gold-bright); }
+
+.book-prose {
+    text-align: justify;
+    line-height: 1.85;
+    font-size: 0.96rem;
+}
+.book-prose p { margin-bottom: 12px; }
+
+.vankhan-box {
+    background: var(--paper-alt);
+    border: 1.5px solid var(--gold-primary);
+    border-radius: 10px;
+    padding: 20px 24px;
+    font-family: var(--font-royal);
+    line-height: 1.9;
+}
+
+.tocuoc-list {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+}
+.tocuoc-list li {
+    background: var(--paper-alt);
+    border-left: 4px solid var(--lacquer-secondary);
+    padding: 12px 15px;
+    border-radius: 0 8px 8px 0;
+}
+
+/* Đóng triện đỏ vuông sắc nét cuối Lời Tựa */
+.preface-signature {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 16px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--border-warm);
+    flex-wrap: wrap;
+}
+
+.signature-text {
+    text-align: right;
+    font-size: 0.9rem;
+    color: var(--text-body);
+    line-height: 1.55;
+}
+
+.ancient-seal-box {
+    flex-shrink: 0;
+    transform: rotate(-2deg);
+    filter: drop-shadow(0 2px 4px rgba(185, 28, 28, 0.22));
+}
+
+.gen-block {
+    margin-bottom: 18px;
+    border: 1px solid var(--border-warm);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.gen-block-header {
+    background: linear-gradient(90deg, var(--lacquer-primary), var(--lacquer-secondary));
+    color: var(--gold-pale);
+    padding: 9px 14px;
+    font-family: var(--font-royal);
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1.5px solid var(--gold-primary);
+}
+
+.gen-member-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+    gap: 12px;
+    padding: 14px;
+    background: var(--paper-bg);
+}
+
+.book-member-card {
+    background: var(--paper-card);
+    border: 1.5px solid var(--border-warm);
+    border-radius: 10px;
+    padding: 12px 14px;
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+.book-member-card.is-mainline {
+    border-color: var(--gold-primary);
+    box-shadow: 0 2px 10px rgba(212, 175, 55, 0.18);
+}
+
+.book-member-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--lacquer-secondary);
+}
+
+.book-member-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 5px;
+}
+
+.badge-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: rgba(212, 175, 55, 0.18);
+    color: var(--lacquer-primary);
+    border: 1px solid var(--gold-primary);
+}
+body.candle-mode .badge-pill {
+    color: var(--gold-pale);
+}
+
+.badge-mainline {
+    background: linear-gradient(135deg, var(--lacquer-primary), var(--lacquer-secondary));
+    color: var(--gold-bright) !important;
+    border-color: var(--gold-bright);
+}
+
+.missing-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+}
+.missing-data-table th, .missing-data-table td {
+    border: 1px solid var(--border-warm);
+    padding: 9px 10px;
+    text-align: left;
+}
+.missing-data-table th {
+    background: var(--paper-alt);
+    color: var(--lacquer-primary);
+}
+body.candle-mode .missing-data-table th { color: var(--gold-bright); }
+
+/* ================= TAB 2: PHẢ ĐỒ CỔ ĐIỂN (NỀN ĐỎ SẪM HUYẾT DỤ SƠN SON THIẾP VÀNG) ================= */
+.tree-wrapper {
+    background: #220404;
+    border: 2.5px solid var(--gold-primary);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow-gold);
+    display: flex;
+    flex-direction: column;
+}
+
+.tree-control-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: linear-gradient(90deg, #2D0606 0%, #4A0808 50%, #2D0606 100%);
+    border-bottom: 1.5px solid var(--gold-primary);
+}
+
+.tree-control-bar .btn-royal-sm-outline {
+    color: var(--gold-pale);
+    border-color: rgba(243, 208, 107, 0.65);
+    background: rgba(28, 5, 5, 0.55);
+}
+.tree-control-bar .btn-royal-sm-outline:hover {
+    background: var(--gold-primary);
+    color: #1C0505;
+}
+
+.tree-control-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+}
+
+.tree-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    font-size: 0.79rem;
+    color: var(--gold-pale);
+    padding: 7px 14px;
+    background: #1C0505;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+}
+
+.legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.legend-line-main {
+    width: 26px;
+    height: 4px;
+    background: #FFD700;
+    border-radius: 2px;
+    display: inline-block;
+    box-shadow: 0 0 6px rgba(255, 215, 0, 0.7);
+}
+
+.legend-line-sub {
+    width: 26px;
+    height: 2.2px;
+    background: #D4AF37;
+    opacity: 0.75;
+    border-radius: 2px;
+    display: inline-block;
+}
+
+.tree-viewport-area {
+    width: 100%;
+    height: 660px;
+    min-height: 520px;
+    background:
+        radial-gradient(circle at 50% 30%, #520A0A 0%, #2E0507 58%, #1A0304 100%);
+    cursor: grab;
+    position: relative;
+}
+.tree-viewport-area:active { cursor: grabbing; }
+
+.tree-node { cursor: pointer; }
+.tree-node:hover .card-bg {
+    stroke: #FFF3B0 !important;
+    stroke-width: 3.2px !important;
+}
+.tree-node.node-highlighted .card-bg {
+    stroke: #00FFCC !important;
+    stroke-width: 4.2px !important;
+}
+
+/* ĐƯỜNG NỐI CÂY — KHÔNG DÙNG SVG FILTER HAY GRADIENT ĐỂ ĐƯỜNG THẲNG ĐỨNG/NGANG LUÔN SẮC NÉT 100% */
+.tree-link {
+    fill: none !important;
+    filter: none !important;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+/* ================= TAB 3: CÂY GIA ĐÌNH VỢ - CHỒNG ================= */
+.family-view-layout {
+    display: grid;
+    grid-template-columns: 1.38fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+#family-chart-container {
+    background: var(--paper-card);
+    border: 2px solid var(--gold-primary);
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: var(--shadow-soft);
+}
+
+.family-graph-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.fam-row {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.fam-section-label {
+    font-family: var(--font-royal);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--gold-pale);
+    background: linear-gradient(135deg, var(--lacquer-primary), var(--lacquer-secondary));
+    border: 1px solid var(--gold-primary);
+    padding: 4px 15px;
+    border-radius: 99px;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+}
+
+.fam-connector-v {
+    width: 3px;
+    height: 30px;
+    background: var(--gold-primary);
+    margin: 5px 0;
+    border-radius: 2px;
+}
+
+.fam-couple-flank {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.couple-knot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.74rem;
+    color: var(--lacquer-secondary);
+    font-weight: 700;
+}
+body.candle-mode .couple-knot { color: var(--gold-bright); }
+.knot-icon { font-size: 20px; }
+
+.fam-cards-group, .fam-children-list, .fam-siblings-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.fam-siblings-block {
+    width: 100%;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border-warm);
+    text-align: center;
+}
+
+.fam-card {
+    width: 200px;
+    background: var(--paper-bg);
+    border: 1.5px solid var(--border-warm);
+    border-radius: 11px;
+    padding: 12px 10px;
+    text-align: center;
+    position: relative;
+    transition: all 0.2s;
+}
+
+.fam-clickable { cursor: pointer; }
+.fam-clickable:hover {
+    border-color: var(--gold-primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-soft);
+}
+
+.fam-card.is-focus-card {
+    background: linear-gradient(155deg, var(--lacquer-deepest), var(--lacquer-primary), var(--lacquer-secondary));
+    color: var(--gold-pale);
+    border: 2.5px solid var(--gold-bright);
+    box-shadow: 0 6px 22px rgba(74, 8, 8, 0.35);
+}
+
+.fam-card.card-spouse {
+    border: 1.8px dashed var(--gold-primary);
+    background: var(--paper-alt);
+}
+
+.focus-crown {
+    display: inline-block;
+    background: var(--gold-bright);
+    color: #1C0505;
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 99px;
+    margin-bottom: 5px;
+}
+
+.fam-card .card-tag { font-size: 0.7rem; opacity: 0.88; margin-bottom: 4px; }
+.fam-card .card-avatar { font-size: 28px; margin: 2px 0; }
+.fam-card .card-name { font-weight: 700; font-size: 0.95rem; margin-bottom: 3px; }
+.fam-card .card-dates { font-size: 0.76rem; opacity: 0.9; }
+.fam-card .card-role { font-size: 0.75rem; font-style: italic; margin-top: 3px; opacity: 0.92; }
+.fam-card .card-hint { font-size: 0.7rem; color: var(--lacquer-secondary); margin-top: 5px; font-weight: 700; }
+body.candle-mode .fam-card .card-hint { color: var(--gold-bright); }
+
+.fam-card-placeholder {
+    padding: 12px 18px;
+    border: 1.5px dashed var(--border-warm);
+    border-radius: 10px;
+    color: var(--text-muted);
+    font-size: 0.86rem;
+    background: var(--paper-alt);
+}
+
+/* ================= BIA KÝ CHI TIẾT & TRỢ LÝ GIỌNG ĐỌC vi-VN ================= */
+.biography-stele {
+    background: var(--paper-card);
+    border: 2px solid var(--gold-primary);
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: var(--shadow-gold);
+}
+
+.stele-header {
+    text-align: center;
+    padding-bottom: 12px;
+    border-bottom: 2px double var(--gold-primary);
+    margin-bottom: 14px;
+}
+
+.stele-ornament { color: var(--gold-primary); font-size: 0.85rem; letter-spacing: 6px; }
+.stele-title { font-family: var(--font-royal); font-size: 1.25rem; font-weight: 700; color: var(--lacquer-primary); }
+body.candle-mode .stele-title { color: var(--gold-bright); }
+.stele-sub { font-size: 0.8rem; color: var(--text-muted); }
+
+.stele-portrait-wrap {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+    background: var(--paper-alt);
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border-warm);
+}
+
+.stele-avatar-frame {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--lacquer-secondary), var(--lacquer-deepest));
+    border: 2px solid var(--gold-bright);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    flex-shrink: 0;
+    color: var(--gold-pale);
+}
+
+.stele-name {
+    font-family: var(--font-royal);
+    font-size: 1.24rem;
+    font-weight: 700;
+    color: var(--lacquer-primary);
+}
+body.candle-mode .stele-name { color: var(--gold-bright); }
+.stele-alias { font-size: 0.85rem; color: var(--text-muted); }
+.stele-status { font-size: 0.78rem; font-weight: 700; margin-top: 3px; }
+.status-alive { color: var(--success-green); }
+.status-deceased { color: var(--lacquer-secondary); }
+body.candle-mode .status-deceased { color: var(--gold-bright); }
+
+.member-tts-panel {
+    background: linear-gradient(135deg, rgba(74, 8, 8, 0.08), rgba(212, 175, 55, 0.16));
+    border: 1.5px solid var(--gold-primary);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 14px 0;
+}
+
+.member-tts-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.member-tts-actions, .member-tts-speed {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-tts-ctrl {
+    padding: 6px 11px;
+    border-radius: 7px;
+    border: 1px solid var(--gold-bright);
+    background: linear-gradient(135deg, var(--lacquer-primary), var(--lacquer-secondary));
+    color: var(--gold-pale);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+.btn-tts-ctrl:hover { background: var(--gold-primary); color: #1C0505; }
+.btn-tts-stop { background: #7F1D1D; border-color: #FCA5A5; }
+
+.btn-tts-speed {
+    padding: 4px 9px;
+    border-radius: 6px;
+    border: 1px solid var(--border-warm);
+    background: var(--paper-card);
+    color: var(--text-dark);
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.btn-tts-speed.active {
+    background: var(--lacquer-primary);
+    color: var(--gold-bright);
+    border-color: var(--gold-primary);
+}
+
+.stele-content-table {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.stele-row {
+    display: grid;
+    grid-template-columns: 165px 1fr;
+    gap: 8px;
+    padding: 7px 10px;
+    background: var(--paper-bg);
+    border-radius: 7px;
+    border: 1px solid var(--border-warm);
+    font-size: 0.88rem;
+}
+.stele-label { font-weight: 700; color: var(--text-muted); }
+
+.stele-section {
+    margin-bottom: 12px;
+    padding: 12px;
+    border-radius: 9px;
+    background: var(--paper-alt);
+    border: 1px solid var(--border-warm);
+}
+.stele-sec-title {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--lacquer-primary);
+    margin-bottom: 5px;
+}
+body.candle-mode .stele-sec-title { color: var(--gold-bright); }
+.stele-sec-body { font-size: 0.91rem; line-height: 1.72; text-align: justify; }
+
+/* ================= TAB 4: TINH TÚ NGÂN HÀ ================= */
+.galaxy-wrapper {
+    background: radial-gradient(circle at center, #330608 0%, #170304 62%, #090102 100%);
+    border: 2.5px solid var(--gold-primary);
+    border-radius: 14px;
+    overflow: hidden;
+    height: 660px;
+    display: flex;
+    flex-direction: column;
+}
+
+.galaxy-control-bar {
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(28, 5, 5, 0.88);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+    color: var(--gold-pale);
+}
+.galaxy-control-bar .btn-royal-sm-outline {
+    color: var(--gold-pale);
+    border-color: var(--gold-primary);
+}
+
+/* ================= TAB 5: SỔ VÀNG & LỊCH GIỖ ================= */
+.golden-subnav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.subnav-btn {
+    padding: 9px 16px;
+    border-radius: 9px;
+    border: 1.5px solid var(--border-warm);
+    background: var(--paper-card);
+    color: var(--text-dark);
+    font-weight: 700;
+    font-size: 0.86rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.subnav-btn.active, .subnav-btn:hover {
+    background: linear-gradient(135deg, var(--lacquer-primary), var(--lacquer-secondary));
+    color: var(--gold-bright);
+    border-color: var(--gold-primary);
+}
+
+.section-gold-title {
+    font-family: var(--font-royal);
+    font-size: 1.38rem;
+    color: var(--lacquer-primary);
+    margin-bottom: 6px;
+}
+body.candle-mode .section-gold-title { color: var(--gold-bright); }
+
+.section-desc {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 16px;
+}
+
+.honor-grid, .search-results-grid, .anniversary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+}
+
+.honor-card, .search-result-card, .ann-card {
+    background: var(--paper-card);
+    border: 1.5px solid var(--border-warm);
+    border-top: 4px solid var(--lacquer-primary);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.honor-card-ribbon {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--lacquer-primary), var(--lacquer-secondary));
+    color: var(--gold-bright);
+    border: 1px solid var(--gold-primary);
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 10px;
+    border-radius: 99px;
+    margin-bottom: 8px;
+}
+
+.honor-name, .res-name, .ann-name {
+    font-family: var(--font-royal);
+    font-size: 1.12rem;
+    color: var(--lacquer-primary);
+    margin-bottom: 4px;
+}
+body.candle-mode .honor-name, body.candle-mode .res-name, body.candle-mode .ann-name {
+    color: var(--gold-bright);
+}
+
+.search-box-wrap {
+    display: flex;
+    gap: 10px;
+    max-width: 680px;
+    margin: 0 auto 20px;
+}
+
+.search-input, .form-control, .kinship-select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border-warm);
+    background: var(--paper-bg);
+    color: var(--text-dark);
+    font-size: 0.92rem;
+}
+.search-input:focus, .form-control:focus, .kinship-select:focus {
+    outline: none;
+    border-color: var(--gold-primary);
+}
+
+.kinship-box {
+    background: var(--paper-card);
+    border: 2px solid var(--gold-primary);
+    border-radius: 14px;
+    padding: 20px;
+    max-width: 880px;
+    margin: 0 auto;
+}
+
+.kinship-selectors-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 14px;
+    align-items: end;
+}
+
+.kinship-vs-icon {
+    font-size: 24px;
+    padding-bottom: 8px;
+    text-align: center;
+}
+
+.kinship-card-gold {
+    margin-top: 18px;
+    background: var(--paper-alt);
+    border: 2px solid var(--gold-primary);
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.kinship-dialogue-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 14px 0;
+}
+
+.kinship-dialogue-col {
+    background: var(--paper-card);
+    border: 1px solid var(--border-warm);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+}
+
+.dia-badge-big {
+    margin-top: 6px;
+    display: inline-block;
+    padding: 6px 18px;
+    border-radius: 99px;
+    background: linear-gradient(135deg, var(--lacquer-primary), var(--lacquer-secondary));
+    color: var(--gold-bright);
+    border: 1px solid var(--gold-primary);
+    font-size: 1.05rem;
+    font-weight: 800;
+}
+
+/* ================= MODALS & BÀN THỜ TÂM LINH ================= */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(18, 3, 3, 0.76);
+    backdrop-filter: blur(3px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 1500;
+    overflow-y: auto;
+}
+.modal-overlay.active { display: flex; }
+
+.modal-container {
+    width: 100%;
+    max-width: 740px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--paper-card);
+    border: 2.5px solid var(--gold-primary);
+    border-radius: 14px;
+    position: relative;
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
+    padding: 20px;
+}
+
+.modal-close-btn {
+    position: sticky;
+    float: right;
+    top: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1.5px solid var(--gold-bright);
+    background: var(--lacquer-primary);
+    color: var(--gold-pale);
+    font-size: 20px;
+    cursor: pointer;
+    line-height: 1;
+    z-index: 5;
+}
+.modal-close-btn:hover { background: var(--danger-red); }
+
+.incense-altar-scene {
+    background: linear-gradient(180deg, #1C0505 0%, #4A0808 60%, #6E1010 100%);
+    color: var(--gold-bright);
+    border: 2px solid var(--gold-primary);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.altar-table-top {
+    font-family: var(--font-royal);
+    font-size: 1.16rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.altar-items-row {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 28px;
+    margin: 18px 0;
+}
+
+.candle-left, .candle-right { font-size: 32px; animation: flicker 2s infinite alternate; }
+.burner-pot { font-size: 40px; }
+
+.incense-sticks {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    margin-bottom: -6px;
+}
+.stick {
+    width: 3px;
+    height: 36px;
+    background: linear-gradient(to top, #92400E, #F59E0B, #EF4444);
+    border-radius: 2px;
+}
+
+@keyframes flicker {
+    from { opacity: 0.85; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1.04); }
+}
+
+.incense-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.incense-form-block {
+    background: var(--paper-alt);
+    border: 1px solid var(--border-warm);
+    border-radius: 10px;
+    padding: 14px;
+}
+
+.form-group { margin-bottom: 10px; }
+.form-group label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 4px; color: var(--text-dark); }
+
+.guestbook-list-container {
+    max-height: 300px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.guestbook-item {
+    background: var(--paper-card);
+    border: 1px solid var(--border-warm);
+    border-left: 3.5px solid var(--lacquer-secondary);
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 0.85rem;
+}
+
+/* ================= THANH GIỌNG ĐỌC NỔI (FLOATING TTS BAR) ================= */
+.tts-floating-bar {
+    position: fixed;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(94vw, 780px);
+    background: linear-gradient(135deg, var(--lacquer-deepest), var(--lacquer-primary));
+    color: var(--gold-pale);
+    border: 2px solid var(--gold-bright);
+    border-radius: 14px;
+    padding: 10px 14px;
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
+    z-index: 2000;
+    display: none;
+}
+
+.tts-bar-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.tts-bar-left { display: flex; align-items: center; gap: 10px; }
+.tts-icon-pulse { font-size: 22px; }
+.tts-bar-label { font-size: 0.68rem; color: var(--gold-bright); font-weight: 700; letter-spacing: 0.6px; }
+.tts-bar-title { font-size: 0.88rem; font-weight: 700; }
+.tts-bar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+.tts-btn, .tts-speed-pill {
+    padding: 5px 10px;
+    border-radius: 7px;
+    border: 1px solid var(--gold-primary);
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--gold-pale);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+.tts-btn:hover, .tts-speed-pill.active {
+    background: var(--gold-primary);
+    color: #1C0505;
+}
+
+/* Toast thông báo */
+.app-toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, var(--lacquer-deepest), var(--lacquer-primary));
+    color: var(--gold-pale);
+    border: 2px solid var(--gold-bright);
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    z-index: 2500;
+    display: none;
+    max-width: 90vw;
+}
+
+/* ================= FOOTER BẢN QUYỀN LƯU TRUYỀN VẠN THẾ ================= */
+.app-royal-footer {
+    background: linear-gradient(135deg, var(--lacquer-deepest) 0%, var(--lacquer-primary) 55%, var(--lacquer-secondary) 100%);
+    color: var(--gold-pale);
+    border-top: 3px solid var(--gold-primary);
+    padding: 20px 18px;
+    margin-top: 28px;
+}
+
+.footer-inner {
+    max-width: 1480px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+.footer-seal-mini {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 2px solid var(--gold-bright);
+    background: radial-gradient(circle, #7F1D1D, #290505);
+    color: var(--gold-pale);
+    font-family: "KaiTi", "STKaiti", "Noto Serif TC", serif;
+    font-size: 25px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.footer-main-text {
+    font-family: var(--font-royal);
+    color: var(--gold-bright);
+    font-weight: 700;
+    font-size: 0.98rem;
+}
+
+.footer-copyright {
+    font-size: 0.83rem;
+    margin-top: 4px;
+    color: #F6DFB7;
+}
+
+.footer-tags {
+    margin-top: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    font-size: 0.78rem;
+    color: var(--gold-bright);
+}
+
+/* ================= TRANG QUẢN TRỊ (ADMIN) ================= */
+.admin-shell {
+    max-width: 1320px;
+    margin: 22px auto;
+    padding: 0 16px 40px;
+    width: 100%;
+    flex: 1;
+}
+
+.admin-login-card {
+    max-width: 450px;
+    margin: 48px auto;
+    background: var(--paper-card);
+    border: 2.5px solid var(--gold-primary);
+    border-radius: 16px;
+    padding: 28px 24px;
+    box-shadow: var(--shadow-gold);
+    text-align: center;
+}
+
+.admin-panel-card {
+    background: var(--paper-card);
+    border: 1.5px solid var(--border-warm);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow-soft);
+}
+
+.admin-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, var(--lacquer-primary), var(--lacquer-secondary));
+    color: var(--gold-pale);
+    border: 1.5px solid var(--gold-primary);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+}
+
+.stat-num { font-size: 1.72rem; font-weight: 800; color: var(--gold-bright); }
+.stat-label { font-size: 0.8rem; opacity: 0.94; }
+
+.admin-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border-warm);
+    border-radius: 10px;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+}
+.admin-table th, .admin-table td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border-warm);
+    text-align: left;
+}
+.admin-table th {
+    background: var(--paper-alt);
+    color: var(--lacquer-primary);
+    font-weight: 700;
+}
+body.candle-mode .admin-table th { color: var(--gold-bright); }
+
+/* ================= RESPONSIVE DI ĐỘNG HOÀN HẢO (<= 768px) ================= */
+@media (max-width: 768px) {
+    .app-header {
+        position: static;
+    }
+
+    .header-top {
+        padding: 12px;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .brand-section {
+        flex: 1 1 auto;
+    }
+
+    .brand-seal {
+        width: 50px;
+        height: 50px;
+        font-size: 28px;
+    }
+
+    .brand-text h1 {
+        font-size: 1.12rem;
+    }
+
+    .header-author-badge {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .utility-toolbar {
+        gap: 6px;
+    }
+
+    .util-btn, .privacy-toggle {
+        font-size: 0.78rem;
+        padding: 7px 10px;
+        flex: 1 1 auto;
+        justify-content: center;
+    }
+
+    .util-btn-admin-row2 {
+        width: 100%;
+    }
+
+    .branch-select {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .network-badge {
+        margin-left: 0;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .quick-search-wrapper {
+        width: 100%;
+    }
+
+    .quick-search-popover {
+        left: 0;
+        right: 0;
+        width: 100%;
+    }
+
+    .main-nav-bar {
+        padding: 0 10px;
+        gap: 4px;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .main-nav-item {
+        padding: 9px 12px;
+        font-size: 0.82rem;
+    }
+
+    .main-content-area {
+        padding: 12px 10px;
+    }
+
+    .book-layout,
+    .family-view-layout,
+    .incense-form-grid,
+    .book-couplet,
+    .kinship-selectors-row,
+    .kinship-dialogue-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .book-toc {
+        position: static;
+        max-height: none;
+    }
+
+    .book-paper {
+        padding: 16px 14px;
+    }
+
+    .preface-signature {
+        justify-content: center;
+        text-align: center;
+    }
+    .signature-text {
+        text-align: center;
+    }
+
+    .tree-viewport-area {
+        height: 500px;
+        min-height: 430px;
+    }
+
+    .stele-row {
+        grid-template-columns: 1fr;
+        gap: 2px;
+    }
+
+    .modal-container {
+        padding: 14px;
+        max-height: 92vh;
+    }
+
+    .search-box-wrap {
+        flex-direction: column;
+    }
+
+    .tts-floating-bar {
+        bottom: 8px;
+        padding: 9px 10px;
+    }
+}
+
+@media print {
+    .app-header, .tree-control-bar, .tree-legend, .book-toc, .tts-floating-bar, .btn-royal, .btn-royal-sm, .btn-royal-outline, .btn-royal-sm-outline {
+        display: none !important;
+    }
+    body { background: #FFF !important; color: #000 !important; }
+    .book-layout { display: block !important; }
+    .book-paper { border: none !important; box-shadow: none !important; padding: 0 !important; }
+}

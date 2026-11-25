@@ -1,0 +1,2639 @@
+/**
+ * CƠ SỞ DỮ LIỆU & TRÌNH QUẢN LÝ PHẢ HỆ TOÀN DIỆN — GIA PHẢ HỌ TRẦN VIỆT NAM
+ * - Khẩu hiệu: Tinh Hoa Truyền Thừa & Kết Nối Các Chi Phái Toàn Quốc • Hào Khí Đông A
+ * - Khởi xướng & Số hóa: Trần Văn Thuần — Hậu duệ Đời 23 • Chi Họ Trần Làng Nam • ĐT/Zalo: 0977.181.611
+ * - Từ đường hành lễ: Từ Đường Chi Họ Trần Làng Nam & Từ Đường Đại Tộc Họ Trần Việt Nam
+ * - Hợp nhất Trục Chính Thống Triều Trần, Chi 1 (An Sinh Vương & Hưng Đạo Vương),
+ *   Chi 2 (Chiêu Minh Vương & Chiêu Văn Vương) và Chi Họ Trần Làng Nam (Đời 1 -> Đời 24).
+ * - Lưu trữ ngoại tuyến độc lập bằng IndexedDB: GiaPhaHoTranVN2111DB
+ */
+
+window.GIA_PHA_CONFIG = {
+    ten_dai_toc: "GIA PHẢ HỌ TRẦN VIỆT NAM",
+    ten_chi_phai: "Chi Họ Trần Làng Nam",
+    tieu_de_day_du: "GIA PHẢ HỌ TRẦN VIỆT NAM — Tinh Hoa Truyền Thừa & Kết Nối Các Chi Phái Toàn Quốc • Hào Khí Đông A",
+    an_chu_han: "陳",
+    khau_hieu: "Tinh Hoa Truyền Thừa & Kết Nối Các Chi Phái Toàn Quốc • Hào Khí Đông A",
+    noi_hanh_le: "Từ Đường Chi Họ Trần Làng Nam & Từ Đường Đại Tộc Họ Trần Việt Nam",
+    que_quan: "Từ Đường Chi Họ Trần Làng Nam (Đồng Thái, Ninh Cường / Trực Cường, Trực Ninh, Nam Định) & Đền Trần Thiên Trường (Nam Định)",
+    tu_duong_chi_query: "Từ đường họ Trần Làng Nam, Đồng Thái, Ninh Cường, Trực Ninh, Nam Định",
+    tu_duong_chi_url: "https://www.google.com/maps/search/?api=1&query=T%E1%BB%AB+%C4%91%C6%B0%E1%BB%9Dng+h%E1%BB%8D+Tr%E1%BA%A7n+%C4%90%E1%BB%93ng+Th%C3%A1i,+Ninh+C%C6%B0%E1%BB%9Dng,+Tr%E1%BB%B1c+Ninh,+Nam+%C4%90%E1%BB%8Bnh",
+    tu_duong_daitoc_query: "Khu di tích Đền Trần, Phường Lộc Vượng, Thành phố Nam Định",
+    tu_duong_daitoc_url: "https://www.google.com/maps/search/?api=1&query=Khu+di+t%C3%ADch+%C4%90%E1%BB%81n+Tr%E1%BA%A7n,+L%E1%BB%99c+V%C6%B0%E1%BB%A3ng,+Nam+%C4%90%E1%BB%8Bnh",
+    ngay_gio_to_daitoc: "18 tháng Giêng Âm lịch (Giỗ Thủy Tổ Trần Kinh & Lễ Khai Ấn Đền Trần) • 20 tháng 8 Âm lịch (Đại lễ Đức Thánh Trần Hưng Đạo)",
+    ngay_gio_to_chi: "15 tháng 5 Âm lịch (Kỵ nhật Cụ Ông Quyền Tự — Chi Họ Trần Làng Nam)",
+    tac_gia: {
+        ho_ten: "Trần Văn Thuần",
+        doi_thu: 23,
+        chi_phai: "Chi Họ Trần Làng Nam",
+        vai_tro: "Khởi xướng & Số hóa",
+        dien_thoai: "0977.181.611",
+        dien_thoai_raw: "0977181611",
+        zalo_url: "https://zalo.me/0977181611",
+        chu_trien_han: "純",
+        chu_trien_phu: "THUẦN"
+    },
+    db_name: "GiaPhaHoTranVN2111DB",
+    storage_prefix: "hotran_vn2111_",
+    data_version: "2026.11.21-v1"
+};
+
+/**
+ * DỮ LIỆU GỐC 24 ĐỜI GIA PHẢ HỌ TRẦN VIỆT NAM & CHI HỌ TRẦN LÀNG NAM
+ */
+window.DEFAULT_MEMBERS_HO_TRAN = [
+    /* =================== ĐỜI 1 -> ĐỜI 4: CỘI NGUỒN ĐẠI TỘC =================== */
+    {
+        id: "TK_01",
+        parent_id: null,
+        doi_thu: 1,
+        thu_tu: 1,
+        chi_nhanh: "Trục Chính Thống",
+        truc_chinh: true,
+        ho_ten: "Trần Kinh",
+        ten_hieu: "Thủy Tổ Trần Tự Kinh",
+        gioi_tinh: "Nam",
+        ngay_sinh: "Đầu thế kỷ XII",
+        con_song: false,
+        ngay_mat_am: "18/01",
+        ngay_mat_duong: "",
+        vo_chong: "Chính thất Phu nhân",
+        mo_phan: "Thôn Tức Mặc, phủ Thiên Trường (nay thuộc phường Lộc Vượng, TP. Nam Định)",
+        danh_hieu: "Đức Thủy Tổ Họ Trần Việt Nam — Tiền Hiền Tức Mặc",
+        so_vang: true,
+        tieu_su: "Đức Thủy Tổ Họ Trần nguyên gốc đất Mân, sang cư ngụ tại hương Tức Mặc, phủ Thiên Trường (Nam Định). Sinh thời Cụ làm nghề chài lưới trên sông biển, tính tình hào sảng trượng nghĩa, chuộng điều nhân đức, mở mang điền địa, đặt nền móng phong thủy và thế đức muôn đời cho vương triều Đông A hiển hách.",
+        cong_duc: "Khai sáng cội nguồn Đại Tộc Họ Trần Việt Nam tại Tức Mặc — Thiên Trường; được các triều đại suy tôn Thủy Tổ Tiền Hiền Khai Khẩn."
+    },
+    {
+        id: "TH_02",
+        parent_id: "TK_01",
+        doi_thu: 2,
+        thu_tu: 1,
+        chi_nhanh: "Trục Chính Thống",
+        truc_chinh: true,
+        ho_ten: "Trần Hấp",
+        ten_hieu: "Đệ Nhị Thế Tổ — Ninh Tổ Hoàng Đế (truy tôn)",
+        gioi_tinh: "Nam",
+        ngay_sinh: "Khoảng 1130",
+        con_song: false,
+        ngay_mat_am: "15/04",
+        ngay_mat_duong: "",
+        vo_chong: "Thánh Từ Hoàng Thái Hậu (Phu nhân họ Vũ)",
+        mo_phan: "Vùng đất Tam Đường, Lưu Xá, phủ Long Hưng (nay là huyện Hưng Hà, Thái Bình)",
+        danh_hieu: "Đệ Nhị Thế Cao Tổ",
+        so_vang: true,
+        tieu_su: "Con trai Đức Thủy Tổ Trần Kinh. Nối nghiệp nghề sông nước, Cụ dời sang đất Thái Đường (Long Hưng, Thái Bình). Tương truyền Cụ tinh thông địa lý phong thủy, táng hài cốt thân phụ vào thế đất quý Tam Đường, từ đó gia tộc họ Trần phát tích rực rỡ.",
+        cong_duc: "Quy tụ dân cư, mở mang cơ nghiệp họ Trần tại vùng ngã ba sông Hóa — sông Luộc, tích lũy phúc đức sâu dày."
+    },
+    {
+        id: "TL_03",
+        parent_id: "TH_02",
+        doi_thu: 3,
+        thu_tu: 1,
+        chi_nhanh: "Trục Chính Thống",
+        truc_chinh: true,
+        ho_ten: "Trần Lý",
+        ten_hieu: "Nguyên Tổ Chiêu Vương — Minh Tự Trần Lý",
+        gioi_tinh: "Nam",
+        ngay_sinh: "Khoảng 1155",
+        con_song: false,
+        ngay_mat_am: "10/08",
+        ngay_mat_duong: "1210",
+        vo_chong: "Thánh Mẫu Tô Thị Từ (Tô Phu nhân, chị em với Tô Trung Từ)",
+        mo_phan: "Thái Đường Lăng, xã Tiến Đức, huyện Hưng Hà, tỉnh Thái Bình",
+        danh_hieu: "Nguyên Tổ Chiêu Vương (Truy tôn)",
+        so_vang: true,
+        tieu_su: "Con trai Cụ Trần Hấp, bậc hào trưởng có uy vọng lớn vùng Hải Ấp. Năm Kỷ Tỵ (1209), khi kinh thành Thăng Long có loạn Quách Bốc, Thái tử Lý Sảm chạy về Hải Ấp lánh nạn, Cụ Trần Lý đón rước phụng dưỡng chu đáo và kết thân hoàng tộc, được phong tước Minh Tự. Sau nhà Trần truy tôn là Nguyên Tổ Chiêu Vương.",
+        cong_duc: "Đặt nền móng chính trị — quân sự vững chắc đưa Họ Trần bước lên vũ đài gánh vác vận mệnh quốc gia Đại Việt."
+    },
+    {
+        id: "TT_04",
+        parent_id: "TL_03",
+        doi_thu: 4,
+        thu_tu: 1,
+        chi_nhanh: "Trục Chính Thống",
+        truc_chinh: true,
+        ho_ten: "Trần Thừa",
+        ten_hieu: "Thái Tổ Chiêu Đức Hoàng Đế",
+        gioi_tinh: "Nam",
+        ngay_sinh: "1184",
+        con_song: false,
+        ngay_mat_am: "03/05",
+        ngay_mat_duong: "17/06/1234",
+        vo_chong: "Thuận Từ Quốc Mẫu Lê Thị Thuận",
+        mo_phan: "Thọ Lăng, Tam Đường, xã Tiến Đức, huyện Hưng Hà, tỉnh Thái Bình",
+        danh_hieu: "Thái Thượng Hoàng Đầu Tiên — Trần Thái Tổ",
+        so_vang: true,
+        tieu_su: "Con trưởng Cụ Trần Lý. Làm Phụ quốc Thái úy thời cuối Lý, dẹp yên các thế lực cát cứ. Khi con thứ là Trần Cảnh lên ngôi lập nên triều Trần (1225), Cụ được tôn làm Thái Thượng Hoàng đầu tiên, cùng Thái sư Trần Thủ Độ định lập pháp độ, kỷ cương, thuế khóa và sổ bộ Đại Việt.",
+        cong_duc: "Miếu hiệu Trần Thái Tổ; kiến thiết nền tảng thái bình, đắp đê ngăn mặn, quy tụ hào kiệt bốn phương."
+    },
+    {
+        id: "TK_04",
+        parent_id: "TL_03",
+        doi_thu: 4,
+        thu_tu: 2,
+        chi_nhanh: "Trục Chính Thống",
+        truc_chinh: false,
+        ho_ten: "Trần Tự Khánh",
+        ten_hieu: "Kiến Quốc Đại Vương — Phụ Quốc Thái Úy",
+        gioi_tinh: "Nam",
+        ngay_sinh: "1186",
+        con_song: false,
+        ngay_mat_am: "15/12",
+        ngay_mat_duong: "1223",
+        vo_chong: "Thục phi Phu nhân",
+        mo_phan: "Khu lăng mộ Tam Đường, Hưng Hà, Thái Bình",
+        danh_hieu: "Kiến Quốc Đại Vương",
+        so_vang: true,
+        tieu_su: "Con thứ hai Cụ Trần Lý, em ruột Thái Tổ Trần Thừa. Danh tướng kiệt xuất giữ chức Phụ quốc Thái úy, thống lĩnh đại quân bình định loạn lạc khắp các lộ, rước vua Lý Huệ Tông về kinh đô trị nước.",
+        cong_duc: "Công thần quân sự hàng đầu tạo tiền đề chuyển giao triều chính hòa bình sang nhà Trần."
+    },
+    {
+        id: "TD_04",
+        parent_id: "TL_03",
+        doi_thu: 4,
+        thu_tu: 3,
+        chi_nhanh: "Trục Chính Thống",
+        truc_chinh: false,
+        ho_ten: "Trần Thị Dung",
+        ten_hieu: "Linh Từ Quốc Mẫu",
+        gioi_tinh: "Nữ",
+        ngay_sinh: "1194",
+        con_song: false,
+        ngay_mat_am: "28/01",
+        ngay_mat_duong: "1259",
+        vo_chong: "Lý Huệ Tông (Nguyên phối); Thái sư Trần Thủ Độ (Kế phối)",
+        mo_phan: "Khu di tích Lăng mộ Hoàng tộc, Hưng Hà, Thái Bình",
+        danh_hieu: "Linh Từ Quốc Mẫu",
+        so_vang: true,
+        tieu_su: "Con gái Cụ Trần Lý. Trong cuộc kháng chiến chống quân Mông Cổ lần thứ nhất (1258), Bà lo toan sơ tán hoàng gia, tổ chức thu gom vũ khí, đốc thúc lương thảo tiếp tế cho tiền tuyến Đông Bộ Đầu thắng lợi vẻ vang.",
+        cong_duc: "Bậc nữ lưu kiệt xuất trong lịch sử dân tộc, được sử thần Ngô Sĩ Liên ca ngợi công đức hộ quốc an dân."
+    },
+    {
+        id: "TTD_04",
+        parent_id: "TL_03",
+        doi_thu: 4,
+        thu_tu: 4,
+        chi_nhanh: "Trục Chính Thống",
+        truc_chinh: false,
+        ho_ten: "Trần Thủ Độ",
+        ten_hieu: "Thống Quốc Thái Sư — Trung Vũ Đại Vương",
+        gioi_tinh: "Nam",
+        ngay_sinh: "1194",
+        con_song: false,
+        ngay_mat_am: "27/01",
+        ngay_mat_duong: "1264",
+        vo_chong: "Linh Từ Quốc Mẫu Trần Thị Dung",
+        mo_phan: "Xã Độc Lập, huyện Hưng Hà, tỉnh Thái Bình",
+        danh_hieu: "Thống Quốc Thái Sư — Khai Quốc Công Thần",
+        so_vang: true,
+        tieu_su: "Cháu gọi Cụ Trần Lý bằng bác (con Cụ Trần Hoằng Nghị). Nhà chính trị — quân sự đại tài, kiến trúc sư trưởng sáng lập vương triều Trần. Câu nói bất hủ năm 1258 trước giặc Mông Cổ: 'Đầu thần chưa rơi xuống đất, xin Bệ hạ đừng lo!' mãi khắc ghi hào khí Đông A.",
+        cong_duc: "Giữ chức Thống quốc Thái sư 40 năm, chí công vô tư, định chế luật pháp và quốc phòng Đại Việt cực thịnh."
+    },
+
+    /* =================== ĐỜI 5 -> ĐỜI 10: TRỤC CHÍNH HOÀNG ĐẾ TRIỀU TRẦN =================== */
+    {
+        id: "TL_05",
+        parent_id: "TT_04",
+        doi_thu: 5,
+        thu_tu: 1,
+        chi_nhanh: "Chi 1 (An Sinh Vương & Hưng Đạo Vương)",
+        truc_chinh: true,
+        ho_ten: "An Sinh Vương Trần Liễu",
+        ten_hieu: "An Sinh Vương — Khâm Minh Đại Vương",
+        gioi_tinh: "Nam",
+        ngay_sinh: "1211",
+        con_song: false,
+        ngay_mat_am: "01/04",
+        ngay_mat_duong: "23/04/1251",
+        vo_chong: "Thiện Đạo Quốc Mẫu; Thuận Thiên Công Chúa Lý Thị Oanh",
+        mo_phan: "Đền Cao An Phụ, thị xã Kinh Môn, tỉnh Hải Dương & Khu lăng mộ An Sinh, Đông Triều, Quảng Ninh",
+        danh_hieu: "An Sinh Vương — Thượng Tổ Nhánh Làng Nam & Nhánh Vạn Kiếp",
+        so_vang: true,
+        tieu_su: "Con trưởng Thái Tổ Trần Thừa, anh ruột vua Trần Thái Tông. Được phong ấp tại vùng An Phụ, An Sinh, An Dưỡng, An Hưng, An Bang miền Đông Bắc, khai khẩn điền trang dựng nên phên giậu quốc phòng vững chãi. Ngài là thân phụ của Đức Thánh Trần Hưng Đạo Đại Vương, Tuệ Trung Thượng Sĩ Trần Tung và Cụ Tổ Trần Trí (thượng tổ Chi Họ Trần Làng Nam).",
+        cong_duc: "Khai cơ vùng Đông Bắc, sinh thành các bậc đại anh hùng và hiền triết kiệt xuất của dân tộc Đại Việt."
+    },
+    {
+        id: "TT_05",
+        parent_id: "TT_04",
+        doi_thu: 5,
+        thu_tu: 2,
+        chi_nhanh: "Trục Chính Thống",
+        truc_chinh: true,
+        ho_ten: "Trần Thái Tông (Trần Cảnh)",
+        ten_hieu: "Miếu hiệu Thái Tông • Niên hiệu Kiến Trung, Thiên Ứng Chính Bình, Nguyên Phong",
+        gioi_tinh: "Nam",
+        ngay_sinh: "1218",
+        con_song: false,
+        ngay_mat_am: "01/04",
+        ngay_mat_duong: "05/05/1277",
+        vo_chong: "Chiêu Thánh Hoàng Hậu (Lý Chiêu Hoàng); Thuận Thiên Hoàng Hậu (Lý Thị Oanh)",
+        mo_phan: "Chiêu Lăng, Tam Đường, xã Tiến Đức, huyện Hưng Hà, tỉnh Thái Bình",
+        danh_hieu: "Hoàng Đế Khai Triều Nhà Trần",
+        so_vang: true,
+        tieu_su: "Hoàng đế khai sáng vương triều Trần (ở ngôi 1225–1258, Thượng hoàng 1258–1277). Trực tiếp cầm quân đại phá quân Mông Cổ lần thứ nhất tại Đông Bộ Đầu (1258), đồng thời là nhà tư tưởng Thiền học lớn với kiệt tác 'Khóa Hư Lục'.",
+        cong_duc: "Mở khoa thi Thái học sinh, đắp đê Đỉnh Nhĩ toàn quốc, lập Quốc Học Viện và Giảng Võ Đường."
+    },
+    {
+        id: "TST_06",
+        parent_id: "TT_05",
+        doi_thu: 6,
+        thu_tu: 1,
+        chi_nhanh: "Trục Chính Thống",
+        truc_chinh: true,
+        ho_ten: "Trần Thánh Tông (Trần Hoảng)",
+        ten_hieu: "Miếu hiệu Thánh Tông • Niên hiệu Thiệu Long, Bảo Phù",
+        gioi_tinh: "Nam",
+        ngay_sinh: "1240",
+        con_song: false,
+        ngay_mat_am: "25/05",
+        ngay_mat_duong: "03/07/1290",
+        vo_chong: "Nguyên Thánh Thiên Cảm Hoàng Hậu Trần Thị Thiều",
+        mo_phan: "Dụ Lăng, Thái Đường, huyện Hưng Hà, tỉnh Thái Bình",
+        danh_hieu: "Hoàng Đế Nhân Hiếu — Chủ Trì Hội Nghị Diên Hồng",
+        so_vang: true,
+        tieu_su: "Con trưởng vua Trần Thái Tông. Trị nước lấy nhân nghĩa và hòa mục tôn thất làm gốc, chủ trì Hội nghị Bình Than (1282) và Hội nghị Diên Hồng (1285), cùng vua Nhân Tông lãnh đạo thắng lợi hai cuộc kháng chiến chống Nguyên Mông (1285, 1288).",
+        cong_duc: "Xây dựng khối đại đoàn kết toàn dân và hoàng tộc họ Trần vững như bàn thạch."
+    },
+    {
+        id: "TNT_07",
+        parent_id: "TST_06",
+        doi_thu: 7,
+        thu_tu: 1,
+        chi_nhanh: "Trục Chính Thống",
+        truc_chinh: true,
+        ho_ten: "Trần Nhân Tông (Trần Khâm)",
+        ten_hieu: "Đức Phật Hoàng Trần Nhân Tông — Điều Ngự Giác Hoàng",
+        gioi_tinh: "Nam",
+        ngay_sinh: "1258",
+        con_song: false,
+        ngay_mat_am: "03/11",
+        ngay_mat_duong: "16/12/1308",
+        vo_chong: "Khâm Từ Bảo Thánh Hoàng Hậu Trần Thị Trinh (con gái Hưng Đạo Vương)",
+        mo_phan: "Đức Lăng (Hưng Hà, Thái Bình) & Tháp Huệ Quang, Chùa Hoa Yên, Yên Tử, Quảng Ninh",
+        danh_hieu: "Phật Hoàng Trần Nhân Tông — Sơ Tổ Thiền Phái Trúc Lâm",
+        so_vang: true,
+        tieu_su: "Bậc minh quân anh hùng dân tộc và danh nhân văn hóa — tư tưởng lỗi lạc. Hai lần trực tiếp thống lĩnh đại quân đánh tan 50 vạn quân Nguyên Mông (1285, 1288). Sau khi nhường ngôi, Ngài lên núi Yên Tử tu hành đắc đạo, sáng lập Thiền phái Trúc Lâm Yên Tử mang bản sắc nhập thế thuần Việt.",
+        cong_duc: "Bảo toàn độc lập Đại Việt, mở rộng cõi Nam (châu Ô, châu Lý) bằng ngoại giao hòa hiếu, để lại kiệt tác 'Cư Trần Lạc Đạo Phú'."
+    },
+    {
+        id: "TAT_08",
+        parent_id: "TNT_07",
+        doi_thu: 8,
+        thu_tu: 1,
+        chi_nhanh: "Trục Chính Thống",
+        truc_chinh: true,
+        ho_ten: "Trần Anh Tông (Trần Thuyên)",
+        ten_hieu: "Miếu hiệu Anh Tông • Niên hiệu Hưng Long",
+        gioi_tinh: "Nam",
+        ngay_sinh: "1276",
+        con_song: false,
+        ngay_mat_am: "16/03",
+        ngay_mat_duong: "21/04/1320",
+        vo_chong: "Thuận Thánh Bảo Từ Hoàng Hậu",
+        mo_phan: "Thái Lăng, xã An Sinh, thị xã Đông Triều, tỉnh Quảng Ninh",
+        danh_hieu: "Hoàng Đế Hưng Long Thịnh Trị",
+        so_vang: true,
+        tieu_su: "Con trưởng Phật Hoàng Trần Nhân Tông. Trị vì 21 năm thái bình thịnh trị, kỷ cương nghiêm minh, tiếp nhận châu Ô và châu Lý (Thuận Hóa) vào đại gia đình Đại Việt năm 1306.",
+        cong_duc: "Mở mang bờ cõi phương Nam và phát triển nền văn hiến Đại Việt rực rỡ."
+    },
+    {
+        id: "TMT_09",
+        parent_id: "TAT_08",
+        doi_thu: 9,
+        thu_tu: 1,
+        chi_nhanh: "Trục Chính Thống",
+        truc_chinh: true,
+        ho_ten: "Trần Minh Tông (Trần Mạnh)",
+        ten_hieu: "Miếu hiệu Minh Tông • Niên hiệu Đại Khánh, Khai Thái",
+        gioi_tinh: "Nam",
+        ngay_sinh: "1300",
+        con_song: false,
+        ngay_mat_am: "19/02",
+        ngay_mat_duong: "10/03/1357",
+        vo_chong: "Hiến Từ Tuyên Thánh Hoàng Hậu",
+        mo_phan: "Mục Lăng, xã An Sinh, thị xã Đông Triều, tỉnh Quảng Ninh",
+        danh_hieu: "Thánh Quân Trọng Hiền Tài",
+        so_vang: true,
+        tieu_su: "Vị vua nhân hậu, chuộng người ngay thẳng, quy tụ hàng loạt bậc đại danh nho như Chu Văn An, Trương Hán Siêu, Mạc Đĩnh Chi, Đoàn Nhữ Hài, Phạm Sư Mạnh.",
+        cong_duc: "Đưa nền học thuật, lễ nhạc và pháp trị triều Trần lên đỉnh cao thanh bình."
+    },
+    {
+        id: "THT_10",
+        parent_id: "TMT_09",
+        doi_thu: 10,
+        thu_tu: 1,
+        chi_nhanh: "Trục Chính Thống",
+        truc_chinh: true,
+        ho_ten: "Trần Hiến Tông (Trần Vượng)",
+        ten_hieu: "Miếu hiệu Hiến Tông • Niên hiệu Khai Hựu",
+        gioi_tinh: "Nam",
+        ngay_sinh: "1319",
+        con_song: false,
+        ngay_mat_am: "11/06",
+        ngay_mat_duong: "1341",
+        vo_chong: "Hiển Từ Hoàng Hậu",
+        mo_phan: "Xương Lăng, An Sinh, Đông Triều, Quảng Ninh",
+        danh_hieu: "Trần Hiến Tông Hoàng Đế",
+        so_vang: false,
+        tieu_su: "Con trưởng vua Trần Minh Tông, thông tuệ mẫn tiệp, trị vì 13 năm giữ vững cơ nghiệp thái bình.",
+        cong_duc: "Tiếp nối nền chính trị khoan hòa thương dân của các tiên đế triều Trần."
+    },
+    {
+        id: "TNT_10",
+        parent_id: "TMT_09",
+        doi_thu: 10,
+        thu_tu: 2,
+        chi_nhanh: "Trục Chính Thống",
+        truc_chinh: false,
+        ho_ten: "Trần Nghệ Tông (Trần Phủ)",
+        ten_hieu: "Miếu hiệu Nghệ Tông • Niên hiệu Thiệu Khánh",
+        gioi_tinh: "Nam",
+        ngay_sinh: "1321",
+        con_song: false,
+        ngay_mat_am: "15/12",
+        ngay_mat_duong: "1394",
+        vo_chong: "Thục Đức Hoàng Hậu",
+        mo_phan: "Nguyên Lăng, An Sinh, Đông Triều, Quảng Ninh",
+        danh_hieu: "Hoàng Đế Trung Hưng Xã Tắc",
+        so_vang: true,
+        tieu_su: "Con thứ ba vua Trần Minh Tông. Năm Canh Tuất (1370) cùng tôn thất họ Trần dẹp loạn Dương Nhật Lễ, khôi phục cơ đồ nhà Trần.",
+        cong_duc: "Trung hưng vương triều Trần, giữ gìn tôn miếu tổ tiên."
+    },
+    {
+        id: "TDT2_10",
+        parent_id: "TMT_09",
+        doi_thu: 10,
+        thu_tu: 3,
+        chi_nhanh: "Trục Chính Thống",
+        truc_chinh: false,
+        ho_ten: "Trần Duệ Tông (Trần Kính)",
+        ten_hieu: "Miếu hiệu Duệ Tông • Niên hiệu Long Khánh",
+        gioi_tinh: "Nam",
+        ngay_sinh: "1337",
+        con_song: false,
+        ngay_mat_am: "23/01",
+        ngay_mat_duong: "1377",
+        vo_chong: "Gia Từ Hoàng Hậu Lê Thị",
+        mo_phan: "Hy Lăng, An Sinh, Đông Triều, Quảng Ninh",
+        danh_hieu: "Dũng Liệt Quân Vương",
+        so_vang: true,
+        tieu_su: "Em vua Trần Nghệ Tông, chí khí cương nghị quả cảm, chấn chỉnh quân đội bảo vệ biên cương phía Nam Tổ quốc.",
+        cong_duc: "Vì nước quên thân nơi chiến trường biên viễn."
+    },
+
+    /* =================== CHI 1: NHÁNH AN SINH VƯƠNG & ĐỨC THÁNH TRẦN HƯNG ĐẠO =================== */
+    {
+        id: "TQKhang_06",
+        parent_id: "TL_05",
+        doi_thu: 6,
+        thu_tu: 1,
+        chi_nhanh: "Chi 1 (An Sinh Vương & Hưng Đạo Vương)",
+        truc_chinh: false,
+        ho_ten: "Trần Quốc Khang",
+        ten_hieu: "Tĩnh Quốc Đại Vương",
+        gioi_tinh: "Nam",
+        ngay_sinh: "1237",
+        con_song: false,
+        ngay_mat_am: "15/07",
+        ngay_mat_duong: "1300",
+        vo_chong: "Phu nhân Vương tộc",
+        mo_phan: "Diễn Châu, tỉnh Nghệ An",
+        danh_hieu: "Tĩnh Quốc Đại Vương",
+        so_vang: false,
+        tieu_su: "Con trưởng An Sinh Vương Trần Liễu, trấn thủ vùng Hoan — Diễn, khuyến nông lập ấp, giữ yên miền biên viễn.",
+        cong_duc: "An dân mở đất vùng Nghệ — Tĩnh."
+    },
+    {
+        id: "TTT_06",
+        parent_id: "TL_05",
+        doi_thu: 6,
+        thu_tu: 2,
+        chi_nhanh: "Chi 1 (An Sinh Vương & Hưng Đạo Vương)",
+        truc_chinh: false,
+        ho_ten: "Trần Tung (Tuệ Trung Thượng Sĩ)",
+        ten_hieu: "Tuệ Trung Thượng Sĩ — Hưng Ninh Vương",
+        gioi_tinh: "Nam",
+        ngay_sinh: "1230",
+        con_song: false,
+        ngay_mat_am: "01/04",
+        ngay_mat_duong: "1291",
+        vo_chong: "Chính thất Phu nhân",
+        mo_phan: "Dưỡng Chân trang, ấp Tịnh Bang (nay thuộc Vĩnh Bảo, Hải Phòng)",
+        danh_hieu: "Tuệ Trung Thượng Sĩ — Đại Thiền Sư Triều Trần",
+        so_vang: true,
+        tieu_su: "Con An Sinh Vương Trần Liễu, anh ruột Hưng Đạo Đại Vương. Võ tướng dũng lược trong 3 lần đánh thắng quân Nguyên Mông và bậc đại sư Thiền học khai tâm cho Phật Hoàng Trần Nhân Tông.",
+        cong_duc: "Trước tác 'Tuệ Trung Thượng Sĩ Ngữ Lục' — ngọn đuốc dẫn đường cho Thiền phái Trúc Lâm."
+    },
+    {
+        id: "TQT_06",
+        parent_id: "TL_05",
+        doi_thu: 6,
+        thu_tu: 3,
+        chi_nhanh: "Chi 1 (An Sinh Vương & Hưng Đạo Vương)",
+        truc_chinh: true,
+        ho_ten: "Trần Quốc Tuấn (Hưng Đạo Đại Vương)",
+        ten_hieu: "Quốc Công Tiết Chế Nhân Vũ Hưng Đạo Đại Vương — Đức Thánh Trần",
+        gioi_tinh: "Nam",
+        ngay_sinh: "1228",
+        con_song: false,
+        ngay_mat_am: "20/08",
+        ngay_mat_duong: "03/10/1300",
+        vo_chong: "Thiên Thành Công Chúa Trần Thị Dung",
+        mo_phan: "Đền Kiếp Bạc (TP. Chí Linh, Hải Dương) & Đền Bảo Lộc (Mỹ Lộc, Nam Định)",
+        danh_hieu: "Đức Thánh Trần — Anh Hùng Dân Tộc & Danh Nhân Quân Sự Thế Giới",
+        so_vang: true,
+        tieu_su: "Con thứ ba An Sinh Vương Trần Liễu. Quốc công Tiết chế thống lĩnh toàn quân Đại Việt đánh tan 50 vạn quân xâm lược Nguyên Mông (1285, 1288) với đại thắng Bạch Đằng Giang chấn động hoàn cầu. Ngài gác bỏ niềm riêng gia tộc vì đại nghĩa giang sơn, viết nên thiên cổ hùng văn 'Hịch Tướng Sĩ' và 'Binh Thư Yếu Lược'.",
+        cong_duc: "Bảo tồn giang sơn Đại Việt, được muôn dân suy tôn Đức Thánh Trần Cửu Thiên Vũ Đế hương khói vạn đời."
+    },
+    {
+        id: "TQN_07",
+        parent_id: "TQT_06",
+        doi_thu: 7,
+        thu_tu: 1,
+        chi_nhanh: "Chi 1 (An Sinh Vương & Hưng Đạo Vương)",
+        truc_chinh: false,
+        ho_ten: "Trần Quốc Nghiễn",
+        ten_hieu: "Hưng Vũ Đại Vương",
+        gioi_tinh: "Nam",
+        ngay_sinh: "Khoảng 1250",
+        con_song: false,
+        ngay_mat_am: "24/04",
+        ngay_mat_duong: "",
+        vo_chong: "Vương phi",
+        mo_phan: "Đền Đức Ông Trần Quốc Nghiễn, chân núi Bài Thơ, TP. Hạ Long, Quảng Ninh",
+        danh_hieu: "Hưng Vũ Đại Vương",
+        so_vang: true,
+        tieu_su: "Con trưởng Hưng Đạo Đại Vương, dũng tướng tiên phong lập đại công chống Nguyên Mông và trấn giữ vùng biển Đông Bắc.",
+        cong_duc: "Giữ yên bờ cõi vùng biển Hạ Long — Đông Bắc."
+    },
+    {
+        id: "TQU_07",
+        parent_id: "TQT_06",
+        doi_thu: 7,
+        thu_tu: 2,
+        chi_nhanh: "Chi 1 (An Sinh Vương & Hưng Đạo Vương)",
+        truc_chinh: false,
+        ho_ten: "Trần Quốc Uất",
+        ten_hieu: "Hưng Hiến Đại Vương",
+        gioi_tinh: "Nam",
+        ngay_sinh: "Khoảng 1252",
+        con_song: false,
+        ngay_mat_am: "18/06",
+        ngay_mat_duong: "",
+        vo_chong: "Vương phi",
+        mo_phan: "Vạn Kiếp, Chí Linh, Hải Dương",
+        danh_hieu: "Hưng Hiến Vương",
+        so_vang: true,
+        tieu_su: "Con thứ hai Hưng Đạo Đại Vương, lập nhiều chiến công tại Vạn Kiếp và Lục Đầu Giang.",
+        cong_duc: "Danh tướng hộ quốc triều Trần."
+    },
+    {
+        id: "TQTang_07",
+        parent_id: "TQT_06",
+        doi_thu: 7,
+        thu_tu: 3,
+        chi_nhanh: "Chi 1 (An Sinh Vương & Hưng Đạo Vương)",
+        truc_chinh: false,
+        ho_ten: "Trần Quốc Tảng",
+        ten_hieu: "Hưng Nhượng Đại Vương — Tiết Độ Sứ",
+        gioi_tinh: "Nam",
+        ngay_sinh: "1252",
+        con_song: false,
+        ngay_mat_am: "16/08",
+        ngay_mat_duong: "1313",
+        vo_chong: "Chính thất Phu nhân",
+        mo_phan: "Đền Cửa Ông, phường Cửa Ông, TP. Cẩm Phả, tỉnh Quảng Ninh",
+        danh_hieu: "Hưng Nhượng Đại Vương — Đức Ông Đền Cửa Ông",
+        so_vang: true,
+        tieu_su: "Con thứ ba Hưng Đạo Đại Vương, Tiết độ sứ trấn thủ biên ải duyên hải Đông Bắc suốt nhiều thập kỷ.",
+        cong_duc: "Được nhân dân suy tôn Đức Ông Cửa Ông, lập đền thờ uy nghi bên vịnh Bái Tử Long."
+    },
+    {
+        id: "TQH_07",
+        parent_id: "TQT_06",
+        doi_thu: 7,
+        thu_tu: 4,
+        chi_nhanh: "Chi 1 (An Sinh Vương & Hưng Đạo Vương)",
+        truc_chinh: false,
+        ho_ten: "Trần Quốc Hiện",
+        ten_hieu: "Hưng Trí Đại Vương",
+        gioi_tinh: "Nam",
+        ngay_sinh: "Khoảng 1254",
+        con_song: false,
+        ngay_mat_am: "12/10",
+        ngay_mat_duong: "",
+        vo_chong: "Phu nhân họ Đỗ",
+        mo_phan: "Vùng duyên hải Hải Phòng — Quảng Ninh",
+        danh_hieu: "Hưng Trí Vương",
+        so_vang: true,
+        tieu_su: "Con thứ tư Hưng Đạo Đại Vương, lập công lớn trên sông Bạch Đằng năm 1288 và khai hoang lập ấp vùng ven biển.",
+        cong_duc: "Quai đê lấn biển, dạy dân nghề nông và làm muối."
+    },
+    {
+        id: "TBT_07",
+        parent_id: "TQT_06",
+        doi_thu: 7,
+        thu_tu: 5,
+        chi_nhanh: "Chi 1 (An Sinh Vương & Hưng Đạo Vương)",
+        truc_chinh: false,
+        ho_ten: "Trần Thị Trinh",
+        ten_hieu: "Khâm Từ Bảo Thánh Hoàng Thái Hậu",
+        gioi_tinh: "Nữ",
+        ngay_sinh: "1259",
+        con_song: false,
+        ngay_mat_am: "13/09",
+        ngay_mat_duong: "1293",
+        vo_chong: "Đức Phật Hoàng Trần Nhân Tông",
+        mo_phan: "Đức Lăng, Hưng Hà, Thái Bình",
+        danh_hieu: "Khâm Từ Bảo Thánh Hoàng Hậu",
+        so_vang: true,
+        tieu_su: "Con gái trưởng Hưng Đạo Đại Vương, Hoàng hậu của vua Trần Nhân Tông, thân mẫu vua Trần Anh Tông.",
+        cong_duc: "Mẫu nghi thiên hạ từ bi hiền đức."
+    },
+    {
+        id: "TAN_07",
+        parent_id: "TQT_06",
+        doi_thu: 7,
+        thu_tu: 6,
+        chi_nhanh: "Chi 1 (An Sinh Vương & Hưng Đạo Vương)",
+        truc_chinh: false,
+        ho_ten: "Anh Nguyên Quận Chúa",
+        ten_hieu: "Anh Nguyên Quận Chúa Phu nhân",
+        gioi_tinh: "Nữ",
+        ngay_sinh: "Khoảng 1262",
+        con_song: false,
+        ngay_mat_am: "06/06",
+        ngay_mat_duong: "",
+        vo_chong: "Điện Tiền Chỉ Huy Sứ Phạm Ngũ Lão",
+        mo_phan: "Làng Phù Ủng, huyện Ân Thi, tỉnh Hưng Yên",
+        danh_hieu: "Anh Nguyên Quận Chúa",
+        so_vang: true,
+        tieu_su: "Con gái Hưng Đạo Đại Vương, kết duyên cùng danh tướng Phạm Ngũ Lão, trọn đạo hiền nội trợ quốc.",
+        cong_duc: "Góp sức nâng đỡ bậc danh tướng bách chiến bách thắng của triều Trần."
+    },
+    {
+        id: "TQTr_08",
+        parent_id: "TQTang_07",
+        doi_thu: 8,
+        thu_tu: 1,
+        chi_nhanh: "Chi 1 (An Sinh Vương & Hưng Đạo Vương)",
+        truc_chinh: false,
+        ho_ten: "Trần Quang Triều",
+        ten_hieu: "Văn Huệ Vương — Bích Động Thi Xã",
+        gioi_tinh: "Nam",
+        ngay_sinh: "1286",
+        con_song: false,
+        ngay_mat_am: "15/08",
+        ngay_mat_duong: "1325",
+        vo_chong: "Thượng Chân Công Chúa",
+        mo_phan: "Chùa Quỳnh Lâm, Đông Triều, Quảng Ninh",
+        danh_hieu: "Nhập Nội Kiểm Hiệu Tư Đồ — Văn Huệ Vương",
+        so_vang: true,
+        tieu_su: "Con trai Hưng Nhượng Vương Trần Quốc Tảng, sáng lập Bích Động Thi Xã tại chùa Quỳnh Lâm.",
+        cong_duc: "Tác giả 'Cúc Đường Di Thảo', chấn hưng thi ca tao đàn thời Trần."
+    },
+
+    /* =================== CHI 2: NHÁNH CHIÊU MINH ĐẠI VƯƠNG & CHIÊU VĂN VƯƠNG =================== */
+    {
+        id: "TQK_06",
+        parent_id: "TT_05",
+        doi_thu: 6,
+        thu_tu: 2,
+        chi_nhanh: "Chi 2 (Chiêu Minh Vương & Chiêu Văn Vương)",
+        truc_chinh: false,
+        ho_ten: "Trần Quang Khải (Chiêu Minh Đại Vương)",
+        ten_hieu: "Thượng Tướng Thái Sư — Chiêu Minh Đại Vương",
+        gioi_tinh: "Nam",
+        ngay_sinh: "1241",
+        con_song: false,
+        ngay_mat_am: "03/07",
+        ngay_mat_duong: "26/07/1294",
+        vo_chong: "Phụng Dương Công Chúa",
+        mo_phan: "Đền thờ Thượng Tướng Trần Quang Khải, huyện Ý Yên / Lộc Vượng, Nam Định",
+        danh_hieu: "Thượng Tướng Thái Sư — Tể Tướng Đầu Triều",
+        so_vang: true,
+        tieu_su: "Con thứ ba vua Trần Thái Tông, Thượng tướng Thái sư văn võ toàn tài, chỉ huy đại thắng Chương Dương Độ (1285) và để lại bài thơ bất hủ 'Tụng Giá Hoàn Kinh Sư'.",
+        cong_duc: "Tể tướng trụ cột suốt hai triều Thánh Tông — Nhân Tông, cùng Hưng Đạo Vương kết chặt tình đoàn kết tông tộc."
+    },
+    {
+        id: "TND_06",
+        parent_id: "TT_05",
+        doi_thu: 6,
+        thu_tu: 3,
+        chi_nhanh: "Chi 2 (Chiêu Minh Vương & Chiêu Văn Vương)",
+        truc_chinh: false,
+        ho_ten: "Trần Nhật Duật (Chiêu Văn Vương)",
+        ten_hieu: "Tá Thánh Thái Sư — Chiêu Văn Đại Vương",
+        gioi_tinh: "Nam",
+        ngay_sinh: "1255",
+        con_song: false,
+        ngay_mat_am: "26/05",
+        ngay_mat_duong: "1330",
+        vo_chong: "Trinh Huệ Phu nhân",
+        mo_phan: "Vùng Lục Đầu Giang, Chí Linh, Hải Dương",
+        danh_hieu: "Tá Thánh Thái Sư — Nhà Ngoại Giao & Văn Hóa Lỗi Lạc",
+        so_vang: true,
+        tieu_su: "Con thứ sáu vua Trần Thái Tông, danh tướng đại thắng Hàm Tử Quan (1285), thông thạo nhiều ngoại ngữ và tập quán các dân tộc, phò tá 4 đời vua Trần.",
+        cong_duc: "Bình định biên cương bằng uy đức và ngoại giao hòa hiếu, xây dựng nhã nhạc cung đình."
+    },
+    {
+        id: "TDT_07",
+        parent_id: "TQK_06",
+        doi_thu: 7,
+        thu_tu: 1,
+        chi_nhanh: "Chi 2 (Chiêu Minh Vương & Chiêu Văn Vương)",
+        truc_chinh: false,
+        ho_ten: "Trần Đạo Tái",
+        ten_hieu: "Văn Túc Vương",
+        gioi_tinh: "Nam",
+        ngay_sinh: "Khoảng 1270",
+        con_song: false,
+        ngay_mat_am: "08/11",
+        ngay_mat_duong: "",
+        vo_chong: "Bảo Huệ Phu nhân",
+        mo_phan: "Côn Sơn, Chí Linh, Hải Dương",
+        danh_hieu: "Văn Túc Vương",
+        so_vang: false,
+        tieu_su: "Con trưởng Chiêu Minh Đại Vương Trần Quang Khải, nổi tiếng văn chương nho nhã.",
+        cong_duc: "Kế thừa truyền thống thi lễ gia phong."
+    },
+    {
+        id: "TNQ_07",
+        parent_id: "TND_06",
+        doi_thu: 7,
+        thu_tu: 1,
+        chi_nhanh: "Chi 2 (Chiêu Minh Vương & Chiêu Văn Vương)",
+        truc_chinh: false,
+        ho_ten: "Trần Nhật Quang",
+        ten_hieu: "Cương Giản Vương",
+        gioi_tinh: "Nam",
+        ngay_sinh: "Khoảng 1285",
+        con_song: false,
+        ngay_mat_am: "19/09",
+        ngay_mat_duong: "",
+        vo_chong: "Vương tộc Phu nhân",
+        mo_phan: "Phủ Thiên Trường, Nam Định",
+        danh_hieu: "Cương Giản Vương",
+        so_vang: false,
+        tieu_su: "Con trai Chiêu Văn Vương Trần Nhật Duật, cương trực khoan hòa, dự bàn chính sự triều Minh Tông.",
+        cong_duc: "Phụng sự triều chính trung cần."
+    },
+    {
+        id: "TNDan_08",
+        parent_id: "TDT_07",
+        doi_thu: 8,
+        thu_tu: 1,
+        chi_nhanh: "Chi 2 (Chiêu Minh Vương & Chiêu Văn Vương)",
+        truc_chinh: false,
+        ho_ten: "Trần Nguyên Đán",
+        ten_hieu: "Chương Túc Quốc Thượng Phụ — Băng Hồ Tướng Công",
+        gioi_tinh: "Nam",
+        ngay_sinh: "1325",
+        con_song: false,
+        ngay_mat_am: "15/11",
+        ngay_mat_duong: "1390",
+        vo_chong: "Chính thất Phu nhân",
+        mo_phan: "Động Thanh Hư, núi Côn Sơn, TP. Chí Linh, tỉnh Hải Dương",
+        danh_hieu: "Đại Tư Đồ — Nhà Thiên Văn Lịch Pháp Đại Việt",
+        so_vang: true,
+        tieu_su: "Cháu nội Chiêu Minh Đại Vương Trần Quang Khải, quan Đại tư đồ triều Nghệ Tông, tác giả 'Bách Thế Thông Kỷ Thư' và 'Băng Hồ Ngọc Lập Tập', ông ngoại của Danh nhân văn hóa thế giới Nguyễn Trãi.",
+        cong_duc: "Bảo tồn tinh hoa học thuật thời Trần và dưỡng dục anh hùng dân tộc Nguyễn Trãi."
+    },
+    {
+        id: "TTThai_09",
+        parent_id: "TNDan_08",
+        doi_thu: 9,
+        thu_tu: 1,
+        chi_nhanh: "Chi 2 (Chiêu Minh Vương & Chiêu Văn Vương)",
+        truc_chinh: false,
+        ho_ten: "Trần Thị Thái",
+        ten_hieu: "Trần Phu nhân — Thân mẫu Ức Trai Nguyễn Trãi",
+        gioi_tinh: "Nữ",
+        ngay_sinh: "Khoảng 1360",
+        con_song: false,
+        ngay_mat_am: "20/10",
+        ngay_mat_duong: "1390",
+        vo_chong: "Thái học sinh Nguyễn Phi Khanh (Nguyễn Ứng Long)",
+        mo_phan: "Nhị Khê, huyện Thường Tín, Hà Nội",
+        danh_hieu: "Thân Mẫu Danh Nhân Văn Hóa Thế Giới Nguyễn Trãi",
+        so_vang: true,
+        tieu_su: "Ái nữ Đại tư đồ Trần Nguyên Đán, truyền lại khí phách Đông A và tâm hồn nhân nghĩa cho người con kiệt xuất Nguyễn Trãi.",
+        cong_duc: "Sinh thành và hun đúc nhân cách Đại anh hùng dân tộc Nguyễn Trãi."
+    },
+
+    /* =================== CHI HỌ TRẦN LÀNG NAM (ĐỜI 6 -> ĐỜI 24, NỐI TRỰC HỆ TỪ AN SINH VƯƠNG TL_05) =================== */
+    {
+        id: "LN_06_Tri",
+        parent_id: "TL_05",
+        doi_thu: 6,
+        thu_tu: 4,
+        chi_nhanh: "Chi Họ Trần Làng Nam",
+        truc_chinh: true,
+        ho_ten: "Trần Trí",
+        ten_hieu: "Cụ Tổ Trần Trí — Thượng Tổ Chi Họ Trần Làng Nam",
+        gioi_tinh: "Nam",
+        ngay_sinh: "Khoảng 1235",
+        con_song: false,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "Chính thất Phu nhân",
+        mo_phan: "Khu lăng mộ An Sinh, Đông Triều, Quảng Ninh",
+        danh_hieu: "Vương Tử Triều Trần — Thượng Tổ Nhánh Làng Nam",
+        so_vang: true,
+        tieu_su: "Con trai An Sinh Vương Trần Liễu, anh em ruột với Hưng Đạo Đại Vương Trần Quốc Tuấn và Tuệ Trung Thượng Sĩ Trần Tung. Cụ phụng dưỡng phụ vương và trông coi điền trang duyên hải.",
+        cong_duc: "Khởi nguồn huyết mạch truyền thừa xuống Chi Họ Trần Làng Nam."
+    },
+    {
+        id: "LN_07_QuocHien",
+        parent_id: "LN_06_Tri",
+        doi_thu: 7,
+        thu_tu: 1,
+        chi_nhanh: "Chi Họ Trần Làng Nam",
+        truc_chinh: true,
+        ho_ten: "Trần Quốc Hiển",
+        ten_hieu: "Cụ Quốc Hiển — Khởi Tổ Chi Họ Trần Làng Nam",
+        gioi_tinh: "Nam",
+        ngay_sinh: "Khoảng 1260",
+        con_song: false,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "Chính thất Phu nhân",
+        mo_phan: "Khu lăng tẩm Cồn Cả, xã Cát Thành, huyện Trực Ninh, tỉnh Nam Định",
+        danh_hieu: "Khởi Tổ Chi Họ Trần Làng Nam",
+        so_vang: true,
+        tieu_su: "Con trai Cụ Trần Trí. Qua biến cố lịch sử cuối thế kỷ XIV (1381), chi tộc tạm lánh nạn đổi chữ để bảo toàn huyết thống vương tộc, dời về vùng bãi bồi Cồn Cả (Trực Ninh, Nam Định) khai hoang lập ấp, mở đầu cơ nghiệp Chi Họ Trần Làng Nam (nguyên thôn Lãng Nam, tổng Ninh Cường, xã Trực Cường, Trực Ninh, Nam Định — nay thuộc thôn Đồng Thái, xã Ninh Cường).",
+        cong_duc: "Khai khẩn đất bãi phù sa ven sông Ninh Cơ, bảo tồn huyết mạch tông thất Đông A truyền đời tại quê hương Làng Nam."
+    },
+    {
+        id: "LN_07_QuocToan",
+        parent_id: "LN_06_Tri",
+        doi_thu: 7,
+        thu_tu: 2,
+        chi_nhanh: "Chi Họ Trần Làng Nam",
+        truc_chinh: false,
+        ho_ten: "Trần Quốc Toản",
+        ten_hieu: "Vương tôn Quốc Toản",
+        gioi_tinh: "Nam",
+        ngay_sinh: "Khoảng 1258",
+        con_song: false,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "Phu nhân vương tộc",
+        mo_phan: "Đất tổ An Sinh",
+        danh_hieu: "Vương tôn Triều Trần",
+        so_vang: false,
+        tieu_su: "Con Cụ Trần Trí, anh em với Cụ Trần Quốc Hiển.",
+        cong_duc: "Gìn giữ gia phong tôn thất."
+    },
+    {
+        id: "LN_07_QuocUat",
+        parent_id: "LN_06_Tri",
+        doi_thu: 7,
+        thu_tu: 3,
+        chi_nhanh: "Chi Họ Trần Làng Nam",
+        truc_chinh: false,
+        ho_ten: "Trần Quốc Uất (Nhánh Cụ Trí)",
+        ten_hieu: "Vương tôn Quốc Uất",
+        gioi_tinh: "Nam",
+        ngay_sinh: "Khoảng 1262",
+        con_song: false,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "Phu nhân",
+        mo_phan: "Đất tổ An Sinh",
+        danh_hieu: "Vương tôn Triều Trần",
+        so_vang: false,
+        tieu_su: "Con Cụ Trần Trí.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_07_QuocTang",
+        parent_id: "LN_06_Tri",
+        doi_thu: 7,
+        thu_tu: 4,
+        chi_nhanh: "Chi Họ Trần Làng Nam",
+        truc_chinh: false,
+        ho_ten: "Trần Quốc Tảng (Nhánh Cụ Trí)",
+        ten_hieu: "Vương tôn Quốc Tảng",
+        gioi_tinh: "Nam",
+        ngay_sinh: "Khoảng 1264",
+        con_song: false,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "Phu nhân",
+        mo_phan: "Đất tổ An Sinh",
+        danh_hieu: "Vương tôn Triều Trần",
+        so_vang: false,
+        tieu_su: "Con Cụ Trần Trí.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_07_QuocNghia",
+        parent_id: "LN_06_Tri",
+        doi_thu: 7,
+        thu_tu: 5,
+        chi_nhanh: "Chi Họ Trần Làng Nam",
+        truc_chinh: false,
+        ho_ten: "Trần Quốc Nghĩa",
+        ten_hieu: "Vương tôn Quốc Nghĩa",
+        gioi_tinh: "Nam",
+        ngay_sinh: "Khoảng 1266",
+        con_song: false,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "Phu nhân",
+        mo_phan: "Đất tổ An Sinh",
+        danh_hieu: "Vương tôn Triều Trần",
+        so_vang: false,
+        tieu_su: "Con Cụ Trần Trí.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_07_CCTrinh",
+        parent_id: "LN_06_Tri",
+        doi_thu: 7,
+        thu_tu: 6,
+        chi_nhanh: "Chi Họ Trần Làng Nam",
+        truc_chinh: false,
+        ho_ten: "Công Chúa Trinh",
+        ten_hieu: "Quận Chúa Hoàng Tộc",
+        gioi_tinh: "Nữ",
+        ngay_sinh: "Khoảng 1268",
+        con_song: false,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "Phò mã Hoàng thất",
+        mo_phan: "Khu lăng mộ hoàng tộc",
+        danh_hieu: "Quận Chúa Triều Trần",
+        so_vang: false,
+        tieu_su: "Con gái Cụ Trần Trí, đoan trang hiền thục.",
+        cong_duc: "Giữ trọn gia giáo vương môn."
+    },
+    {
+        id: "LN_07_CCNguyen",
+        parent_id: "LN_06_Tri",
+        doi_thu: 7,
+        thu_tu: 7,
+        chi_nhanh: "Chi Họ Trần Làng Nam",
+        truc_chinh: false,
+        ho_ten: "Công Chúa Nguyên",
+        ten_hieu: "Quận Chúa Phu nhân",
+        gioi_tinh: "Nữ",
+        ngay_sinh: "Khoảng 1270",
+        con_song: false,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "Danh tướng triều Trần",
+        mo_phan: "Phù Ủng, Hưng Yên",
+        danh_hieu: "Quận Chúa Triều Trần",
+        so_vang: false,
+        tieu_su: "Con gái Cụ Trần Trí.",
+        cong_duc: "Phù trợ phu quân bảo quốc an dân."
+    },
+    {
+        id: "LN_08_VoVi",
+        parent_id: "LN_07_QuocHien",
+        doi_thu: 8,
+        thu_tu: 1,
+        chi_nhanh: "Chi Họ Trần Làng Nam",
+        truc_chinh: true,
+        ho_ten: "Cụ Tổ Vô Vi",
+        ten_hieu: "Đệ Bát Thế Tổ Hiệu Vô Vi",
+        gioi_tinh: "Nam",
+        ngay_sinh: "Khoảng 1290",
+        con_song: false,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "Chính thất Phu nhân",
+        mo_phan: "Vùng đất Cồn Cả, Trực Ninh, Nam Định",
+        danh_hieu: "Đệ Bát Thế Tổ Chi Làng Nam",
+        so_vang: false,
+        tieu_su: "Con trai trưởng Cụ Quốc Hiển. Tu dưỡng đạo đức thanh cao, lấy hiệu Vô Vi, truyền dạy con cháu lấy nông tang và hiếu đễ làm gốc.",
+        cong_duc: "Kế thừa tông mạch Chi Họ Trần Làng Nam."
+    },
+    {
+        id: "LN_08_QuangHuy",
+        parent_id: "LN_07_QuocHien",
+        doi_thu: 8,
+        thu_tu: 2,
+        chi_nhanh: "Chi Họ Trần Làng Nam",
+        truc_chinh: false,
+        ho_ten: "Cụ Quang Huy",
+        ten_hieu: "Tiền nhân Đời 8",
+        gioi_tinh: "Nam",
+        ngay_sinh: "Khoảng 1292",
+        con_song: false,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "Phu nhân",
+        mo_phan: "Khu mộ tổ Cồn Cả, Trực Ninh, Nam Định",
+        danh_hieu: "Tiền Nhân Đời 8",
+        so_vang: false,
+        tieu_su: "Con Cụ Quốc Hiển, em ruột Cụ Tổ Vô Vi.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_09_DucNghi",
+        parent_id: "LN_08_VoVi",
+        doi_thu: 9,
+        thu_tu: 1,
+        chi_nhanh: "Chi Họ Trần Làng Nam",
+        truc_chinh: true,
+        ho_ten: "Cụ Tổ Đức Nghị",
+        ten_hieu: "Đệ Cửu Thế Tổ",
+        gioi_tinh: "Nam",
+        ngay_sinh: "Khoảng 1320",
+        con_song: false,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "Chính thất Phu nhân",
+        mo_phan: "Nghĩa trang cổ Họ Trần, Trực Ninh, Nam Định",
+        danh_hieu: "Đệ Cửu Thế Tổ",
+        so_vang: false,
+        tieu_su: "Con Cụ Tổ Vô Vi, đức độ nghiêm nghị khoan hòa.",
+        cong_duc: "Gìn giữ nếp nhà hiếu nghĩa."
+    },
+    {
+        id: "LN_10_ChinhDao",
+        parent_id: "LN_09_DucNghi",
+        doi_thu: 10,
+        thu_tu: 1,
+        chi_nhanh: "Chi Họ Trần Làng Nam",
+        truc_chinh: true,
+        ho_ten: "Cụ Tổ Chính Đạo",
+        ten_hieu: "Đệ Thập Thế Tổ",
+        gioi_tinh: "Nam",
+        ngay_sinh: "Khoảng 1350",
+        con_song: false,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "Chính thất Phu nhân",
+        mo_phan: "Vùng đất cổ Trực Ninh, Nam Định",
+        danh_hieu: "Đệ Thập Thế Tổ",
+        so_vang: false,
+        tieu_su: "Con Cụ Đức Nghị, lấy chính đạo làm gia huấn dạy con cháu.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_11_ChanTu",
+        parent_id: "LN_10_ChinhDao",
+        doi_thu: 11,
+        thu_tu: 1,
+        chi_nhanh: "Chi Họ Trần Làng Nam",
+        truc_chinh: true,
+        ho_ten: "Cụ Tổ Chân Tu",
+        ten_hieu: "Thế Tổ Đời 11",
+        gioi_tinh: "Nam",
+        ngay_sinh: "Khoảng 1380",
+        con_song: false,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "Phu nhân",
+        mo_phan: "Đất tổ Làng Nam, Trực Ninh, Nam Định",
+        danh_hieu: "Thế Tổ Đời 11",
+        so_vang: false,
+        tieu_su: "Con Cụ Chính Đạo, cần lao chất phác, tích thiện tu nhân.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_12_CungChinh",
+        parent_id: "LN_11_ChanTu",
+        doi_thu: 12,
+        thu_tu: 1,
+        chi_nhanh: "Chi Họ Trần Làng Nam",
+        truc_chinh: true,
+        ho_ten: "Cụ Tổ Cung Chính",
+        ten_hieu: "Thế Tổ Đời 12",
+        gioi_tinh: "Nam",
+        ngay_sinh: "Khoảng 1410",
+        con_song: false,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "Phu nhân",
+        mo_phan: "Đất tổ Làng Nam, Trực Ninh, Nam Định",
+        danh_hieu: "Thế Tổ Đời 12",
+        so_vang: false,
+        tieu_su: "Con Cụ Chân Tu, khiêm cung chính trực.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_13_CungDung",
+        parent_id: "LN_12_CungChinh",
+        doi_thu: 13,
+        thu_tu: 1,
+        chi_nhanh: "Chi Họ Trần Làng Nam",
+        truc_chinh: true,
+        ho_ten: "Cụ Tổ Cung Dũng",
+        ten_hieu: "Thế Tổ Đời 13",
+        gioi_tinh: "Nam",
+        ngay_sinh: "Khoảng 1440",
+        con_song: false,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "Phu nhân",
+        mo_phan: "Đất tổ Làng Nam, Trực Ninh, Nam Định",
+        danh_hieu: "Thế Tổ Đời 13",
+        so_vang: false,
+        tieu_su: "Con Cụ Cung Chính, văn võ kiêm toàn, bảo vệ hương thôn.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_14_QuangTa",
+        parent_id: "LN_13_CungDung",
+        doi_thu: 14,
+        thu_tu: 1,
+        chi_nhanh: "Chi Họ Trần Làng Nam",
+        truc_chinh: true,
+        ho_ten: "Cụ Tổ Quang Tá",
+        ten_hieu: "Thế Tổ Đời 14",
+        gioi_tinh: "Nam",
+        ngay_sinh: "Khoảng 1470",
+        con_song: false,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "Phu nhân",
+        mo_phan: "Đất tổ Làng Nam, Trực Ninh, Nam Định",
+        danh_hieu: "Thế Tổ Đời 14",
+        so_vang: false,
+        tieu_su: "Con Cụ Cung Dũng, mở mang điền trang bãi bồi ven sông.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_15_DinhBa",
+        parent_id: "LN_14_QuangTa",
+        doi_thu: 15,
+        thu_tu: 1,
+        chi_nhanh: "Chi Họ Trần Làng Nam",
+        truc_chinh: true,
+        ho_ten: "Cụ Tổ Đình Bá",
+        ten_hieu: "Thế Tổ Đời 15",
+        gioi_tinh: "Nam",
+        ngay_sinh: "Khoảng 1500",
+        con_song: false,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "Phu nhân",
+        mo_phan: "Đất tổ Làng Nam, Trực Ninh, Nam Định",
+        danh_hieu: "Thế Tổ Đời 15",
+        so_vang: false,
+        tieu_su: "Con Cụ Quang Tá, bậc trưởng lão uy tín trong hương ước làng xã.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_16_KimLan",
+        parent_id: "LN_15_DinhBa",
+        doi_thu: 16,
+        thu_tu: 1,
+        chi_nhanh: "Chi Họ Trần Làng Nam",
+        truc_chinh: true,
+        ho_ten: "Cụ Tổ Kim Lan",
+        ten_hieu: "Thế Tổ Đời 16",
+        gioi_tinh: "Nam",
+        ngay_sinh: "Khoảng 1530",
+        con_song: false,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "Phu nhân",
+        mo_phan: "Đất tổ Làng Nam, Trực Ninh, Nam Định",
+        danh_hieu: "Thế Tổ Đời 16",
+        so_vang: false,
+        tieu_su: "Con Cụ Đình Bá, gia đạo hòa mục, trọng nghĩa tình.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_17_NghiPhon",
+        parent_id: "LN_16_KimLan",
+        doi_thu: 17,
+        thu_tu: 1,
+        chi_nhanh: "Chi Họ Trần Làng Nam",
+        truc_chinh: true,
+        ho_ten: "Cụ Tổ Nghi Phồn",
+        ten_hieu: "Thế Tổ Đời 17",
+        gioi_tinh: "Nam",
+        ngay_sinh: "Khoảng 1560",
+        con_song: false,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "Phu nhân",
+        mo_phan: "Đất tổ Làng Nam, Trực Ninh, Nam Định",
+        danh_hieu: "Thế Tổ Đời 17",
+        so_vang: false,
+        tieu_su: "Con Cụ Kim Lan, con cháu ngày một đông đúc phồn vinh.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_18_HuyMao",
+        parent_id: "LN_17_NghiPhon",
+        doi_thu: 18,
+        thu_tu: 1,
+        chi_nhanh: "Chi Họ Trần Làng Nam",
+        truc_chinh: true,
+        ho_ten: "Cụ Tổ Huy Mão",
+        ten_hieu: "Thế Tổ Đời 18",
+        gioi_tinh: "Nam",
+        ngay_sinh: "Khoảng 1590",
+        con_song: false,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "Phu nhân",
+        mo_phan: "Đất tổ Làng Nam, Trực Ninh, Nam Định",
+        danh_hieu: "Thế Tổ Đời 18",
+        so_vang: false,
+        tieu_su: "Con Cụ Nghi Phồn; đương thời năm Kỷ Tỵ (1629) trong họ có bài thơ cổ ca ngợi vùng đất thôn Cường — Làng Nam phù sa trù phú.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_19_QuyenTu",
+        parent_id: "LN_18_HuyMao",
+        doi_thu: 19,
+        thu_tu: 1,
+        chi_nhanh: "Chi Họ Trần Làng Nam",
+        truc_chinh: true,
+        ho_ten: "Cụ Ông Quyền Tự",
+        ten_hieu: "Hiệu Tự Quân — Tiền Nhân Phụng Tự Đời 19",
+        gioi_tinh: "Nam",
+        ngay_sinh: "Cuối thế kỷ XVIII",
+        con_song: false,
+        ngay_mat_am: "15/05",
+        ngay_mat_duong: "",
+        vo_chong: "Cụ Bà Phu nhân (Kỵ nhật 22/01 Âm lịch)",
+        mo_phan: "Nghĩa trang xứ Đồng Làng Nam, xã Ninh Cường, Trực Ninh, Nam Định",
+        danh_hieu: "Tiền Nhân Phụng Tự — Đời 19",
+        so_vang: true,
+        tieu_su: "Bậc tiền bối Đời thứ 19 của Chi Họ Trần Làng Nam, giữ quyền tự phụng thờ hương hỏa tổ tiên. Ngày giỗ Cụ Ông là 15 tháng 5 Âm lịch, ngày giỗ Cụ Bà là 22 tháng Giêng Âm lịch hằng năm được toàn chi trang trọng hành lễ.",
+        cong_duc: "Gìn giữ ngọn đèn hương hỏa Từ Đường Chi Họ Trần Làng Nam truyền lại cho muôn đời sau."
+    },
+    {
+        id: "LN_20_ChiHoa",
+        parent_id: "LN_19_QuyenTu",
+        doi_thu: 20,
+        thu_tu: 1,
+        chi_nhanh: "Chi Cụ Chí Hòa",
+        truc_chinh: true,
+        ho_ten: "Trần Văn Hòa (Cụ Chí Hòa)",
+        ten_hieu: "Hiệu Chí Hòa — Tiền Chi Trần Văn Hòa",
+        gioi_tinh: "Nam",
+        ngay_sinh: "Khoảng 1885",
+        con_song: false,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "Bà cả: Trần Quý Lương (Kỵ 12/04 ÂL); Bà hai: Trần Thị Yêm (Kỵ 16/02 ÂL)",
+        mo_phan: "Khu lăng mộ Làng Nam, xã Trực Cường, huyện Trực Ninh, tỉnh Nam Định",
+        danh_hieu: "Cụ Tổ Phân Nhánh Chí Hòa — Đời 20",
+        so_vang: true,
+        tieu_su: "Cụ Chí Hòa (Trần Văn Hòa) là bậc Thủy tổ của Phân nhánh Cụ Chí Hòa thuộc Chi Họ Trần Làng Nam. Cụ tính tình khoan hòa nhân hậu, cần kiệm gây dựng cơ nghiệp. Cụ Bà cả là Trần Quý Lương (kỵ 12/04 ÂL); Cụ Bà hai là Trần Thị Yêm (kỵ 16/02 ÂL). Cụ sinh hạ 3 người con trai lập thành 3 cành lớn: Cành ông Long, Cành ông Thịnh và Cành ông Vượng.",
+        cong_duc: "Khởi dựng Phân nhánh Cụ Chí Hòa sum suê phúc ấm truyền cho 3 cành con cháu."
+    },
+
+    /* =================== ĐỜI 21: BA CÀNH CON CỤ CHÍ HÒA =================== */
+    {
+        id: "LN_21_Long",
+        parent_id: "LN_20_ChiHoa",
+        doi_thu: 21,
+        thu_tu: 1,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Long",
+        truc_chinh: true,
+        ho_ten: "Trần Đức Long",
+        ten_hieu: "Cụ Cả Long — Trưởng Cành Đời 21",
+        gioi_tinh: "Nam",
+        ngay_sinh: "Khoảng 1915",
+        con_song: false,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "Cụ Bà Long (Chính thất)",
+        mo_phan: "Nghĩa trang Làng Nam, Trực Cường, Trực Ninh, Nam Định",
+        danh_hieu: "Trưởng Cành Cụ Chí Hòa — Đời 21",
+        so_vang: false,
+        tieu_su: "Con trai trưởng Cụ Chí Hòa, chăm lo phụng dưỡng cha mẹ và gìn giữ hương khói từ đường.",
+        cong_duc: "Đứng đầu cành trưởng Phân nhánh Cụ Chí Hòa."
+    },
+    {
+        id: "LN_21_Thinh",
+        parent_id: "LN_20_ChiHoa",
+        doi_thu: 21,
+        thu_tu: 2,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Văn Thịnh",
+        ten_hieu: "Cụ Hai Thịnh — Cành Thứ Hai Đời 21",
+        gioi_tinh: "Nam",
+        ngay_sinh: "Khoảng 1918",
+        con_song: false,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "Cụ Bà Thịnh (Chính thất)",
+        mo_phan: "Nghĩa trang Làng Nam, Trực Cường, Trực Ninh, Nam Định",
+        danh_hieu: "Trưởng Cành Hai — Đời 21",
+        so_vang: false,
+        tieu_su: "Con trai thứ hai Cụ Chí Hòa, hiền lương chất phác, con cháu đông đúc thuận hòa.",
+        cong_duc: "Gây dựng Cành ông Thịnh phát triển vững mạnh."
+    },
+    {
+        id: "LN_21_Vuong",
+        parent_id: "LN_20_ChiHoa",
+        doi_thu: 21,
+        thu_tu: 3,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Vượng",
+        truc_chinh: true,
+        ho_ten: "Trần Đức Vượng",
+        ten_hieu: "Cụ Ba Vượng — Cành Thứ Ba Đời 21",
+        gioi_tinh: "Nam",
+        ngay_sinh: "1924",
+        con_song: false,
+        ngay_mat_am: "21/07",
+        ngay_mat_duong: "29/08/1983",
+        vo_chong: "Cụ Bà Phạm Thị Nguyệt Em (1930 – Kỵ 18/03 ÂL, thọ 69 tuổi)",
+        mo_phan: "Nghĩa trang quê nhà Làng Nam (Đồng Thái, Ninh Cường, Trực Ninh, Nam Định)",
+        danh_hieu: "Trưởng Cành Ba — Đời 21",
+        so_vang: true,
+        tieu_su: "Con trai thứ ba Cụ Chí Hòa. Cụ sinh năm 1924, tạ thế ngày 21 tháng 7 năm Quý Hợi (1983), hưởng thọ 59 tuổi. Cụ Bà Phạm Thị Nguyệt Em sinh năm 1930, tạ thế ngày 18 tháng 3 năm Kỷ Mão (1999), hưởng thọ 69 tuổi. Hai Cụ trọn đạo phu thê nhân đức, sinh hạ và nuôi dạy hai nhánh con là ông Trần Văn Hưng và ông Trần Văn Cát.",
+        cong_duc: "Đặt nền móng hiếu học, nghĩa tình cho con cháu Cành ông Vượng."
+    },
+
+    /* =================== ĐỜI 22 =================== */
+    {
+        id: "LN_22_Cung",
+        parent_id: "LN_21_Long",
+        doi_thu: 22,
+        thu_tu: 1,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Long",
+        truc_chinh: false,
+        ho_ten: "Trần Văn Cung",
+        ten_hieu: "Ông Cung",
+        gioi_tinh: "Nam",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "Bà Cung",
+        mo_phan: "Quê hương Làng Nam, Ninh Cường, Nam Định",
+        danh_hieu: "Đời thứ 22 — Nhánh ông Long",
+        so_vang: false,
+        tieu_su: "Con trai Cụ Trần Đức Long.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_22_Khiem",
+        parent_id: "LN_21_Long",
+        doi_thu: 22,
+        thu_tu: 2,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Long",
+        truc_chinh: false,
+        ho_ten: "Trần Văn Khiêm",
+        ten_hieu: "Ông Khiêm",
+        gioi_tinh: "Nam",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "Bà Khiêm",
+        mo_phan: "Quê hương Làng Nam, Ninh Cường, Nam Định",
+        danh_hieu: "Đời thứ 22 — Nhánh ông Long",
+        so_vang: false,
+        tieu_su: "Con trai Cụ Trần Đức Long.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_22_Nhuan",
+        parent_id: "LN_21_Thinh",
+        doi_thu: 22,
+        thu_tu: 1,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Văn Nhuận",
+        ten_hieu: "Ông Nhuận",
+        gioi_tinh: "Nam",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "Bà Nhuận",
+        mo_phan: "Quê hương Làng Nam, Ninh Cường, Nam Định",
+        danh_hieu: "Đời thứ 22 — Nhánh ông Thịnh",
+        so_vang: false,
+        tieu_su: "Con trai Cụ Trần Văn Thịnh.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_22_Khien",
+        parent_id: "LN_21_Thinh",
+        doi_thu: 22,
+        thu_tu: 2,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Văn Khiên",
+        ten_hieu: "Ông Khiên",
+        gioi_tinh: "Nam",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "Bà Khiên",
+        mo_phan: "Quê hương Làng Nam, Ninh Cường, Nam Định",
+        danh_hieu: "Đời thứ 22 — Nhánh ông Thịnh",
+        so_vang: false,
+        tieu_su: "Con trai Cụ Trần Văn Thịnh.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_22_Hung_T",
+        parent_id: "LN_21_Thinh",
+        doi_thu: 22,
+        thu_tu: 3,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Văn Hùng",
+        ten_hieu: "Ông Hùng (Nhánh Thịnh)",
+        gioi_tinh: "Nam",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "Bà Hùng",
+        mo_phan: "Quê hương Làng Nam, Ninh Cường, Nam Định",
+        danh_hieu: "Đời thứ 22 — Nhánh ông Thịnh",
+        so_vang: false,
+        tieu_su: "Con trai Cụ Trần Văn Thịnh.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_22_Hung",
+        parent_id: "LN_21_Vuong",
+        doi_thu: 22,
+        thu_tu: 1,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Vượng",
+        truc_chinh: true,
+        ho_ten: "Trần Văn Hưng",
+        ten_hieu: "Ông Hưng — Trưởng Cành Ông Vượng",
+        gioi_tinh: "Nam",
+        ngay_sinh: "1957",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "Bà Nguyễn Thị Hạt (Sinh năm 1959, quê Đồng Thái, Ninh Cường)",
+        mo_phan: "Thôn Đồng Thái, xã Ninh Cường (Làng Nam, Trực Cường, Trực Ninh, Nam Định)",
+        danh_hieu: "Trưởng Cành Ông Vượng — Đời 22",
+        so_vang: true,
+        tieu_su: "Con trai cả của Cụ Trần Đức Vượng và Cụ Bà Phạm Thị Nguyệt Em, sinh năm 1957. Cùng Phu nhân là Bà Nguyễn Thị Hạt (sinh năm 1959) cần kiệm mẫu mực, nuôi dạy 4 người con Đời thứ 23 (Trần Văn Thoan, Trần Văn Thuần, Trần Văn Thế, Trần Thị Huyền) trưởng thành, hiếu thảo, thành đạt.",
+        cong_duc: "Chăm lo việc họ, gắn kết con cháu Chi Họ Trần Làng Nam hướng về cội nguồn Tiên Tổ."
+    },
+    {
+        id: "LN_22_Cat",
+        parent_id: "LN_21_Vuong",
+        doi_thu: 22,
+        thu_tu: 2,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Vượng",
+        truc_chinh: false,
+        ho_ten: "Trần Văn Cát",
+        ten_hieu: "Ông Cát (Cành Thứ)",
+        gioi_tinh: "Nam",
+        ngay_sinh: "1959",
+        con_song: false,
+        ngay_mat_am: "",
+        ngay_mat_duong: "2015",
+        vo_chong: "Bà Phạm Thị Biên",
+        mo_phan: "Nghĩa trang quê nhà Làng Nam, Ninh Cường, Nam Định",
+        danh_hieu: "Đời thứ 22 — Nhánh ông Vượng",
+        so_vang: false,
+        tieu_su: "Con trai thứ của Cụ Trần Đức Vượng, sinh năm 1959, mất năm 2015. Hiền hòa chất phác, thương yêu con cháu họ hàng.",
+        cong_duc: ""
+    },
+
+    /* =================== ĐỜI 23 =================== */
+    {
+        id: "LN_23_Thanh",
+        parent_id: "LN_22_Cung",
+        doi_thu: 23,
+        thu_tu: 1,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Long",
+        truc_chinh: false,
+        ho_ten: "Trần Văn Thành",
+        ten_hieu: "",
+        gioi_tinh: "Nam",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 23",
+        so_vang: false,
+        tieu_su: "Con trai ông Trần Văn Cung.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_23_Khoa",
+        parent_id: "LN_22_Khiem",
+        doi_thu: 23,
+        thu_tu: 1,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Long",
+        truc_chinh: false,
+        ho_ten: "Trần Văn Khoa",
+        ten_hieu: "",
+        gioi_tinh: "Nam",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 23",
+        so_vang: false,
+        tieu_su: "Con trai ông Trần Văn Khiêm.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_23_Huynh",
+        parent_id: "LN_22_Nhuan",
+        doi_thu: 23,
+        thu_tu: 1,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Văn Huỳnh",
+        ten_hieu: "",
+        gioi_tinh: "Nam",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 23",
+        so_vang: false,
+        tieu_su: "Con trai ông Trần Văn Nhuận.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_23_Hoang_N",
+        parent_id: "LN_22_Nhuan",
+        doi_thu: 23,
+        thu_tu: 2,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Văn Hoằng",
+        ten_hieu: "",
+        gioi_tinh: "Nam",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 23",
+        so_vang: false,
+        tieu_su: "Con trai ông Trần Văn Nhuận.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_23_Huyen_N",
+        parent_id: "LN_22_Nhuan",
+        doi_thu: 23,
+        thu_tu: 3,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Văn Huyến",
+        ten_hieu: "",
+        gioi_tinh: "Nam",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 23",
+        so_vang: false,
+        tieu_su: "Con trai ông Trần Văn Nhuận.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_23_Huan_N",
+        parent_id: "LN_22_Nhuan",
+        doi_thu: 23,
+        thu_tu: 4,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Văn Huấn",
+        ten_hieu: "",
+        gioi_tinh: "Nam",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 23",
+        so_vang: false,
+        tieu_su: "Con trai ông Trần Văn Nhuận.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_23_Huyen2_N",
+        parent_id: "LN_22_Nhuan",
+        doi_thu: 23,
+        thu_tu: 5,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Văn Huyên",
+        ten_hieu: "",
+        gioi_tinh: "Nam",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 23",
+        so_vang: false,
+        tieu_su: "Con trai ông Trần Văn Nhuận.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_23_Hoan_N",
+        parent_id: "LN_22_Nhuan",
+        doi_thu: 23,
+        thu_tu: 6,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Văn Hoan",
+        ten_hieu: "",
+        gioi_tinh: "Nam",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 23",
+        so_vang: false,
+        tieu_su: "Con trai ông Trần Văn Nhuận.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_23_Dai",
+        parent_id: "LN_22_Khien",
+        doi_thu: 23,
+        thu_tu: 1,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Văn Đại",
+        ten_hieu: "",
+        gioi_tinh: "Nam",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 23",
+        so_vang: false,
+        tieu_su: "Con trai ông Trần Văn Khiên.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_23_Thuong",
+        parent_id: "LN_22_Khien",
+        doi_thu: 23,
+        thu_tu: 2,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Văn Thưởng",
+        ten_hieu: "",
+        gioi_tinh: "Nam",
+        ngay_sinh: "",
+        con_song: false,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Nghĩa trang quê nhà Làng Nam, Ninh Cường, Nam Định",
+        danh_hieu: "Hậu duệ Đời 23",
+        so_vang: false,
+        tieu_su: "Con trai ông Trần Văn Khiên.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_23_Manh",
+        parent_id: "LN_22_Khien",
+        doi_thu: 23,
+        thu_tu: 3,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Văn Mạnh",
+        ten_hieu: "",
+        gioi_tinh: "Nam",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 23",
+        so_vang: false,
+        tieu_su: "Con trai ông Trần Văn Khiên.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_23_Tuan",
+        parent_id: "LN_22_Khien",
+        doi_thu: 23,
+        thu_tu: 4,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Văn Tuấn",
+        ten_hieu: "",
+        gioi_tinh: "Nam",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 23",
+        so_vang: false,
+        tieu_su: "Con trai ông Trần Văn Khiên.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_23_Van",
+        parent_id: "LN_22_Khien",
+        doi_thu: 23,
+        thu_tu: 5,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Văn Văn",
+        ten_hieu: "",
+        gioi_tinh: "Nam",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 23",
+        so_vang: false,
+        tieu_su: "Con trai ông Trần Văn Khiên.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_23_Minh_K",
+        parent_id: "LN_22_Khien",
+        doi_thu: 23,
+        thu_tu: 6,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Văn Minh",
+        ten_hieu: "",
+        gioi_tinh: "Nam",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 23",
+        so_vang: false,
+        tieu_su: "Con trai ông Trần Văn Khiên.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_23_Hiep",
+        parent_id: "LN_22_Hung_T",
+        doi_thu: 23,
+        thu_tu: 1,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Văn Hiệp",
+        ten_hieu: "",
+        gioi_tinh: "Nam",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 23",
+        so_vang: false,
+        tieu_su: "Con trai ông Trần Văn Hùng.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_23_Dien1",
+        parent_id: "LN_22_Hung_T",
+        doi_thu: 23,
+        thu_tu: 2,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Văn Điến",
+        ten_hieu: "",
+        gioi_tinh: "Nam",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 23",
+        so_vang: false,
+        tieu_su: "Con trai ông Trần Văn Hùng.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_23_Dien2",
+        parent_id: "LN_22_Hung_T",
+        doi_thu: 23,
+        thu_tu: 3,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Văn Điển",
+        ten_hieu: "",
+        gioi_tinh: "Nam",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 23",
+        so_vang: false,
+        tieu_su: "Con trai ông Trần Văn Hùng.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_23_Thoan",
+        parent_id: "LN_22_Hung",
+        doi_thu: 23,
+        thu_tu: 1,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Vượng",
+        truc_chinh: true,
+        ho_ten: "Trần Văn Thoan",
+        ten_hieu: "Trưởng nam — Đời 23",
+        gioi_tinh: "Nam",
+        ngay_sinh: "10/05/1979",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "Bà Vũ Thị Thúy (Sinh năm 1987, Bảo Lộc, Lâm Đồng)",
+        mo_phan: "Quê quán Làng Nam, Ninh Cường, Nam Định",
+        danh_hieu: "Hậu duệ Đời 23 — Trưởng nam ông Trần Văn Hưng",
+        so_vang: true,
+        tieu_su: "Con trai trưởng của ông Trần Văn Hưng và bà Nguyễn Thị Hạt, sinh ngày 10/05/1979. Cùng phu nhân Vũ Thị Thúy xây dựng gia đình hạnh phúc, sinh hạ 2 con là Trần Anh Đức và Trần Ngọc Trang.",
+        cong_duc: "Đóng góp tích cực tôn tạo Từ Đường và kết nối việc họ."
+    },
+    {
+        id: "LN_23_Thuan",
+        parent_id: "LN_22_Hung",
+        doi_thu: 23,
+        thu_tu: 2,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Vượng",
+        truc_chinh: true,
+        ho_ten: "Trần Văn Thuần",
+        ten_hieu: "Thứ nam — Khởi xướng & Số hóa Gia Phả Họ Trần Việt Nam",
+        gioi_tinh: "Nam",
+        ngay_sinh: "05/10/1981",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "Bà Tô Thị Mến (Sinh ngày 03/03/1983, Tam Hưng, Thanh Oai, Hà Nội)",
+        mo_phan: "Hà Nội • Quê gốc: Chi Họ Trần Làng Nam, Ninh Cường, Trực Ninh, Nam Định",
+        danh_hieu: "Khởi Xướng & Số Hóa Gia Phả Họ Trần Việt Nam — Hậu Duệ Đời 23 (ĐT/Zalo: 0977.181.611)",
+        so_vang: true,
+        tieu_su: "Con trai thứ hai của ông Trần Văn Hưng và bà Nguyễn Thị Hạt, sinh ngày 05/10/1981. Là người tâm huyết khởi xướng, khảo cứu phả điệp và xây dựng trọn bộ Website Gia Phả Số đa nền tảng (Offline-first / PWA) cho GIA PHẢ HỌ TRẦN VIỆT NAM và Chi Họ Trần Làng Nam. Phu nhân là bà Tô Thị Mến (sinh 03/03/1983, quê hương Nhân Lý, Tam Hưng, Thanh Oai, Hà Nội), vợ chồng hòa thuận, sinh hạ 3 người con gái chăm ngoan hiếu học: Trần Ngọc Anh, Trần Thúy Vân và Trần Kim Khánh.",
+        cong_duc: "Khởi xướng & Số hóa trọn bộ Gia Phả Họ Trần Việt Nam chạy 100% ngoại tuyến lưu truyền vạn thế."
+    },
+    {
+        id: "LN_23_The",
+        parent_id: "LN_22_Hung",
+        doi_thu: 23,
+        thu_tu: 3,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Vượng",
+        truc_chinh: false,
+        ho_ten: "Trần Văn Thế",
+        ten_hieu: "Tam nam — Đời 23",
+        gioi_tinh: "Nam",
+        ngay_sinh: "12/01/1983",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "Bà Mai Thanh Nga (Sinh năm 1983, Phú Lãm, Hà Đông, Hà Nội)",
+        mo_phan: "Hà Nội • Quê gốc: Làng Nam, Ninh Cường, Nam Định",
+        danh_hieu: "Hậu duệ Đời 23",
+        so_vang: true,
+        tieu_su: "Con trai thứ ba của ông Trần Văn Hưng và bà Nguyễn Thị Hạt, sinh ngày 12/01/1983. Kết duyên cùng bà Mai Thanh Nga, sinh hạ 2 con trai là Trần Quang Minh và Trần Phúc Nguyên.",
+        cong_duc: "Chung tay phụng sự từ đường và gắn kết anh em nội tộc."
+    },
+    {
+        id: "LN_23_Huyen",
+        parent_id: "LN_22_Hung",
+        doi_thu: 23,
+        thu_tu: 4,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Vượng",
+        truc_chinh: false,
+        ho_ten: "Trần Thị Huyền",
+        ten_hieu: "Út nữ — Đời 23",
+        gioi_tinh: "Nữ",
+        ngay_sinh: "1988",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "Xuất giá tại Chúc Sơn, Chương Mỹ, Hà Nội",
+        mo_phan: "Chúc Sơn, Chương Mỹ, Hà Nội",
+        danh_hieu: "Hậu duệ Đời 23",
+        so_vang: false,
+        tieu_su: "Con gái út của ông Trần Văn Hưng và bà Nguyễn Thị Hạt, sinh năm 1988, luôn thảo hiền hướng về quê cha đất tổ.",
+        cong_duc: "Giữ trọn đạo hiếu với cha mẹ và gia tộc."
+    },
+    {
+        id: "LN_23_Kien",
+        parent_id: "LN_22_Cat",
+        doi_thu: 23,
+        thu_tu: 1,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Vượng",
+        truc_chinh: false,
+        ho_ten: "Trần Văn Kiên",
+        ten_hieu: "",
+        gioi_tinh: "Nam",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 23",
+        so_vang: false,
+        tieu_su: "Con trai ông Trần Văn Cát và bà Phạm Thị Biên.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_23_Trang_C",
+        parent_id: "LN_22_Cat",
+        doi_thu: 23,
+        thu_tu: 2,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Vượng",
+        truc_chinh: false,
+        ho_ten: "Trần Thị Trang",
+        ten_hieu: "",
+        gioi_tinh: "Nữ",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 23",
+        so_vang: false,
+        tieu_su: "Con gái ông Trần Văn Cát và bà Phạm Thị Biên.",
+        cong_duc: ""
+    },
+
+    /* =================== ĐỜI 24: THẾ HỆ MẦM XANH =================== */
+    {
+        id: "LN_24_AnhDuc",
+        parent_id: "LN_23_Thoan",
+        doi_thu: 24,
+        thu_tu: 1,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Vượng",
+        truc_chinh: true,
+        ho_ten: "Trần Anh Đức",
+        ten_hieu: "Trưởng nam — Đời 24",
+        gioi_tinh: "Nam",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê gốc Làng Nam, Ninh Cường, Nam Định",
+        danh_hieu: "Hậu duệ Đời 24",
+        so_vang: false,
+        tieu_su: "Con trai ông Trần Văn Thoan và bà Vũ Thị Thúy.",
+        cong_duc: "Thế hệ kế thừa Đời thứ 24."
+    },
+    {
+        id: "LN_24_Trang",
+        parent_id: "LN_23_Thoan",
+        doi_thu: 24,
+        thu_tu: 2,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Vượng",
+        truc_chinh: false,
+        ho_ten: "Trần Ngọc Trang",
+        ten_hieu: "Ái nữ — Đời 24",
+        gioi_tinh: "Nữ",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê gốc Làng Nam, Ninh Cường, Nam Định",
+        danh_hieu: "Hậu duệ Đời 24",
+        so_vang: false,
+        tieu_su: "Con gái ông Trần Văn Thoan và bà Vũ Thị Thúy.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_24_NgocAnh",
+        parent_id: "LN_23_Thuan",
+        doi_thu: 24,
+        thu_tu: 1,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Vượng",
+        truc_chinh: false,
+        ho_ten: "Trần Ngọc Anh",
+        ten_hieu: "Trưởng nữ — Đời 24",
+        gioi_tinh: "Nữ",
+        ngay_sinh: "21/10/2008",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Hà Nội",
+        danh_hieu: "Hậu duệ Đời 24",
+        so_vang: false,
+        tieu_su: "Con gái đầu lòng của ông Trần Văn Thuần và bà Tô Thị Mến, sinh ngày 21/10/2008. Chăm ngoan, hiếu học.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_24_ThuyVan",
+        parent_id: "LN_23_Thuan",
+        doi_thu: 24,
+        thu_tu: 2,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Vượng",
+        truc_chinh: false,
+        ho_ten: "Trần Thúy Vân",
+        ten_hieu: "Thứ nữ — Đời 24",
+        gioi_tinh: "Nữ",
+        ngay_sinh: "26/09/2013",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Hà Nội",
+        danh_hieu: "Hậu duệ Đời 24",
+        so_vang: false,
+        tieu_su: "Con gái thứ hai của ông Trần Văn Thuần và bà Tô Thị Mến, sinh ngày 26/09/2013. Ngoan ngoãn, lễ phép.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_24_KimKhanh",
+        parent_id: "LN_23_Thuan",
+        doi_thu: 24,
+        thu_tu: 3,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Vượng",
+        truc_chinh: false,
+        ho_ten: "Trần Kim Khánh",
+        ten_hieu: "Tam nữ — Đời 24",
+        gioi_tinh: "Nữ",
+        ngay_sinh: "24/12/2017",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Hà Nội",
+        danh_hieu: "Hậu duệ Đời 24",
+        so_vang: false,
+        tieu_su: "Con gái út của ông Trần Văn Thuần và bà Tô Thị Mến, sinh ngày 24/12/2017. Thông minh, đáng yêu.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_24_QuangMinh",
+        parent_id: "LN_23_The",
+        doi_thu: 24,
+        thu_tu: 1,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Vượng",
+        truc_chinh: false,
+        ho_ten: "Trần Quang Minh",
+        ten_hieu: "Trưởng nam — Đời 24",
+        gioi_tinh: "Nam",
+        ngay_sinh: "2009",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Hà Nội",
+        danh_hieu: "Hậu duệ Đời 24",
+        so_vang: false,
+        tieu_su: "Con trai trưởng của ông Trần Văn Thế và bà Mai Thanh Nga, sinh năm 2009.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_24_PhucNguyen",
+        parent_id: "LN_23_The",
+        doi_thu: 24,
+        thu_tu: 2,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Vượng",
+        truc_chinh: false,
+        ho_ten: "Trần Phúc Nguyên",
+        ten_hieu: "Thứ nam — Đời 24",
+        gioi_tinh: "Nam",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Hà Nội",
+        danh_hieu: "Hậu duệ Đời 24",
+        so_vang: false,
+        tieu_su: "Con trai thứ của ông Trần Văn Thế và bà Mai Thanh Nga.",
+        cong_duc: ""
+    }
+];
+
+/**
+ * LỚP LƯU TRỮ INDEXEDDB ĐỘC LẬP CHO GIA PHẢ HỌ TRẦN VIỆT NAM
+ */
+class HoTranIDBStorage {
+    constructor() {
+        this.dbName = window.GIA_PHA_CONFIG.db_name;
+        this.dbVersion = 1;
+        this.db = null;
+    }
+
+    async open() {
+        if (this.db) return this.db;
+        if (!window.indexedDB) return null;
+
+        return new Promise((resolve) => {
+            const req = indexedDB.open(this.dbName, this.dbVersion);
+            req.onupgradeneeded = (e) => {
+                const db = e.target.result;
+                if (!db.objectStoreNames.contains("members")) {
+                    db.createObjectStore("members", { keyPath: "id" });
+                }
+                if (!db.objectStoreNames.contains("guestbook")) {
+                    db.createObjectStore("guestbook", { keyPath: "id", autoIncrement: true });
+                }
+                if (!db.objectStoreNames.contains("settings")) {
+                    db.createObjectStore("settings", { keyPath: "key" });
+                }
+                if (!db.objectStoreNames.contains("contributions")) {
+                    db.createObjectStore("contributions", { keyPath: "id", autoIncrement: true });
+                }
+            };
+            req.onsuccess = (e) => {
+                this.db = e.target.result;
+                resolve(this.db);
+            };
+            req.onerror = () => resolve(null);
+        });
+    }
+
+    async getAllMembers() {
+        const db = await this.open();
+        if (!db) return [];
+        return new Promise((resolve) => {
+            const tx = db.transaction("members", "readonly");
+            const req = tx.objectStore("members").getAll();
+            req.onsuccess = () => resolve(req.result || []);
+            req.onerror = () => resolve([]);
+        });
+    }
+
+    async saveAllMembers(members) {
+        const db = await this.open();
+        if (!db) return false;
+        return new Promise((resolve, reject) => {
+            const tx = db.transaction("members", "readwrite");
+            const store = tx.objectStore("members");
+            store.clear();
+            for (const m of members) store.put(m);
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => reject(tx.error);
+        });
+    }
+
+    async putMember(member) {
+        const db = await this.open();
+        if (!db) return false;
+        return new Promise((resolve, reject) => {
+            const tx = db.transaction("members", "readwrite");
+            const req = tx.objectStore("members").put(member);
+            req.onsuccess = () => resolve(true);
+            req.onerror = () => reject(req.error);
+        });
+    }
+
+    async deleteMember(id) {
+        const db = await this.open();
+        if (!db) return false;
+        return new Promise((resolve, reject) => {
+            const tx = db.transaction("members", "readwrite");
+            const req = tx.objectStore("members").delete(id);
+            req.onsuccess = () => resolve(true);
+            req.onerror = () => reject(req.error);
+        });
+    }
+
+    async addGuestbookEntry(entry) {
+        const db = await this.open();
+        if (!db) return false;
+        return new Promise((resolve, reject) => {
+            const tx = db.transaction("guestbook", "readwrite");
+            entry.thoi_gian = entry.thoi_gian || new Date().toISOString();
+            const req = tx.objectStore("guestbook").add(entry);
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+        });
+    }
+
+    async getAllGuestbook() {
+        const db = await this.open();
+        if (!db) return [];
+        return new Promise((resolve) => {
+            const tx = db.transaction("guestbook", "readonly");
+            const req = tx.objectStore("guestbook").getAll();
+            req.onsuccess = () => {
+                const list = req.result || [];
+                list.sort((a, b) => new Date(b.thoi_gian) - new Date(a.thoi_gian));
+                resolve(list);
+            };
+            req.onerror = () => resolve([]);
+        });
+    }
+
+    async addContribution(item) {
+        const db = await this.open();
+        if (!db) return false;
+        return new Promise((resolve, reject) => {
+            const tx = db.transaction("contributions", "readwrite");
+            item.thoi_gian = item.thoi_gian || new Date().toISOString();
+            const req = tx.objectStore("contributions").add(item);
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+        });
+    }
+
+    async getAllContributions() {
+        const db = await this.open();
+        if (!db) return [];
+        return new Promise((resolve) => {
+            const tx = db.transaction("contributions", "readonly");
+            const req = tx.objectStore("contributions").getAll();
+            req.onsuccess = () => resolve((req.result || []).reverse());
+            req.onerror = () => resolve([]);
+        });
+    }
+
+    async getSetting(key, defaultValue = null) {
+        const db = await this.open();
+        if (!db) return defaultValue;
+        return new Promise((resolve) => {
+            const tx = db.transaction("settings", "readonly");
+            const req = tx.objectStore("settings").get(key);
+            req.onsuccess = () => {
+                if (req.result && req.result.value !== undefined) resolve(req.result.value);
+                else resolve(defaultValue);
+            };
+            req.onerror = () => resolve(defaultValue);
+        });
+    }
+
+    async setSetting(key, value) {
+        const db = await this.open();
+        if (!db) return false;
+        return new Promise((resolve, reject) => {
+            const tx = db.transaction("settings", "readwrite");
+            const req = tx.objectStore("settings").put({ key, value });
+            req.onsuccess = () => resolve(true);
+            req.onerror = () => reject(req.error);
+        });
+    }
+}
+
+window.IDBStorage = new HoTranIDBStorage();
+
+/**
+ * BỘ QUẢN LÝ DỮ LIỆU GIA PHẢ HỌ TRẦN VIỆT NAM
+ */
+class FamilyDataManager {
+    constructor() {
+        this.members = [];
+        this.initialized = false;
+        this.SYNC_STORAGE_KEY = "hotran_vn2111_synced_members_v1";
+    }
+
+    readSyncedLocalStorage() {
+        try {
+            const raw = localStorage.getItem(this.SYNC_STORAGE_KEY);
+            if (!raw) return null;
+            const parsed = JSON.parse(raw);
+            return Array.isArray(parsed) && parsed.length > 0 ? parsed : null;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    writeSyncedLocalStorage(list) {
+        try {
+            localStorage.setItem(this.SYNC_STORAGE_KEY, JSON.stringify(list));
+            localStorage.setItem(window.GIA_PHA_CONFIG.storage_prefix + "last_sync_at", new Date().toISOString());
+        } catch (e) {}
+    }
+
+    async init() {
+        if (this.initialized) return;
+        const verKey = window.GIA_PHA_CONFIG.storage_prefix + "data_version";
+        let localVer = null;
+        try { localVer = localStorage.getItem(verKey); } catch (e) {}
+        const syncedLocal = this.readSyncedLocalStorage();
+        const storedVersion = localVer || (await window.IDBStorage.getSetting(verKey, null));
+        const storedMembers = await window.IDBStorage.getAllMembers();
+        const fileVersion = window.GIA_PHA_CONFIG.data_version;
+
+        if (storedVersion && storedVersion !== fileVersion) {
+            // Tệp data/data_gia_pha.js trên Web / GitHub HT1 vừa có phiên bản mới hơn -> Tự động đồng bộ về trình duyệt!
+            this.members = JSON.parse(JSON.stringify(window.DEFAULT_MEMBERS_HO_TRAN));
+            await window.IDBStorage.saveAllMembers(this.members);
+            await window.IDBStorage.setSetting(verKey, fileVersion);
+            try { localStorage.setItem(verKey, fileVersion); } catch (e) {}
+            this.writeSyncedLocalStorage(this.members);
+        } else if (syncedLocal && syncedLocal.length > 0) {
+            // Ưu tiên dữ liệu vừa thêm/sửa đồng bộ tức thì từ trang quản trị (hoạt động 100% cả trên file:// lẫn http://)
+            this.members = syncedLocal;
+            await window.IDBStorage.saveAllMembers(this.members);
+            await window.IDBStorage.setSetting(verKey, fileVersion);
+            try { localStorage.setItem(verKey, fileVersion); } catch (e) {}
+        } else if (!storedMembers || storedMembers.length === 0 || !storedVersion) {
+            this.members = JSON.parse(JSON.stringify(window.DEFAULT_MEMBERS_HO_TRAN));
+            await window.IDBStorage.saveAllMembers(this.members);
+            await window.IDBStorage.setSetting(verKey, fileVersion);
+            try { localStorage.setItem(verKey, fileVersion); } catch (e) {}
+            this.writeSyncedLocalStorage(this.members);
+        } else {
+            this.members = storedMembers;
+            try { localStorage.setItem(verKey, fileVersion); } catch (e) {}
+            this.writeSyncedLocalStorage(this.members);
+        }
+
+        // Tự động lắng nghe thay đổi từ tab Quản Trị để cập nhật trực tiếp sang Trang Chính mà không cần tải lại
+        window.addEventListener("storage", (ev) => {
+            if (ev.key === this.SYNC_STORAGE_KEY && ev.newValue) {
+                try {
+                    const updated = JSON.parse(ev.newValue);
+                    if (Array.isArray(updated) && updated.length > 0) {
+                        this.members = updated;
+                        this.sortMembers();
+                        if (typeof window.switchTab === "function" && window.currentTab) {
+                            window.switchTab(window.currentTab);
+                        }
+                    }
+                } catch (e) {}
+            }
+        });
+
+        // Khởi tạo lưu bút mẫu trang trọng nếu sổ lưu bút đang trống
+        const gb = await window.IDBStorage.getAllGuestbook();
+        if (!gb || gb.length === 0) {
+            await window.IDBStorage.addGuestbookEntry({
+                ten_nguoi_gui: "Trần Văn Thuần (Đời 23 — Chi Họ Trần Làng Nam)",
+                chi_nhanh: "Chi Họ Trần Làng Nam • ĐT/Zalo: 0977.181.611",
+                loi_chuc: "Con cháu đời thứ 23 thành kính dâng nén tâm hương bái vọng Đức Thủy Tổ Trần Kinh, Đức Thánh Trần Hưng Đạo Đại Vương cùng liệt vị Tiên Tổ Họ Trần Việt Nam và Chi Họ Trần Làng Nam. Nguyện cầu Tổ đức trường tồn, vạn đại anh linh phù hộ toàn tộc đoàn kết, hưng thịnh muôn đời!",
+                thoi_gian: new Date().toISOString()
+            });
+        }
+
+        this.sortMembers();
+        this.initialized = true;
+    }
+
+    sortMembers() {
+        this.members.sort((a, b) => {
+            const genDiff = (Number(a.doi_thu) || 0) - (Number(b.doi_thu) || 0);
+            if (genDiff !== 0) return genDiff;
+            const orderDiff = (Number(a.thu_tu) || 99) - (Number(b.thu_tu) || 99);
+            if (orderDiff !== 0) return orderDiff;
+            return String(a.id).localeCompare(String(b.id));
+        });
+    }
+
+    getAllMembers() {
+        return this.members;
+    }
+
+    getMemberById(id) {
+        return this.members.find(m => m.id === id) || null;
+    }
+
+    getChildren(parentId) {
+        return this.members
+            .filter(m => m.parent_id === parentId)
+            .sort((a, b) => (Number(a.thu_tu) || 99) - (Number(b.thu_tu) || 99));
+    }
+
+    isMemberInBranch(member, branch) {
+        if (!branch || branch === "Tất cả") return true;
+        const cn = String(member.chi_nhanh || "");
+        if (branch === "Trục Chính Thống") {
+            return cn === "Trục Chính Thống" || (member.truc_chinh && member.doi_thu <= 10 && !cn.includes("Làng Nam"));
+        }
+        if (branch === "Chi Họ Trần Làng Nam") {
+            return cn.includes("Làng Nam") || cn.includes("Chí Hòa");
+        }
+        if (branch === "Chi Cụ Chí Hòa") {
+            return cn.includes("Chí Hòa");
+        }
+        if (branch.includes("Nhánh ông Long")) return cn.includes("Nhánh ông Long");
+        if (branch.includes("Nhánh ông Thịnh")) return cn.includes("Nhánh ông Thịnh");
+        if (branch.includes("Nhánh ông Vượng")) return cn.includes("Nhánh ông Vượng");
+        if (branch.startsWith("Chi 1")) return cn.startsWith("Chi 1");
+        if (branch.startsWith("Chi 2")) return cn.startsWith("Chi 2");
+        return cn === branch || cn.includes(branch);
+    }
+
+    getFilteredMembersWithAncestors(branchFilter = "Tất cả") {
+        if (!branchFilter || branchFilter === "Tất cả") return this.members;
+        const matchedIds = new Set();
+        this.members.forEach(m => {
+            if (this.isMemberInBranch(m, branchFilter)) {
+                matchedIds.add(m.id);
+                let cur = m;
+                while (cur && cur.parent_id) {
+                    matchedIds.add(cur.parent_id);
+                    cur = this.getMemberById(cur.parent_id);
+                }
+            }
+        });
+        return this.members.filter(m => matchedIds.has(m.id));
+    }
+
+    buildTreeHierarchy(branchFilter = "Tất cả") {
+        const filtered = this.getFilteredMembersWithAncestors(branchFilter);
+        if (!filtered.length) return null;
+
+        const map = new Map();
+        filtered.forEach(m => map.set(m.id, { ...m, children: [] }));
+
+        let root = null;
+        filtered.forEach(m => {
+            const node = map.get(m.id);
+            if (m.parent_id && map.has(m.parent_id)) {
+                map.get(m.parent_id).children.push(node);
+            } else if (!root) {
+                root = node;
+            }
+        });
+
+        const sortTree = (node) => {
+            if (node.children && node.children.length > 0) {
+                node.children.sort((a, b) => (Number(a.thu_tu) || 99) - (Number(b.thu_tu) || 99));
+                node.children.forEach(sortTree);
+            }
+        };
+        if (root) sortTree(root);
+        return root;
+    }
+
+    normalizeVietnamese(str) {
+        if (!str) return "";
+        return String(str)
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/đ/g, "d")
+            .replace(/\s+/g, " ")
+            .trim();
+    }
+
+    searchMembers(query, isPrivacyMode = false) {
+        const qNorm = this.normalizeVietnamese(query);
+        if (!qNorm) return [];
+        const tokens = qNorm.split(" ").filter(Boolean);
+
+        return this.members.filter(m => {
+            const hay = this.normalizeVietnamese([
+                m.ho_ten,
+                m.ten_hieu,
+                m.chi_nhanh,
+                `doi ${m.doi_thu}`,
+                `doi thu ${m.doi_thu}`,
+                m.danh_hieu,
+                m.vo_chong,
+                m.mo_phan,
+                m.tieu_su,
+                m.cong_duc,
+                (!isPrivacyMode || !m.con_song) ? m.ngay_sinh : ""
+            ].join(" "));
+            return tokens.every(t => hay.includes(t));
+        });
+    }
+
+    getHonorList() {
+        return this.members.filter(m => m.so_vang || m.doi_thu <= 3);
+    }
+
+    getAnniversaries() {
+        const result = [];
+        this.members.forEach(m => {
+            if (!m.con_song && m.ngay_mat_am) {
+                const match = String(m.ngay_mat_am).match(/(\d{1,2})\s*[\/\-]\s*(\d{1,2})/);
+                if (match) {
+                    const lunarDay = parseInt(match[1], 10);
+                    const lunarMonth = parseInt(match[2], 10);
+                    if (lunarDay >= 1 && lunarDay <= 30 && lunarMonth >= 1 && lunarMonth <= 12) {
+                        result.push({
+                            member: m,
+                            lunarDay,
+                            lunarMonth,
+                            lunarDateStr: `${String(lunarDay).padStart(2, "0")}/${String(lunarMonth).padStart(2, "0")} ÂL`
+                        });
+                    }
+                }
+            }
+        });
+        return result;
+    }
+
+    getDeceasedWithoutDate() {
+        return this.members.filter(m => !m.con_song && (!m.ngay_mat_am || !/\d{1,2}\s*[\/\-]\s*\d{1,2}/.test(m.ngay_mat_am)));
+    }
+
+    async saveMember(memberData) {
+        const idx = this.members.findIndex(m => m.id === memberData.id);
+        if (idx >= 0) {
+            this.members[idx] = { ...this.members[idx], ...memberData };
+        } else {
+            this.members.push(memberData);
+        }
+        this.sortMembers();
+        this.writeSyncedLocalStorage(this.members);
+        await window.IDBStorage.putMember(this.getMemberById(memberData.id));
+        return true;
+    }
+
+    async deleteMember(id) {
+        const children = this.getChildren(id);
+        if (children.length > 0) {
+            throw new Error("Không thể xóa vị tiền nhân đang có con cháu trực thuộc. Vui lòng chuyển hoặc xóa các nút con trước.");
+        }
+        this.members = this.members.filter(m => m.id !== id);
+        this.writeSyncedLocalStorage(this.members);
+        await window.IDBStorage.deleteMember(id);
+        return true;
+    }
+
+    async replaceAllMembers(newList) {
+        this.members = newList;
+        this.sortMembers();
+        this.writeSyncedLocalStorage(this.members);
+        await window.IDBStorage.saveAllMembers(this.members);
+        return true;
+    }
+
+    async resetToDefault() {
+        this.members = JSON.parse(JSON.stringify(window.DEFAULT_MEMBERS_HO_TRAN));
+        this.sortMembers();
+        this.writeSyncedLocalStorage(this.members);
+        await window.IDBStorage.saveAllMembers(this.members);
+        return true;
+    }
+
+    /**
+     * Xuất toàn bộ cơ sở dữ liệu hiện hành thành tệp `data_gia_pha.js` chuẩn để sao lưu / cập nhật trực tiếp vào thư mục data/
+     */
+    generateDataGiaPhaJsSource() {
+        const cfgJson = JSON.stringify({
+            ...window.GIA_PHA_CONFIG,
+            data_version: "backup-" + new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-")
+        }, null, 4);
+        const membersJson = JSON.stringify(this.members, null, 4);
+
+        return `/**
+ * TỆP SAO LƯU CƠ SỞ DỮ LIỆU GIA PHẢ HỌ TRẦN VIỆT NAM (data_gia_pha.js)
+ * Xuất lúc: ${new Date().toLocaleString("vi-VN")}
+ * Hướng dẫn: Chép đè tệp này vào thư mục data/data_gia_pha.js để cập nhật dữ liệu gốc vĩnh viễn.
+ */
+
+window.GIA_PHA_CONFIG = ${cfgJson};
+
+window.DEFAULT_MEMBERS_HO_TRAN = ${membersJson};
+
+` + HoTranIDBStorage.toString() + `\n\nwindow.IDBStorage = new HoTranIDBStorage();\n\n` + FamilyDataManager.toString() + `\n\nwindow.familyDataManager = new FamilyDataManager();\n`;
+    }
+
+    /**
+     * Tính vai vế xưng hô tự động theo số đời & Tổ Phụ Chung Gần Nhất (LCA)
+     */
+    calculateKinship(idA, idB) {
+        const a = this.getMemberById(idA);
+        const b = this.getMemberById(idB);
+        if (!a || !b) return { error: "Không tìm thấy thành viên cần tra cứu." };
+        if (a.id === b.id) {
+            return {
+                personA: a,
+                personB: b,
+                lca: a,
+                genDiff: 0,
+                addressAtoB: "Chính bản thân",
+                addressBtoA: "Chính bản thân",
+                relationship: "Hai vị được chọn là cùng một thành viên trong gia phả."
+            };
+        }
+
+        const getAncestors = (node) => {
+            const path = [];
+            let cur = node;
+            const visited = new Set();
+            while (cur && !visited.has(cur.id)) {
+                visited.add(cur.id);
+                path.push(cur);
+                cur = cur.parent_id ? this.getMemberById(cur.parent_id) : null;
+            }
+            return path;
+        };
+
+        const pathA = getAncestors(a);
+        const pathB = getAncestors(b);
+        const setA = new Set(pathA.map(x => x.id));
+        const lca = pathB.find(x => setA.has(x.id)) || null;
+
+        const genA = Number(a.doi_thu) || 1;
+        const genB = Number(b.doi_thu) || 1;
+        const diff = genA - genB;
+        const isDirect = pathA.some(x => x.id === b.id) || pathB.some(x => x.id === a.id);
+
+        let addressAtoB = "";
+        let addressBtoA = "";
+        let relationship = "";
+
+        if (diff === 0) {
+            const sameParent = a.parent_id && a.parent_id === b.parent_id;
+            let orderA = Number(a.thu_tu) || 99;
+            let orderB = Number(b.thu_tu) || 99;
+            if (!sameParent && lca) {
+                const idxA = pathA.findIndex(x => x.id === lca.id);
+                const idxB = pathB.findIndex(x => x.id === lca.id);
+                if (idxA > 0 && idxB > 0) {
+                    orderA = Number(pathA[idxA - 1].thu_tu) || 99;
+                    orderB = Number(pathB[idxB - 1].thu_tu) || 99;
+                }
+            }
+            const aIsSenior = orderA <= orderB;
+            const kind = sameParent ? "ruột" : "họ đồng tông";
+            if (aIsSenior) {
+                addressAtoB = "Em";
+                addressBtoA = a.gioi_tinh === "Nam" ? "Anh" : "Chị";
+                relationship = `Cùng Đời thứ ${genA}. Theo thứ bậc tông chi, ${a.ho_ten} là bậc ${addressBtoA} (${kind}) của ${b.ho_ten}.`;
+            } else {
+                addressAtoB = b.gioi_tinh === "Nam" ? "Anh" : "Chị";
+                addressBtoA = "Em";
+                relationship = `Cùng Đời thứ ${genA}. Theo thứ bậc tông chi, ${b.ho_ten} là bậc ${addressAtoB} (${kind}) của ${a.ho_ten}.`;
+            }
+        } else if (diff === 1) {
+            if (isDirect) {
+                addressAtoB = b.gioi_tinh === "Nam" ? "Cha / Phụ thân" : "Mẹ / Mẫu thân";
+                addressBtoA = "Con";
+                relationship = `Quan hệ trực hệ: ${b.ho_ten} (Đời ${genB}) là bậc sinh thành của ${a.ho_ten} (Đời ${genA}).`;
+            } else {
+                const parentA = this.getMemberById(a.parent_id);
+                let bIsOlder = parentA && (Number(b.thu_tu) || 99) < (Number(parentA.thu_tu) || 99);
+                if (lca) {
+                    const idxA = pathA.findIndex(x => x.id === lca.id);
+                    const idxB = pathB.findIndex(x => x.id === lca.id);
+                    if (idxA > 0 && idxB > 0) {
+                        bIsOlder = (Number(pathB[idxB - 1].thu_tu) || 99) < (Number(pathA[idxA - 1].thu_tu) || 99);
+                    }
+                }
+                if (b.gioi_tinh === "Nam") {
+                    addressAtoB = bIsOlder ? "Bác" : "Chú";
+                } else {
+                    addressAtoB = bIsOlder ? "Bác / Bá mẫu" : "Cô";
+                }
+                addressBtoA = "Cháu";
+                relationship = `${b.ho_ten} (Đời ${genB}) thuộc hàng trên 1 đời, là bậc ${addressAtoB} của ${a.ho_ten} (Đời ${genA}).`;
+            }
+        } else if (diff === -1) {
+            const rev = this.calculateKinship(idB, idA);
+            return { personA: a, personB: b, lca: rev.lca, genDiff: Math.abs(diff), addressAtoB: rev.addressBtoA, addressBtoA: rev.addressAtoB, relationship: rev.relationship };
+        } else if (diff === 2) {
+            addressAtoB = b.gioi_tinh === "Nam" ? (isDirect ? "Ông Nội" : "Ông (Họ)") : (isDirect ? "Bà Nội" : "Bà Cô / Bà Bác");
+            addressBtoA = "Cháu";
+            relationship = `${b.ho_ten} (Đời ${genB}) cách ${a.ho_ten} (Đời ${genA}) 2 đời (hàng Ông Bà — Cháu).`;
+        } else if (diff === -2) {
+            const rev = this.calculateKinship(idB, idA);
+            return { personA: a, personB: b, lca: rev.lca, genDiff: Math.abs(diff), addressAtoB: rev.addressBtoA, addressBtoA: rev.addressAtoB, relationship: rev.relationship };
+        } else if (diff === 3) {
+            addressAtoB = b.gioi_tinh === "Nam" ? "Cụ Ông (Tằng Tổ)" : "Cụ Bà";
+            addressBtoA = "Chắt";
+            relationship = `${b.ho_ten} (Đời ${genB}) cách ${a.ho_ten} (Đời ${genA}) 3 đời (hàng Cụ — Chắt).`;
+        } else if (diff === 4) {
+            addressAtoB = b.gioi_tinh === "Nam" ? "Kỵ Ông (Cao Tổ)" : "Kỵ Bà";
+            addressBtoA = "Chút";
+            relationship = `${b.ho_ten} (Đời ${genB}) cách ${a.ho_ten} (Đời ${genA}) 4 đời (hàng Kỵ — Chút).`;
+        } else if (diff >= 5) {
+            addressAtoB = `Tiên Tổ Đời thứ ${genB}`;
+            addressBtoA = `Hậu duệ Đời thứ ${genA} (cách ${diff} đời)`;
+            relationship = `${b.ho_ten} (Đời ${genB}) là bậc Tiên Tổ cách hậu duệ ${a.ho_ten} (Đời ${genA}) ${diff} thế hệ.`;
+        } else {
+            const rev = this.calculateKinship(idB, idA);
+            return { personA: a, personB: b, lca: rev.lca, genDiff: Math.abs(diff), addressAtoB: rev.addressBtoA, addressBtoA: rev.addressAtoB, relationship: rev.relationship };
+        }
+
+        return {
+            personA: a,
+            personB: b,
+            lca,
+            genDiff: Math.abs(diff),
+            addressAtoB,
+            addressBtoA,
+            relationship
+        };
+    }
+}
+
+window.familyDataManager = new FamilyDataManager();
