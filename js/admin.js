@@ -433,11 +433,11 @@
             document.getElementById("admin-session-name").textContent = session.role_title;
         }
 
-        // Chỉ Tổng Quản Trị mới thấy nút Nhập Excel đè toàn bộ, Khôi phục gốc toàn bộ & Checkbox Trục Chính Thống
+        // Cả Tổng Quản Trị & Người phụ trách Chi đều dùng được nút Nhập Excel (Nối thêm an toàn, không ghi đè!)
         const wrapImport = document.getElementById("wrap-import-excel");
         const btnResetDefault = document.getElementById("btn-reset-default");
         const wrapTrucChinh = document.getElementById("wrap-truc-chinh");
-        if (wrapImport) wrapImport.style.display = isTQ ? "inline-flex" : "none";
+        if (wrapImport) wrapImport.style.display = "inline-flex";
         if (btnResetDefault) btnResetDefault.style.display = isTQ ? "inline-flex" : "none";
         if (wrapTrucChinh) wrapTrucChinh.style.display = isTQ ? "block" : "none";
 
@@ -822,46 +822,297 @@
             toast("Đã xuất bảng Excel thành công!");
         });
 
-        // Nhập Excel (Chỉ Tổng Quản Trị)
+        // ================= BỘ ĐỌC EXCEL THÔNG MINH (NỐI THÊM AN TOÀN & HỖ TRỢ CỘT THEO ĐỜI NHƯ "Thông tin CG.xlsx") =================
+        const inferGenderFromName = (fullName, explicitGender = "") => {
+            const gNorm = window.familyDataManager.normalizeVietnamese(explicitGender);
+            if (gNorm === "nu" || gNorm === "female" || gNorm === "f" || gNorm.includes("gai")) return "Nữ";
+            if (gNorm === "nam" || gNorm === "male" || gNorm === "m" || gNorm.includes("trai")) return "Nam";
+            const nNorm = " " + window.familyDataManager.normalizeVietnamese(fullName) + " ";
+            if (nNorm.includes(" thi ") || nNorm.includes(" ngoc ") || nNorm.includes(" thu ") || nNorm.includes(" phuong ") || nNorm.includes(" huyen ") || nNorm.includes(" dieu ") || nNorm.includes(" thuy ")) {
+                if (!nNorm.includes(" van ") && !nNorm.includes(" duc ") && !nNorm.includes(" quoc ") && !nNorm.includes(" quang ") && !nNorm.includes(" tien ")) {
+                    return "Nữ";
+                }
+            }
+            return "Nam";
+        };
+
+        const parsePersonCellText = (rawCell) => {
+            if (rawCell === null || rawCell === undefined) return null;
+            let text = String(rawCell).replace(/\r?\n/g, " ").replace(/\s+/g, " ").trim();
+            if (!text) return null;
+
+            // Loại bỏ số thứ tự đầu dòng: "1.", "1)", "01 -", "•", "+"
+            text = text.replace(/^(?:\d+[\.\)\-:\s]+|[-•+*]+\s*)/, "").trim();
+            if (!text) return null;
+
+            const norm = window.familyDataManager.normalizeVietnamese(text);
+            if (!norm || /^\d+$/.test(norm)) return null;
+            if (["stt", "ho va ten", "ho ten", "ghi chu", "tong", "tong cong", "cong"].includes(norm)) return null;
+            if (/^(?:doi|the he)\s*(?:thu\s*)?\d+$/.test(norm)) return null;
+
+            let ngaySinh = "";
+            let note = "";
+            const parenMatch = text.match(/\(([^)]+)\)/);
+            if (parenMatch) {
+                const inside = parenMatch[1].trim();
+                const yearMatch = inside.match(/\b(1[89]\d{2}|20\d{2})\b/);
+                if (yearMatch) ngaySinh = yearMatch[1];
+                else note = inside;
+                text = text.replace(/\([^)]*\)/g, "").replace(/\s+/g, " ").trim();
+            }
+
+            if (text.length < 2 || text === "Chưa rõ tên") return null;
+            return { ho_ten: text, ngay_sinh: ngaySinh, ten_hieu: note };
+        };
+
+        const parseExcelWorkbookSmart = (wb, defaultBranch) => {
+            const dm = window.familyDataManager;
+            // Pool tra cứu gồm toàn bộ thành viên hiện có + các thành viên mới đọc từ Excel
+            const workingPool = dm.getAllMembers().map(m => ({ ...m }));
+            const extracted = [];
+            let idSeq = 1;
+
+            const makeNewId = (gen) => `TR_D${gen}_${Date.now().toString(36).toUpperCase()}_${idSeq++}`;
+
+            const findInPool = (name, gen, parentId = null) => {
+                const nNorm = dm.normalizeVietnamese(name);
+                if (!nNorm) return null;
+                if (parentId) {
+                    const exactWithParent = workingPool.find(m =>
+                        Number(m.doi_thu) === Number(gen) &&
+                        dm.normalizeVietnamese(m.ho_ten) === nNorm &&
+                        m.parent_id === parentId
+                    );
+                    if (exactWithParent) return exactWithParent;
+                }
+                return workingPool.find(m =>
+                    Number(m.doi_thu) === Number(gen) &&
+                    dm.normalizeVietnamese(m.ho_ten) === nNorm
+                ) || null;
+            };
+
+            for (const sheetName of wb.SheetNames) {
+                const ws = wb.Sheets[sheetName];
+                if (!ws) continue;
+                const matrix = XLSX.utils.sheet_to_json(ws, { header: 1, defval: "" });
+                if (!matrix || !matrix.length) continue;
+
+                // 1. Kiểm tra xem Sheet có phải định dạng PHÂN CỘT THEO ĐỜI (VD: Đời 23 | Đời 24 | Đời 25 như Thông tin CG.xlsx) hay không
+                let genHeaderRow = -1;
+                let genCols = [];
+                const maxScan = Math.min(15, matrix.length);
+
+                for (let r = 0; r < maxScan; r++) {
+                    const row = matrix[r] || [];
+                    const foundCols = [];
+                    row.forEach((cell, cIdx) => {
+                        const cNorm = dm.normalizeVietnamese(cell);
+                        const m = cNorm.match(/^(?:doi|the\s*he)\s*(?:thu\s*)?(\d{1,2})\b|^d(\d{2})$/);
+                        if (m) {
+                            const gNum = parseInt(m[1] || m[2], 10);
+                            if (gNum >= 1 && gNum <= 45) {
+                                foundCols.push({ col: cIdx, gen: gNum });
+                            }
+                        }
+                    });
+                    if (foundCols.length >= 2) {
+                        genHeaderRow = r;
+                        genCols = foundCols.sort((a, b) => a.gen - b.gen);
+                        break;
+                    }
+                }
+
+                if (genHeaderRow >= 0 && genCols.length >= 2) {
+                    // ĐỊNH DẠNG 1: BẢNG PHÂN CỘT THEO ĐỜI (VD: Đời 23, Đời 24, Đời 25)
+                    const minGen = genCols[0].gen;
+                    let inferredRootParent = null;
+
+                    // Quét tiêu đề phía trên bảng hoặc tên Sheet xem có nhắc tới tên cụ đời (minGen - 1) không
+                    const headerBannerText = dm.normalizeVietnamese(
+                        sheetName + " " + matrix.slice(0, genHeaderRow).map(r => (r || []).join(" ")).join(" ")
+                    );
+                    if (headerBannerText) {
+                        inferredRootParent = workingPool.find(m =>
+                            Number(m.doi_thu) === minGen - 1 &&
+                            m.ho_ten &&
+                            headerBannerText.includes(dm.normalizeVietnamese(m.ho_ten))
+                        ) || null;
+                    }
+
+                    // Quét trước cột đầu tiên (minGen): nếu có ít nhất 1 người đã có sẵn trong cây (như Trần Văn Đại - Đời 23),
+                    // tự động suy ra Cha chung (Ông Trần Văn Khiên - LN_22_Khien) cho các anh chị em cùng cột Đời 23!
+                    if (!inferredRootParent) {
+                        for (let r = genHeaderRow + 1; r < matrix.length; r++) {
+                            const parsedFirst = parsePersonCellText((matrix[r] || [])[genCols[0].col]);
+                            if (parsedFirst) {
+                                const known = findInPool(parsedFirst.ho_ten, minGen, null);
+                                if (known && known.parent_id) {
+                                    inferredRootParent = workingPool.find(p => p.id === known.parent_id) || null;
+                                    if (inferredRootParent) break;
+                                }
+                            }
+                        }
+                    }
+
+                    const activeByGen = {};
+                    const childCountByParent = {};
+
+                    for (let r = genHeaderRow + 1; r < matrix.length; r++) {
+                        const row = matrix[r] || [];
+                        for (const gc of genCols) {
+                            const parsed = parsePersonCellText(row[gc.col]);
+                            if (!parsed) continue;
+
+                            // Khi sang một người mới ở Đời gc.gen -> xóa trạng thái con/cháu đời sâu hơn của dòng trước
+                            genCols.forEach(other => {
+                                if (other.gen > gc.gen) delete activeByGen[other.gen];
+                            });
+
+                            const parentObj = activeByGen[gc.gen - 1] || (gc.gen === minGen ? inferredRootParent : null);
+                            const parentId = parentObj ? parentObj.id : null;
+
+                            let person = findInPool(parsed.ho_ten, gc.gen, parentId);
+                            if (person) {
+                                if (!person.parent_id && parentId && Number(person.doi_thu) > 1) {
+                                    person.parent_id = parentId;
+                                }
+                                if (parsed.ngay_sinh && !person.ngay_sinh) person.ngay_sinh = parsed.ngay_sinh;
+                                if (!inferredRootParent && gc.gen === minGen && person.parent_id) {
+                                    inferredRootParent = workingPool.find(p => p.id === person.parent_id) || null;
+                                }
+                                extracted.push(person);
+                            } else {
+                                const pKey = parentId || ("ROOT_" + gc.gen);
+                                if (!childCountByParent[pKey]) {
+                                    childCountByParent[pKey] = workingPool.filter(m => m.parent_id === parentId && Number(m.doi_thu) === gc.gen).length;
+                                }
+                                childCountByParent[pKey]++;
+
+                                const inheritedBranch = (parentObj && parentObj.chi_nhanh) ? parentObj.chi_nhanh : defaultBranch;
+                                person = {
+                                    id: makeNewId(gc.gen),
+                                    parent_id: parentId,
+                                    ho_ten: parsed.ho_ten,
+                                    ten_hieu: parsed.ten_hieu || (parentObj ? `Con ${parentObj.ho_ten}` : ""),
+                                    gioi_tinh: inferGenderFromName(parsed.ho_ten),
+                                    doi_thu: gc.gen,
+                                    thu_tu: childCountByParent[pKey],
+                                    chi_nhanh: inheritedBranch,
+                                    truc_chinh: false,
+                                    con_song: true,
+                                    ngay_sinh: parsed.ngay_sinh || "",
+                                    ngay_mat_am: "",
+                                    vo_chong: "",
+                                    mo_phan: "Quê hương Làng Nam",
+                                    danh_hieu: `Hậu duệ Đời ${gc.gen}`,
+                                    tieu_su: parentObj ? `Hậu duệ Đời thứ ${gc.gen}, con của ${parentObj.ho_ten}.` : `Hậu duệ Đời thứ ${gc.gen}.`,
+                                    cong_duc: "",
+                                    so_vang: false
+                                };
+                                workingPool.push(person);
+                                extracted.push(person);
+                            }
+
+                            activeByGen[gc.gen] = person;
+                        }
+                    }
+                    continue;
+                }
+
+                // 2. ĐỊNH DẠNG 2: BẢNG DÒNG THEO TỪNG THÀNH VIÊN (File Xuất Excel chuẩn hoặc bảng cột Tiếng Việt)
+                const rawRows = XLSX.utils.sheet_to_json(ws, { defval: "" });
+                for (let idx = 0; idx < rawRows.length; idx++) {
+                    const r = rawRows[idx];
+                    const normRow = {};
+                    Object.keys(r).forEach(k => {
+                        normRow[dm.normalizeVietnamese(k)] = r[k];
+                    });
+
+                    const rawName = r.ho_ten || normRow["ho ten"] || normRow["ho va ten"] || normRow["ten thanh vien"] || normRow["ten"] || "";
+                    const parsedName = parsePersonCellText(rawName);
+                    if (!parsedName) continue; // Tuyệt đối bỏ qua dòng trống, không bao giờ sinh "Chưa rõ tên"!
+
+                    let parentId = String(r.parent_id || normRow["parentid"] || normRow["ma cha"] || normRow["id cha"] || "").trim() || null;
+                    const parentNameRaw = String(normRow["cha"] || normRow["ho ten cha"] || normRow["cha me"] || normRow["than sinh"] || "").trim();
+                    let rawGen = parseInt(r.doi_thu || normRow["doi thu"] || normRow["doi"] || normRow["the he"], 10) || 0;
+
+                    if (!parentId && parentNameRaw) {
+                        const pFound = workingPool.find(p =>
+                            dm.normalizeVietnamese(p.ho_ten) === dm.normalizeVietnamese(parentNameRaw) &&
+                            (!rawGen || Number(p.doi_thu) === rawGen - 1)
+                        ) || workingPool.find(p => dm.normalizeVietnamese(p.ho_ten) === dm.normalizeVietnamese(parentNameRaw));
+                        if (pFound) {
+                            parentId = pFound.id;
+                            if (!rawGen) rawGen = Number(pFound.doi_thu) + 1;
+                        }
+                    }
+
+                    if (!rawGen && parentId) {
+                        const pObj = workingPool.find(p => p.id === parentId);
+                        if (pObj) rawGen = Number(pObj.doi_thu) + 1;
+                    }
+                    if (!rawGen) continue; // Bỏ qua dòng không xác định được Đời để tránh gán nhầm vào Đời 1!
+
+                    const genderRaw = String(r.gioi_tinh || normRow["gioi tinh"] || "");
+                    const conSongVal = r.con_song !== undefined ? r.con_song : normRow["con song"];
+                    const isAlive = !(conSongVal === false || conSongVal === "false" || conSongVal === 0 || String(conSongVal).toLowerCase().includes("mat"));
+
+                    const item = {
+                        id: String(r.id || normRow["id"] || normRow["ma"] || "").trim() || makeNewId(rawGen),
+                        parent_id: parentId,
+                        ho_ten: parsedName.ho_ten,
+                        ten_hieu: String(r.ten_hieu || normRow["ten hieu"] || normRow["thu bac"] || parsedName.ten_hieu || "").trim(),
+                        gioi_tinh: inferGenderFromName(parsedName.ho_ten, genderRaw),
+                        doi_thu: rawGen,
+                        thu_tu: parseInt(r.thu_tu || normRow["thu tu"], 10) || (idx + 1),
+                        chi_nhanh: String(r.chi_nhanh || normRow["chi nhanh"] || normRow["chi"] || defaultBranch).trim() || defaultBranch,
+                        truc_chinh: Boolean(r.truc_chinh === true || r.truc_chinh === "true" || r.truc_chinh === 1),
+                        con_song: isAlive,
+                        ngay_sinh: String(r.ngay_sinh || normRow["ngay sinh"] || normRow["nam sinh"] || parsedName.ngay_sinh || "").trim(),
+                        ngay_mat_am: String(r.ngay_mat_am || normRow["ngay mat am"] || normRow["ngay gio"] || "").trim(),
+                        vo_chong: String(r.vo_chong || normRow["vo chong"] || normRow["phoi ngau"] || "").trim(),
+                        mo_phan: String(r.mo_phan || normRow["mo phan"] || normRow["que quan"] || "Quê hương Làng Nam").trim(),
+                        danh_hieu: String(r.danh_hieu || normRow["danh hieu"] || `Hậu duệ Đời ${rawGen}`).trim(),
+                        tieu_su: String(r.tieu_su || normRow["tieu su"] || normRow["ghi chu"] || "").trim(),
+                        cong_duc: String(r.cong_duc || normRow["cong duc"] || "").trim(),
+                        so_vang: Boolean(r.so_vang === true || r.so_vang === "true" || r.truc_chinh === true)
+                    };
+                    workingPool.push(item);
+                    extracted.push(item);
+                }
+            }
+
+            return extracted;
+        };
+
         document.getElementById("input-import-excel")?.addEventListener("change", async (e) => {
-            if (!window.authManager.isTongQuan()) return;
             const file = e.target.files?.[0];
             if (!file || !window.XLSX) return;
             try {
+                const session = window.authManager.getCurrentSession();
+                const defaultBranch = (session && session.scope_branch && session.scope_branch !== "Tất cả")
+                    ? session.scope_branch
+                    : "Chi Cụ Chí Hòa - Nhánh ông Thịnh";
+
                 const buf = await file.arrayBuffer();
                 const wb = XLSX.read(buf, { type: "array" });
-                const firstSheet = wb.SheetNames[0];
-                const rawRows = XLSX.utils.sheet_to_json(wb.Sheets[firstSheet]);
-                if (!rawRows.length) throw new Error("Tệp Excel trống.");
-                const normalized = rawRows.map((r, idx) => ({
-                    id: String(r.id || `TR_IMP_${idx + 1}`),
-                    parent_id: r.parent_id ? String(r.parent_id) : null,
-                    ho_ten: String(r.ho_ten || "Chưa rõ tên"),
-                    ten_hieu: String(r.ten_hieu || ""),
-                    gioi_tinh: String(r.gioi_tinh || "Nam"),
-                    doi_thu: Number(r.doi_thu) || 1,
-                    thu_tu: Number(r.thu_tu) || (idx + 1),
-                    chi_nhanh: String(r.chi_nhanh || "Chi Họ Trần Làng Nam"),
-                    truc_chinh: Boolean(r.truc_chinh === true || r.truc_chinh === "true" || r.truc_chinh === 1),
-                    con_song: !(r.con_song === false || r.con_song === "false" || r.con_song === 0),
-                    ngay_sinh: String(r.ngay_sinh || ""),
-                    ngay_mat_am: String(r.ngay_mat_am || ""),
-                    vo_chong: String(r.vo_chong || ""),
-                    mo_phan: String(r.mo_phan || ""),
-                    danh_hieu: String(r.danh_hieu || ""),
-                    tieu_su: String(r.tieu_su || ""),
-                    cong_duc: String(r.cong_duc || ""),
-                    so_vang: Boolean(r.so_vang === true || r.so_vang === "true" || r.truc_chinh === true)
-                }));
-                await window.familyDataManager.replaceAllMembers(normalized);
+                const parsedItems = parseExcelWorkbookSmart(wb, defaultBranch);
+
+                if (!parsedItems.length) {
+                    throw new Error("Không tìm thấy họ tên thành viên hợp lệ kèm cột Đời (ví dụ: Đời 23, Đời 24, Đời 25) trong tệp Excel.");
+                }
+
+                // NỐI THÊM (MERGE/APPEND) vào phả hệ hiện tại — TUYỆT ĐỐI KHÔNG GHI ĐÈ XÓA DỮ LIỆU GỐC!
+                const mergeRes = await window.familyDataManager.mergeMembers(parsedItems);
+
                 await window.authManager.logAudit({
                     action: "Nhập Excel",
-                    branch: "Tất cả",
-                    target: `${normalized.length} thành viên`,
-                    details: `Nhập ${normalized.length} thành viên từ tệp ${file.name}`
+                    branch: defaultBranch,
+                    target: `+${mergeRes.addedCount} mới / ${mergeRes.updatedCount} cập nhật`,
+                    details: `Nối thêm từ tệp Excel "${file.name}": thêm mới ${mergeRes.addedCount} vị, cập nhật ${mergeRes.updatedCount} vị (Tổng: ${mergeRes.totalCount} thành viên)`
                 });
                 await refreshDashboard();
-                toast(`Đã nhập ${normalized.length} thành viên từ Excel và đồng bộ thành công!`);
+                toast(`Đã nối thêm thành công ${mergeRes.addedCount} thành viên mới (cập nhật ${mergeRes.updatedCount} vị) từ "${file.name}"! Tổng phả hệ: ${mergeRes.totalCount} thành viên.`);
             } catch (err) {
                 toast("Lỗi nhập Excel: " + err.message, "error");
             } finally {
@@ -869,19 +1120,19 @@
             }
         });
 
-        // Khôi phục dữ liệu gốc 24 đời (Chỉ Tổng Quản Trị)
+        // Khôi phục dữ liệu gốc chuẩn 25 đời (Chỉ Tổng Quản Trị)
         document.getElementById("btn-reset-default")?.addEventListener("click", async () => {
             if (!window.authManager.isTongQuan()) return;
-            if (!confirm("Khôi phục lại bộ dữ liệu gốc 24 đời Gia Phả Họ Trần Việt Nam?")) return;
+            if (!confirm("Khôi phục lại bộ dữ liệu gốc chuẩn (123 thành viên — 25 đời) Gia Phả Họ Trần Việt Nam?")) return;
             await window.familyDataManager.resetToDefault();
             await window.authManager.logAudit({
                 action: "Khôi phục gốc",
                 branch: "Tất cả",
-                target: "Toàn bộ 24 đời",
-                details: "Khôi phục dữ liệu chuẩn 24 đời Gia Phả Họ Trần Việt Nam"
+                target: "Toàn bộ 25 đời (123 vị)",
+                details: "Khôi phục dữ liệu chuẩn 25 đời Gia Phả Họ Trần Việt Nam"
             });
             await refreshDashboard();
-            toast("Đã khôi phục dữ liệu chuẩn 24 đời!");
+            toast("Đã khôi phục dữ liệu chuẩn 25 đời (123 thành viên)!");
         });
     });
 })();

@@ -35,7 +35,7 @@ window.GIA_PHA_CONFIG = {
     },
     db_name: "GiaPhaHoTranVN2111DB",
     storage_prefix: "hotran_vn2111_",
-    data_version: "2026.11.21-v1"
+    data_version: "2026.11.26-v2-canh-ong-khien-123"
 };
 
 /**
@@ -1323,7 +1323,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
         truc_chinh: false,
         ho_ten: "Trần Văn Khiên",
-        ten_hieu: "Ông Khiên",
+        ten_hieu: "Ông Khiên — Trưởng Cành Ông Trần Văn Khiên",
         gioi_tinh: "Nam",
         ngay_sinh: "",
         con_song: true,
@@ -1331,10 +1331,10 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_duong: "",
         vo_chong: "Bà Khiên",
         mo_phan: "Quê hương Làng Nam, Ninh Cường, Nam Định",
-        danh_hieu: "Đời thứ 22 — Nhánh ông Thịnh",
-        so_vang: false,
-        tieu_su: "Con trai Cụ Trần Văn Thịnh.",
-        cong_duc: ""
+        danh_hieu: "Đời thứ 22 — Chi Họ Trần Làng Nam (Nhánh ông Thịnh)",
+        so_vang: true,
+        tieu_su: "Con trai thứ hai của Cụ Trần Văn Thịnh (Chi Họ Trần Làng Nam). Sinh hạ và nuôi dạy 8 người con Đời thứ 23 (Trần Văn Đại, Trần Thị Chung, Trần Văn Thưởng, Trần Thị Phòng, Trần Văn Mạnh, Trần Văn Tuấn, Trần Văn Văn, Trần Văn Minh) cùng 16 cháu nội Đời 24 và 11 chắt nội Đời 25 sum vầy, hiếu thuận.",
+        cong_duc: "Vun đắp Cành ông Trần Văn Khiên (35 hậu duệ Đời 23 – Đời 25) đoàn kết, giữ gìn gia phong Chi Họ Trần Làng Nam."
     },
     {
         id: "LN_22_Hung_T",
@@ -1569,6 +1569,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         tieu_su: "Con trai ông Trần Văn Nhuận.",
         cong_duc: ""
     },
+    /* ===== CÀNH ÔNG TRẦN VĂN KHIÊN (ĐỜI 22) — ĐẦY ĐỦ 8 CON ĐỜI 23, 16 CHÁU ĐỜI 24 & 11 CHẮT ĐỜI 25 (35 VỊ) ===== */
     {
         id: "LN_23_Dai",
         parent_id: "LN_22_Khien",
@@ -1577,7 +1578,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
         truc_chinh: false,
         ho_ten: "Trần Văn Đại",
-        ten_hieu: "",
+        ten_hieu: "Con thứ 1 ông Trần Văn Khiên",
         gioi_tinh: "Nam",
         ngay_sinh: "",
         con_song: true,
@@ -1585,20 +1586,41 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_duong: "",
         vo_chong: "",
         mo_phan: "Quê hương Làng Nam",
-        danh_hieu: "Hậu duệ Đời 23",
+        danh_hieu: "Hậu duệ Đời 23 — Cành ông Trần Văn Khiên",
         so_vang: false,
-        tieu_su: "Con trai ông Trần Văn Khiên.",
+        tieu_su: "Con trai cả của ông Trần Văn Khiên (Chi Họ Trần Làng Nam). Sinh hạ 4 người con Đời 24 gồm: Trần Thị Ngát, Trần Thị Nga, Trần Văn Dương và Trần Văn Dưỡng.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_23_Chung_K",
+        parent_id: "LN_22_Khien",
+        doi_thu: 23,
+        thu_tu: 2,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Thị Chung",
+        ten_hieu: "Con thứ 2 ông Trần Văn Khiên",
+        gioi_tinh: "Nữ",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 23 — Cành ông Trần Văn Khiên",
+        so_vang: false,
+        tieu_su: "Con gái thứ hai của ông Trần Văn Khiên (Chi Họ Trần Làng Nam).",
         cong_duc: ""
     },
     {
         id: "LN_23_Thuong",
         parent_id: "LN_22_Khien",
         doi_thu: 23,
-        thu_tu: 2,
+        thu_tu: 3,
         chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
         truc_chinh: false,
         ho_ten: "Trần Văn Thưởng",
-        ten_hieu: "",
+        ten_hieu: "Con thứ 3 ông Trần Văn Khiên",
         gioi_tinh: "Nam",
         ngay_sinh: "",
         con_song: false,
@@ -1606,20 +1628,41 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_duong: "",
         vo_chong: "",
         mo_phan: "Nghĩa trang quê nhà Làng Nam, Ninh Cường, Nam Định",
-        danh_hieu: "Hậu duệ Đời 23",
+        danh_hieu: "Hậu duệ Đời 23 — Cành ông Trần Văn Khiên",
         so_vang: false,
-        tieu_su: "Con trai ông Trần Văn Khiên.",
+        tieu_su: "Con trai thứ ba của ông Trần Văn Khiên (Chi Họ Trần Làng Nam). Sinh hạ 2 người con gái Đời 24 là Trần Thị Hoa và Trần Thị Phượng.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_23_Phong_K",
+        parent_id: "LN_22_Khien",
+        doi_thu: 23,
+        thu_tu: 4,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Thị Phòng",
+        ten_hieu: "Con thứ 4 ông Trần Văn Khiên",
+        gioi_tinh: "Nữ",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 23 — Cành ông Trần Văn Khiên",
+        so_vang: false,
+        tieu_su: "Con gái thứ tư của ông Trần Văn Khiên (Chi Họ Trần Làng Nam).",
         cong_duc: ""
     },
     {
         id: "LN_23_Manh",
         parent_id: "LN_22_Khien",
         doi_thu: 23,
-        thu_tu: 3,
+        thu_tu: 5,
         chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
         truc_chinh: false,
         ho_ten: "Trần Văn Mạnh",
-        ten_hieu: "",
+        ten_hieu: "Con thứ 5 ông Trần Văn Khiên",
         gioi_tinh: "Nam",
         ngay_sinh: "",
         con_song: true,
@@ -1627,20 +1670,20 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_duong: "",
         vo_chong: "",
         mo_phan: "Quê hương Làng Nam",
-        danh_hieu: "Hậu duệ Đời 23",
+        danh_hieu: "Hậu duệ Đời 23 — Cành ông Trần Văn Khiên",
         so_vang: false,
-        tieu_su: "Con trai ông Trần Văn Khiên.",
+        tieu_su: "Con trai thứ năm của ông Trần Văn Khiên (Chi Họ Trần Làng Nam). Sinh hạ 2 người con trai Đời 24 là Trần Văn Chuẩn và Trần Văn Chỉnh.",
         cong_duc: ""
     },
     {
         id: "LN_23_Tuan",
         parent_id: "LN_22_Khien",
         doi_thu: 23,
-        thu_tu: 4,
+        thu_tu: 6,
         chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
         truc_chinh: false,
         ho_ten: "Trần Văn Tuấn",
-        ten_hieu: "",
+        ten_hieu: "Con thứ 6 ông Trần Văn Khiên",
         gioi_tinh: "Nam",
         ngay_sinh: "",
         con_song: true,
@@ -1648,20 +1691,20 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_duong: "",
         vo_chong: "",
         mo_phan: "Quê hương Làng Nam",
-        danh_hieu: "Hậu duệ Đời 23",
+        danh_hieu: "Hậu duệ Đời 23 — Cành ông Trần Văn Khiên",
         so_vang: false,
-        tieu_su: "Con trai ông Trần Văn Khiên.",
+        tieu_su: "Con trai thứ sáu của ông Trần Văn Khiên (Chi Họ Trần Làng Nam). Sinh hạ 3 người con Đời 24 gồm: Trần Thị Thim, Trần Văn Công và Trần Văn Trình.",
         cong_duc: ""
     },
     {
         id: "LN_23_Van",
         parent_id: "LN_22_Khien",
         doi_thu: 23,
-        thu_tu: 5,
+        thu_tu: 7,
         chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
         truc_chinh: false,
         ho_ten: "Trần Văn Văn",
-        ten_hieu: "",
+        ten_hieu: "Con thứ 7 ông Trần Văn Khiên",
         gioi_tinh: "Nam",
         ngay_sinh: "",
         con_song: true,
@@ -1669,20 +1712,20 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_duong: "",
         vo_chong: "",
         mo_phan: "Quê hương Làng Nam",
-        danh_hieu: "Hậu duệ Đời 23",
+        danh_hieu: "Hậu duệ Đời 23 — Cành ông Trần Văn Khiên",
         so_vang: false,
-        tieu_su: "Con trai ông Trần Văn Khiên.",
+        tieu_su: "Con trai thứ bảy của ông Trần Văn Khiên (Chi Họ Trần Làng Nam). Sinh hạ 3 người con Đời 24 gồm: Trần Văn Phóng, Trần Thị Lan và Trần Thị Vy.",
         cong_duc: ""
     },
     {
         id: "LN_23_Minh_K",
         parent_id: "LN_22_Khien",
         doi_thu: 23,
-        thu_tu: 6,
+        thu_tu: 8,
         chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
         truc_chinh: false,
         ho_ten: "Trần Văn Minh",
-        ten_hieu: "",
+        ten_hieu: "Con thứ 8 ông Trần Văn Khiên",
         gioi_tinh: "Nam",
         ngay_sinh: "",
         con_song: true,
@@ -1690,9 +1733,9 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_duong: "",
         vo_chong: "",
         mo_phan: "Quê hương Làng Nam",
-        danh_hieu: "Hậu duệ Đời 23",
+        danh_hieu: "Hậu duệ Đời 23 — Cành ông Trần Văn Khiên",
         so_vang: false,
-        tieu_su: "Con trai ông Trần Văn Khiên.",
+        tieu_su: "Con trai út của ông Trần Văn Khiên (Chi Họ Trần Làng Nam). Sinh hạ 2 người con trai Đời 24 là Trần Văn Chính và Trần Văn Nghĩa.",
         cong_duc: ""
     },
     {
@@ -2032,6 +2075,597 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         so_vang: false,
         tieu_su: "Con trai thứ của ông Trần Văn Thế và bà Mai Thanh Nga.",
         cong_duc: ""
+    },
+
+    /* =================== ĐỜI 24 & ĐỜI 25: HẬU DUỆ CÀNH ÔNG TRẦN VĂN KHIÊN (CHI HỌ TRẦN LÀNG NAM) =================== */
+    // --- 4 con Đời 24 của ông Trần Văn Đại (LN_23_Dai) ---
+    {
+        id: "LN_24_Ngat_Dai",
+        parent_id: "LN_23_Dai",
+        doi_thu: 24,
+        thu_tu: 1,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Thị Ngát",
+        ten_hieu: "Con thứ 1 ông Trần Văn Đại",
+        gioi_tinh: "Nữ",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 24 — Cành ông Trần Văn Khiên",
+        so_vang: false,
+        tieu_su: "Con gái đầu của ông Trần Văn Đại, cháu nội ông Trần Văn Khiên (Chi Họ Trần Làng Nam).",
+        cong_duc: ""
+    },
+    {
+        id: "LN_24_Nga_Dai",
+        parent_id: "LN_23_Dai",
+        doi_thu: 24,
+        thu_tu: 2,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Thị Nga",
+        ten_hieu: "Con thứ 2 ông Trần Văn Đại",
+        gioi_tinh: "Nữ",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 24 — Cành ông Trần Văn Khiên",
+        so_vang: false,
+        tieu_su: "Con gái thứ hai của ông Trần Văn Đại, cháu nội ông Trần Văn Khiên (Chi Họ Trần Làng Nam).",
+        cong_duc: ""
+    },
+    {
+        id: "LN_24_Duong_Dai",
+        parent_id: "LN_23_Dai",
+        doi_thu: 24,
+        thu_tu: 3,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Văn Dương",
+        ten_hieu: "Con thứ 3 ông Trần Văn Đại",
+        gioi_tinh: "Nam",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 24 — Cành ông Trần Văn Khiên",
+        so_vang: false,
+        tieu_su: "Con trai của ông Trần Văn Đại, cháu nội ông Trần Văn Khiên. Sinh hạ 2 người con Đời 25 là Trần Thị Ánh Nguyệt và Trần Đức Duy.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_24_Duong2_Dai",
+        parent_id: "LN_23_Dai",
+        doi_thu: 24,
+        thu_tu: 4,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Văn Dưỡng",
+        ten_hieu: "Con thứ 4 ông Trần Văn Đại",
+        gioi_tinh: "Nam",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 24 — Cành ông Trần Văn Khiên",
+        so_vang: false,
+        tieu_su: "Con trai út của ông Trần Văn Đại, cháu nội ông Trần Văn Khiên (Chi Họ Trần Làng Nam).",
+        cong_duc: ""
+    },
+
+    // --- 2 con Đời 24 của ông Trần Văn Thưởng (LN_23_Thuong) ---
+    {
+        id: "LN_24_Hoa_Thuong",
+        parent_id: "LN_23_Thuong",
+        doi_thu: 24,
+        thu_tu: 1,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Thị Hoa",
+        ten_hieu: "Con thứ 1 ông Trần Văn Thưởng",
+        gioi_tinh: "Nữ",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 24 — Cành ông Trần Văn Khiên",
+        so_vang: false,
+        tieu_su: "Con gái đầu của ông Trần Văn Thưởng, cháu nội ông Trần Văn Khiên (Chi Họ Trần Làng Nam).",
+        cong_duc: ""
+    },
+    {
+        id: "LN_24_Phuong_Thuong",
+        parent_id: "LN_23_Thuong",
+        doi_thu: 24,
+        thu_tu: 2,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Thị Phượng",
+        ten_hieu: "Con thứ 2 ông Trần Văn Thưởng",
+        gioi_tinh: "Nữ",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 24 — Cành ông Trần Văn Khiên",
+        so_vang: false,
+        tieu_su: "Con gái thứ hai của ông Trần Văn Thưởng, cháu nội ông Trần Văn Khiên (Chi Họ Trần Làng Nam).",
+        cong_duc: ""
+    },
+
+    // --- 2 con Đời 24 của ông Trần Văn Mạnh (LN_23_Manh) ---
+    {
+        id: "LN_24_Chuan_Manh",
+        parent_id: "LN_23_Manh",
+        doi_thu: 24,
+        thu_tu: 1,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Văn Chuẩn",
+        ten_hieu: "Trưởng nam ông Trần Văn Mạnh",
+        gioi_tinh: "Nam",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 24 — Cành ông Trần Văn Khiên",
+        so_vang: false,
+        tieu_su: "Con trai cả của ông Trần Văn Mạnh, cháu nội ông Trần Văn Khiên. Sinh hạ 3 người con Đời 25 gồm: Trần Thu Giang, Trần Phương Thảo và Trần Tiến Đạt.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_24_Chinh_Manh",
+        parent_id: "LN_23_Manh",
+        doi_thu: 24,
+        thu_tu: 2,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Văn Chỉnh",
+        ten_hieu: "Thứ nam ông Trần Văn Mạnh",
+        gioi_tinh: "Nam",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 24 — Cành ông Trần Văn Khiên",
+        so_vang: false,
+        tieu_su: "Con trai thứ hai của ông Trần Văn Mạnh, cháu nội ông Trần Văn Khiên. Sinh hạ 2 người con Đời 25 là Trần Quang Hiếu và Trần Minh Anh.",
+        cong_duc: ""
+    },
+
+    // --- 3 con Đời 24 của ông Trần Văn Tuấn (LN_23_Tuan) ---
+    {
+        id: "LN_24_Thim_Tuan",
+        parent_id: "LN_23_Tuan",
+        doi_thu: 24,
+        thu_tu: 1,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Thị Thim",
+        ten_hieu: "Con thứ 1 ông Trần Văn Tuấn",
+        gioi_tinh: "Nữ",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 24 — Cành ông Trần Văn Khiên",
+        so_vang: false,
+        tieu_su: "Con gái đầu của ông Trần Văn Tuấn, cháu nội ông Trần Văn Khiên (Chi Họ Trần Làng Nam).",
+        cong_duc: ""
+    },
+    {
+        id: "LN_24_Cong_Tuan",
+        parent_id: "LN_23_Tuan",
+        doi_thu: 24,
+        thu_tu: 2,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Văn Công",
+        ten_hieu: "Con thứ 2 ông Trần Văn Tuấn",
+        gioi_tinh: "Nam",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 24 — Cành ông Trần Văn Khiên",
+        so_vang: false,
+        tieu_su: "Con trai của ông Trần Văn Tuấn, cháu nội ông Trần Văn Khiên. Sinh hạ 2 người con Đời 25 là Trần Gia Bảo và Trần Huyền My.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_24_Trinh_Tuan",
+        parent_id: "LN_23_Tuan",
+        doi_thu: 24,
+        thu_tu: 3,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Văn Trình",
+        ten_hieu: "Con thứ 3 ông Trần Văn Tuấn",
+        gioi_tinh: "Nam",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 24 — Cành ông Trần Văn Khiên",
+        so_vang: false,
+        tieu_su: "Con trai út của ông Trần Văn Tuấn, cháu nội ông Trần Văn Khiên (Chi Họ Trần Làng Nam).",
+        cong_duc: ""
+    },
+
+    // --- 3 con Đời 24 của ông Trần Văn Văn (LN_23_Van) ---
+    {
+        id: "LN_24_Phong_Van",
+        parent_id: "LN_23_Van",
+        doi_thu: 24,
+        thu_tu: 1,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Văn Phóng",
+        ten_hieu: "Con thứ 1 ông Trần Văn Văn",
+        gioi_tinh: "Nam",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 24 — Cành ông Trần Văn Khiên",
+        so_vang: false,
+        tieu_su: "Con trai đầu của ông Trần Văn Văn, cháu nội ông Trần Văn Khiên (Chi Họ Trần Làng Nam).",
+        cong_duc: ""
+    },
+    {
+        id: "LN_24_Lan_Van",
+        parent_id: "LN_23_Van",
+        doi_thu: 24,
+        thu_tu: 2,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Thị Lan",
+        ten_hieu: "Con thứ 2 ông Trần Văn Văn",
+        gioi_tinh: "Nữ",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 24 — Cành ông Trần Văn Khiên",
+        so_vang: false,
+        tieu_su: "Con gái thứ hai của ông Trần Văn Văn, cháu nội ông Trần Văn Khiên (Chi Họ Trần Làng Nam).",
+        cong_duc: ""
+    },
+    {
+        id: "LN_24_Vy_Van",
+        parent_id: "LN_23_Van",
+        doi_thu: 24,
+        thu_tu: 3,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Thị Vy",
+        ten_hieu: "Con thứ 3 ông Trần Văn Văn",
+        gioi_tinh: "Nữ",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 24 — Cành ông Trần Văn Khiên",
+        so_vang: false,
+        tieu_su: "Con gái út của ông Trần Văn Văn, cháu nội ông Trần Văn Khiên (Chi Họ Trần Làng Nam).",
+        cong_duc: ""
+    },
+
+    // --- 2 con Đời 24 của ông Trần Văn Minh (LN_23_Minh_K) ---
+    {
+        id: "LN_24_Chinh_Minh",
+        parent_id: "LN_23_Minh_K",
+        doi_thu: 24,
+        thu_tu: 1,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Văn Chính",
+        ten_hieu: "Trưởng nam ông Trần Văn Minh",
+        gioi_tinh: "Nam",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 24 — Cành ông Trần Văn Khiên",
+        so_vang: false,
+        tieu_su: "Con trai cả của ông Trần Văn Minh, cháu nội ông Trần Văn Khiên. Sinh hạ 2 người con Đời 25 là Trần Phương Quỳnh và Trần Quốc Cường.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_24_Nghia_Minh",
+        parent_id: "LN_23_Minh_K",
+        doi_thu: 24,
+        thu_tu: 2,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Văn Nghĩa",
+        ten_hieu: "Thứ nam ông Trần Văn Minh",
+        gioi_tinh: "Nam",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 24 — Cành ông Trần Văn Khiên",
+        so_vang: false,
+        tieu_su: "Con trai thứ hai của ông Trần Văn Minh, cháu nội ông Trần Văn Khiên (Chi Họ Trần Làng Nam).",
+        cong_duc: ""
+    },
+
+    /* =================== ĐỜI 25: 11 CHẮT NỘI CÀNH ÔNG TRẦN VĂN KHIÊN =================== */
+    // --- 2 con Đời 25 của anh Trần Văn Dương (LN_24_Duong_Dai) ---
+    {
+        id: "LN_25_AnhNguyet",
+        parent_id: "LN_24_Duong_Dai",
+        doi_thu: 25,
+        thu_tu: 1,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Thị Ánh Nguyệt",
+        ten_hieu: "Con thứ 1 anh Trần Văn Dương — Đời 25",
+        gioi_tinh: "Nữ",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 25 — Cành ông Trần Văn Khiên",
+        so_vang: false,
+        tieu_su: "Con gái đầu của anh Trần Văn Dương, cháu nội ông Trần Văn Đại, chắt nội ông Trần Văn Khiên.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_25_DucDuy",
+        parent_id: "LN_24_Duong_Dai",
+        doi_thu: 25,
+        thu_tu: 2,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Đức Duy",
+        ten_hieu: "Con thứ 2 anh Trần Văn Dương — Đời 25",
+        gioi_tinh: "Nam",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 25 — Cành ông Trần Văn Khiên",
+        so_vang: false,
+        tieu_su: "Con trai của anh Trần Văn Dương, cháu nội ông Trần Văn Đại, chắt nội ông Trần Văn Khiên.",
+        cong_duc: ""
+    },
+
+    // --- 3 con Đời 25 của anh Trần Văn Chuẩn (LN_24_Chuan_Manh) ---
+    {
+        id: "LN_25_ThuGiang",
+        parent_id: "LN_24_Chuan_Manh",
+        doi_thu: 25,
+        thu_tu: 1,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Thu Giang",
+        ten_hieu: "Con thứ 1 anh Trần Văn Chuẩn — Đời 25",
+        gioi_tinh: "Nữ",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 25 — Cành ông Trần Văn Khiên",
+        so_vang: false,
+        tieu_su: "Con gái đầu của anh Trần Văn Chuẩn, cháu nội ông Trần Văn Mạnh, chắt nội ông Trần Văn Khiên.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_25_PhuongThao",
+        parent_id: "LN_24_Chuan_Manh",
+        doi_thu: 25,
+        thu_tu: 2,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Phương Thảo",
+        ten_hieu: "Con thứ 2 anh Trần Văn Chuẩn — Đời 25",
+        gioi_tinh: "Nữ",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 25 — Cành ông Trần Văn Khiên",
+        so_vang: false,
+        tieu_su: "Con gái thứ hai của anh Trần Văn Chuẩn, cháu nội ông Trần Văn Mạnh, chắt nội ông Trần Văn Khiên.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_25_TienDat",
+        parent_id: "LN_24_Chuan_Manh",
+        doi_thu: 25,
+        thu_tu: 3,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Tiến Đạt",
+        ten_hieu: "Con thứ 3 anh Trần Văn Chuẩn — Đời 25",
+        gioi_tinh: "Nam",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 25 — Cành ông Trần Văn Khiên",
+        so_vang: false,
+        tieu_su: "Con trai út của anh Trần Văn Chuẩn, cháu nội ông Trần Văn Mạnh, chắt nội ông Trần Văn Khiên.",
+        cong_duc: ""
+    },
+
+    // --- 2 con Đời 25 của anh Trần Văn Chỉnh (LN_24_Chinh_Manh) ---
+    {
+        id: "LN_25_QuangHieu",
+        parent_id: "LN_24_Chinh_Manh",
+        doi_thu: 25,
+        thu_tu: 1,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Quang Hiếu",
+        ten_hieu: "Con thứ 1 anh Trần Văn Chỉnh — Đời 25",
+        gioi_tinh: "Nam",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 25 — Cành ông Trần Văn Khiên",
+        so_vang: false,
+        tieu_su: "Con trai đầu của anh Trần Văn Chỉnh, cháu nội ông Trần Văn Mạnh, chắt nội ông Trần Văn Khiên.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_25_MinhAnh",
+        parent_id: "LN_24_Chinh_Manh",
+        doi_thu: 25,
+        thu_tu: 2,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Minh Anh",
+        ten_hieu: "Con thứ 2 anh Trần Văn Chỉnh — Đời 25",
+        gioi_tinh: "Nữ",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 25 — Cành ông Trần Văn Khiên",
+        so_vang: false,
+        tieu_su: "Con thứ hai của anh Trần Văn Chỉnh, cháu nội ông Trần Văn Mạnh, chắt nội ông Trần Văn Khiên.",
+        cong_duc: ""
+    },
+
+    // --- 2 con Đời 25 của anh Trần Văn Công (LN_24_Cong_Tuan) ---
+    {
+        id: "LN_25_GiaBao",
+        parent_id: "LN_24_Cong_Tuan",
+        doi_thu: 25,
+        thu_tu: 1,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Gia Bảo",
+        ten_hieu: "Con thứ 1 anh Trần Văn Công — Đời 25",
+        gioi_tinh: "Nam",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 25 — Cành ông Trần Văn Khiên",
+        so_vang: false,
+        tieu_su: "Con trai đầu của anh Trần Văn Công, cháu nội ông Trần Văn Tuấn, chắt nội ông Trần Văn Khiên.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_25_HuyenMy",
+        parent_id: "LN_24_Cong_Tuan",
+        doi_thu: 25,
+        thu_tu: 2,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Huyền My",
+        ten_hieu: "Con thứ 2 anh Trần Văn Công — Đời 25",
+        gioi_tinh: "Nữ",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 25 — Cành ông Trần Văn Khiên",
+        so_vang: false,
+        tieu_su: "Con gái thứ hai của anh Trần Văn Công, cháu nội ông Trần Văn Tuấn, chắt nội ông Trần Văn Khiên.",
+        cong_duc: ""
+    },
+
+    // --- 2 con Đời 25 của anh Trần Văn Chính (LN_24_Chinh_Minh) ---
+    {
+        id: "LN_25_PhuongQuynh",
+        parent_id: "LN_24_Chinh_Minh",
+        doi_thu: 25,
+        thu_tu: 1,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Phương Quỳnh",
+        ten_hieu: "Con thứ 1 anh Trần Văn Chính — Đời 25",
+        gioi_tinh: "Nữ",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 25 — Cành ông Trần Văn Khiên",
+        so_vang: false,
+        tieu_su: "Con gái đầu của anh Trần Văn Chính, cháu nội ông Trần Văn Minh, chắt nội ông Trần Văn Khiên.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_25_QuocCuong",
+        parent_id: "LN_24_Chinh_Minh",
+        doi_thu: 25,
+        thu_tu: 2,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
+        truc_chinh: false,
+        ho_ten: "Trần Quốc Cường",
+        ten_hieu: "Con thứ 2 anh Trần Văn Chính — Đời 25",
+        gioi_tinh: "Nam",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Làng Nam",
+        danh_hieu: "Hậu duệ Đời 25 — Cành ông Trần Văn Khiên",
+        so_vang: false,
+        tieu_su: "Con trai thứ hai của anh Trần Văn Chính, cháu nội ông Trần Văn Minh, chắt nội ông Trần Văn Khiên.",
+        cong_duc: ""
     }
 ];
 
@@ -2226,6 +2860,24 @@ class FamilyDataManager {
         } catch (e) {}
     }
 
+    /**
+     * Kiểm tra an toàn bộ dữ liệu:
+     * Nếu thiếu Thủy Tổ (Đời 1), ít hơn số thành viên gốc trong DEFAULT_MEMBERS_HO_TRAN,
+     * hoặc bị nhiễm dòng lỗi "Chưa rõ tên" -> coi là bộ nhớ tạm lỗi để tự động nạp lại bản chuẩn!
+     */
+    isDatasetHealthy(list) {
+        if (!Array.isArray(list)) return false;
+        const baseCount = Array.isArray(window.DEFAULT_MEMBERS_HO_TRAN) ? window.DEFAULT_MEMBERS_HO_TRAN.length : 1;
+        if (list.length < baseCount) return false;
+        const hasThuyTo = list.some(m =>
+            m && (m.id === "TK_01" || (Number(m.doi_thu) === 1 && m.ho_ten && !String(m.ho_ten).includes("Chưa rõ tên")))
+        );
+        if (!hasThuyTo) return false;
+        const hasCorruptRow = list.some(m => !m || !m.ho_ten || String(m.ho_ten).trim() === "Chưa rõ tên");
+        if (hasCorruptRow) return false;
+        return true;
+    }
+
     async init() {
         if (this.initialized) return;
         const verKey = window.GIA_PHA_CONFIG.storage_prefix + "data_version";
@@ -2236,29 +2888,47 @@ class FamilyDataManager {
         const storedMembers = await window.IDBStorage.getAllMembers();
         const fileVersion = window.GIA_PHA_CONFIG.data_version;
 
-        if (storedVersion && storedVersion !== fileVersion) {
-            // Tệp data/data_gia_pha.js trên Web / GitHub HT1 vừa có phiên bản mới hơn -> Tự động đồng bộ về trình duyệt!
-            this.members = JSON.parse(JSON.stringify(window.DEFAULT_MEMBERS_HO_TRAN));
+        const resetToCleanDefault = async (preserveCustomFrom = null) => {
+            try { localStorage.removeItem(this.SYNC_STORAGE_KEY); } catch (e) {}
+            const baseList = JSON.parse(JSON.stringify(window.DEFAULT_MEMBERS_HO_TRAN));
+            const baseIds = new Set(baseList.map(m => m.id));
+
+            // Giữ lại các thành viên hợp lệ do người dùng thêm tay trước đó (nếu có và không bị lỗi "Chưa rõ tên")
+            if (Array.isArray(preserveCustomFrom)) {
+                preserveCustomFrom.forEach(m => {
+                    if (
+                        m && m.id && !baseIds.has(m.id) &&
+                        m.ho_ten && !String(m.ho_ten).includes("Chưa rõ tên") &&
+                        Number(m.doi_thu) > 1 && m.parent_id
+                    ) {
+                        baseList.push(m);
+                        baseIds.add(m.id);
+                    }
+                });
+            }
+
+            this.members = baseList;
             await window.IDBStorage.saveAllMembers(this.members);
             await window.IDBStorage.setSetting(verKey, fileVersion);
             try { localStorage.setItem(verKey, fileVersion); } catch (e) {}
             this.writeSyncedLocalStorage(this.members);
-        } else if (syncedLocal && syncedLocal.length > 0) {
-            // Ưu tiên dữ liệu vừa thêm/sửa đồng bộ tức thì từ trang quản trị (hoạt động 100% cả trên file:// lẫn http://)
+        };
+
+        if (!storedVersion || storedVersion !== fileVersion) {
+            await resetToCleanDefault(syncedLocal || storedMembers);
+        } else if (this.isDatasetHealthy(syncedLocal)) {
             this.members = syncedLocal;
             await window.IDBStorage.saveAllMembers(this.members);
             await window.IDBStorage.setSetting(verKey, fileVersion);
             try { localStorage.setItem(verKey, fileVersion); } catch (e) {}
-        } else if (!storedMembers || storedMembers.length === 0 || !storedVersion) {
-            this.members = JSON.parse(JSON.stringify(window.DEFAULT_MEMBERS_HO_TRAN));
-            await window.IDBStorage.saveAllMembers(this.members);
-            await window.IDBStorage.setSetting(verKey, fileVersion);
-            try { localStorage.setItem(verKey, fileVersion); } catch (e) {}
-            this.writeSyncedLocalStorage(this.members);
-        } else {
+        } else if (this.isDatasetHealthy(storedMembers)) {
             this.members = storedMembers;
             try { localStorage.setItem(verKey, fileVersion); } catch (e) {}
             this.writeSyncedLocalStorage(this.members);
+        } else {
+            // Bộ nhớ tạm bị thiếu Thủy Tổ (Đời 1) hoặc ít hơn số lượng gốc -> Tự động xóa bộ nhớ lỗi & khôi phục chuẩn!
+            console.warn("Phát hiện bộ nhớ tạm thiếu Thủy Tổ hoặc ít hơn dữ liệu gốc — Tự động khôi phục từ data_gia_pha.js!");
+            await resetToCleanDefault(null);
         }
 
         // Tự động lắng nghe thay đổi từ tab Quản Trị để cập nhật trực tiếp sang Trang Chính mà không cần tải lại
@@ -2465,6 +3135,94 @@ class FamilyDataManager {
         this.writeSyncedLocalStorage(this.members);
         await window.IDBStorage.deleteMember(id);
         return true;
+    }
+
+    /**
+     * NỐI THÊM & HỢP NHẤT (APPEND / MERGE) thành viên từ Excel vào cây phả hệ hiện tại
+     * Tuyệt đối KHÔNG xóa hay ghi đè mất danh sách thành viên gốc!
+     */
+    async mergeMembers(importedList) {
+        if (!this.isDatasetHealthy(this.members)) {
+            this.members = JSON.parse(JSON.stringify(window.DEFAULT_MEMBERS_HO_TRAN));
+        }
+        if (!Array.isArray(importedList) || !importedList.length) {
+            return { addedCount: 0, updatedCount: 0, totalCount: this.members.length };
+        }
+
+        let addedCount = 0;
+        let updatedCount = 0;
+
+        for (const raw of importedList) {
+            if (!raw || !raw.ho_ten) continue;
+            const cleanName = String(raw.ho_ten).trim();
+            if (!cleanName || cleanName === "Chưa rõ tên") continue;
+
+            const normName = this.normalizeVietnamese(cleanName);
+            const gen = Number(raw.doi_thu) || 0;
+
+            // Tìm xem vị này đã có trong cây chưa (khớp theo ID, hoặc khớp Họ tên + Đời thứ + Cha/Mẹ)
+            let existingIdx = -1;
+            if (raw.id) {
+                existingIdx = this.members.findIndex(m => m.id === raw.id);
+            }
+            if (existingIdx < 0 && gen > 0) {
+                existingIdx = this.members.findIndex(m => {
+                    if (Number(m.doi_thu) !== gen) return false;
+                    if (this.normalizeVietnamese(m.ho_ten) !== normName) return false;
+                    if (raw.parent_id && m.parent_id && raw.parent_id !== m.parent_id) return false;
+                    return true;
+                });
+            }
+
+            if (existingIdx >= 0) {
+                const cur = this.members[existingIdx];
+                const merged = { ...cur };
+                if (raw.parent_id && !cur.parent_id && cur.doi_thu > 1) merged.parent_id = raw.parent_id;
+                if (raw.ten_hieu) merged.ten_hieu = raw.ten_hieu;
+                if (raw.gioi_tinh) merged.gioi_tinh = raw.gioi_tinh;
+                if (raw.ngay_sinh) merged.ngay_sinh = raw.ngay_sinh;
+                if (raw.ngay_mat_am) merged.ngay_mat_am = raw.ngay_mat_am;
+                if (raw.vo_chong) merged.vo_chong = raw.vo_chong;
+                if (raw.mo_phan) merged.mo_phan = raw.mo_phan;
+                if (raw.danh_hieu) merged.danh_hieu = raw.danh_hieu;
+                if (raw.tieu_su) merged.tieu_su = raw.tieu_su;
+                if (raw.cong_duc) merged.cong_duc = raw.cong_duc;
+                if (typeof raw.con_song === "boolean") merged.con_song = raw.con_song;
+                if (raw.thu_tu) merged.thu_tu = Number(raw.thu_tu) || cur.thu_tu;
+                this.members[existingIdx] = merged;
+                updatedCount++;
+            } else {
+                // Chỉ thêm mới khi có số đời hợp lệ (tránh tạo gốc mồ côi Đời 1 lỗi)
+                const safeGen = gen > 1 ? gen : (raw.parent_id ? ((this.getMemberById(raw.parent_id)?.doi_thu || 23) + 1) : 24);
+                this.members.push({
+                    id: raw.id || ("TR_" + Date.now().toString(36).toUpperCase() + "_" + Math.random().toString(36).slice(2, 6).toUpperCase()),
+                    parent_id: raw.parent_id || null,
+                    ho_ten: cleanName,
+                    ten_hieu: String(raw.ten_hieu || ""),
+                    gioi_tinh: raw.gioi_tinh === "Nữ" ? "Nữ" : "Nam",
+                    doi_thu: safeGen,
+                    thu_tu: Number(raw.thu_tu) || 1,
+                    chi_nhanh: String(raw.chi_nhanh || "Chi Họ Trần Làng Nam"),
+                    truc_chinh: Boolean(raw.truc_chinh),
+                    con_song: raw.con_song !== false,
+                    ngay_sinh: String(raw.ngay_sinh || ""),
+                    ngay_mat_am: String(raw.ngay_mat_am || ""),
+                    ngay_mat_duong: String(raw.ngay_mat_duong || ""),
+                    vo_chong: String(raw.vo_chong || ""),
+                    mo_phan: String(raw.mo_phan || "Quê hương Làng Nam"),
+                    danh_hieu: String(raw.danh_hieu || `Hậu duệ Đời ${safeGen}`),
+                    so_vang: Boolean(raw.so_vang),
+                    tieu_su: String(raw.tieu_su || ""),
+                    cong_duc: String(raw.cong_duc || "")
+                });
+                addedCount++;
+            }
+        }
+
+        this.sortMembers();
+        this.writeSyncedLocalStorage(this.members);
+        await window.IDBStorage.saveAllMembers(this.members);
+        return { addedCount, updatedCount, totalCount: this.members.length };
     }
 
     async replaceAllMembers(newList) {
