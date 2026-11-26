@@ -1,8 +1,11 @@
 /**
- * TRỢ LÝ GIỌNG ĐỌC TIẾNG VIỆT NAM CHUẨN (vi-VN) — GIA PHẢ HỌ TRẦN VIỆT NAM
- * - Khóa cứng ngôn ngữ 'vi-VN'
- * - Tự động quét & ưu tiên giọng Tiếng Việt tự nhiên (HoaiMy, NamMinh, Google Tiếng Việt) qua onvoiceschanged
- * - Hỗ trợ: [Nghe Đọc Bia Ký / Tiểu Sử], [Tạm Dừng / Tiếp Tục], [Dừng Hẳn] & Tốc độ [Chậm / Vừa / Nhanh]
+ * TRỢ LÝ GIỌNG ĐỌC NỮ TIẾNG VIỆT NAM CHUẨN 2 TẦNG (vi-VN) — GIA PHẢ HỌ TRẦN VIỆT NAM
+ * - Tầng 1 (Web Speech API): Quét danh sách giọng qua onvoiceschanged, CHỈ chấp nhận giọng thực sự thuộc
+ *   Tiếng Việt (lang bắt đầu bằng 'vi'), ưu tiên tuyệt đối giọng Nữ Việt Nam (Microsoft HoaiMy, Google Tiếng Việt, Linh, My).
+ *   Tuyệt đối KHÔNG bao giờ dùng giọng tiếng Anh / tiếng nước ngoài để đọc tiếng Việt.
+ * - Tầng 2 (Luồng Audio TTS Tiếng Việt tl=vi): Khi trình duyệt (như Chrome trên Windows) thiếu giọng nữ vi-VN cục bộ,
+ *   tự động chuyển sang phát luồng Audio giọng nữ Tiếng Việt chuẩn, chia nhỏ câu theo dấu chấm/phẩy dưới 180 ký tự,
+ *   nạp trước (preload) câu kế tiếp để nối tiếp mượt mà, hỗ trợ đầy đủ Tạm Dừng / Tiếp Tục, Dừng Hẳn & tốc độ Chậm / Vừa / Nhanh.
  */
 
 class HoTranTTSHelper {
@@ -10,130 +13,412 @@ class HoTranTTSHelper {
         this.synth = window.speechSynthesis || null;
         this.voice = null;
         this.rate = 0.95;
+        this.mode = "synth"; // "synth" (Tầng 1) hoặc "audio" (Tầng 2)
         this.isPlaying = false;
         this.isPaused = false;
         this.currentTitle = "";
         this.chunks = [];
         this.chunkIndex = 0;
+        this.sessionId = 0;
+
+        this.currentAudio = null;
+        this.nextAudio = null;
+        this.nextAudioIndex = -1;
+        this.preferredEndpointIdx = 0;
+        this.voicesLoaded = false;
 
         this.initVoice();
         if (this.synth) {
-            this.synth.onvoiceschanged = () => this.initVoice();
+            const onVoicesReady = () => {
+                this.voicesLoaded = true;
+                this.initVoice();
+            };
+            this.synth.onvoiceschanged = onVoicesReady;
             if (typeof this.synth.addEventListener === "function") {
-                this.synth.addEventListener("voiceschanged", () => this.initVoice());
+                this.synth.addEventListener("voiceschanged", onVoicesReady);
             }
         }
     }
 
-    getVietnameseVoice() {
-        if (!this.synth) return null;
-        const voices = this.synth.getVoices() || [];
-        if (!voices.length) return null;
+    /**
+     * Kiểm tra nghiêm ngặt: Chỉ chấp nhận giọng có mã ngôn ngữ thực sự là Tiếng Việt ('vi', 'vi-VN', 'vi_VN'...)
+     * Tuyệt đối loại bỏ mọi giọng tiếng Anh (David, Zira, Google US English...) hoặc ngoại ngữ khác.
+     */
+    isTrueVietnameseVoice(v) {
+        if (!v || !v.lang) return false;
+        const lang = String(v.lang).trim().toLowerCase().replace(/_/g, "-");
+        return lang === "vi" || lang.startsWith("vi-");
+    }
 
-        const priority = ["hoaimy", "hoài my", "namminh", "nam minh", "google tiếng việt", "tiếng việt", "tieng viet", "vietnamese"];
-        for (const kw of priority) {
-            const match = voices.find(v => {
-                const n = (v.name || "").toLowerCase();
-                const l = (v.lang || "").toLowerCase();
-                return (l.includes("vi") || n.includes(kw)) && n.includes(kw);
-            });
-            if (match) return match;
+    /**
+     * Kiểm tra xem giọng vi-VN cục bộ có phải giọng Nam hay không (để ưu tiên tuyệt đối giọng Nữ)
+     */
+    isMaleVietnameseVoice(v) {
+        if (!v) return false;
+        const combined = (String(v.name || "") + " " + String(v.voiceURI || "")).toLowerCase();
+        return (
+            combined.includes("namminh") ||
+            combined.includes("nam minh") ||
+            /\bmicrosoft\s+an\b/.test(combined) ||
+            /\bmale\b/.test(combined) ||
+            combined.includes("giọng nam") ||
+            combined.includes("giong nam")
+        );
+    }
+
+    /**
+     * Chấm điểm ưu tiên giọng Nữ Tiếng Việt tự nhiên:
+     * Microsoft HoaiMy -> Google Tiếng Việt -> Linh -> My / Nữ -> các giọng vi-VN khác
+     */
+    scoreVietnameseVoice(v) {
+        const combined = (String(v.name || "") + " " + String(v.voiceURI || "")).toLowerCase();
+        let score = 50;
+
+        if (combined.includes("hoaimy") || combined.includes("hoài my") || combined.includes("hoai my")) {
+            score += 120;
+        } else if (
+            combined.includes("google tiếng việt") ||
+            combined.includes("google tieng viet") ||
+            (combined.includes("google") && (combined.includes("viet") || combined.includes("việt")))
+        ) {
+            score += 110;
+        } else if (/\blinh\b/.test(combined)) {
+            score += 100;
+        } else if (
+            /\bmy\b/.test(combined) ||
+            /\bmai\b/.test(combined) ||
+            combined.includes("female") ||
+            combined.includes("nữ") ||
+            combined.includes("nu")
+        ) {
+            score += 90;
         }
 
-        const exactVi = voices.find(v => {
-            const l = (v.lang || "").toLowerCase();
-            return l === "vi-vn" || l === "vi_vn";
-        });
-        if (exactVi) return exactVi;
+        if (combined.includes("natural") || combined.includes("online") || combined.includes("neural")) {
+            score += 20;
+        }
+        if (v.localService === false) {
+            score += 5;
+        }
+        if (this.isMaleVietnameseVoice(v)) {
+            score -= 100;
+        }
+        return score;
+    }
 
-        const anyVi = voices.find(v => {
-            const l = (v.lang || "").toLowerCase();
-            const n = (v.name || "").toLowerCase();
-            return l.startsWith("vi") || n.includes("vietnam") || n.includes("tiếng việt");
-        });
-        return anyVi || null;
+    /**
+     * Lấy giọng Tiếng Việt tốt nhất trên trình duyệt.
+     * - Nếu đang có mạng (preferFemaleOnline = true) mà máy chỉ có giọng Nam SAPI cũ (như Microsoft An),
+     *   trả về null để Tầng 2 phát giọng Nữ Tiếng Việt tự nhiên.
+     * - Nếu mất mạng (offline), vẫn tận dụng giọng vi-VN cục bộ sẵn có.
+     */
+    getVietnameseVoice(preferFemaleOnline = false) {
+        if (!this.synth || typeof this.synth.getVoices !== "function") return null;
+        const allVoices = this.synth.getVoices() || [];
+        if (!allVoices.length) return null;
+
+        if (allVoices.length > 0) {
+            this.voicesLoaded = true;
+        }
+
+        const viVoices = allVoices.filter(v => this.isTrueVietnameseVoice(v));
+        if (!viVoices.length) return null;
+
+        const sorted = [...viVoices].sort((a, b) => this.scoreVietnameseVoice(b) - this.scoreVietnameseVoice(a));
+        const best = sorted[0];
+
+        if (preferFemaleOnline && this.isMaleVietnameseVoice(best) && navigator.onLine !== false) {
+            return null;
+        }
+        return best || null;
     }
 
     initVoice() {
-        this.voice = this.getVietnameseVoice();
+        this.voice = this.getVietnameseVoice(navigator.onLine !== false);
     }
 
-    splitText(text) {
-        if (!text) return [];
-        const clean = String(text)
+    /**
+     * Chờ ngắn (tối đa 220ms) nếu trình duyệt chưa kịp nạp danh sách giọng ở lần bấm đầu tiên
+     */
+    waitForVoicesReady(timeoutMs = 220) {
+        if (!this.synth || typeof this.synth.getVoices !== "function") {
+            return Promise.resolve();
+        }
+        const existing = this.synth.getVoices() || [];
+        if (existing.length > 0 || this.voicesLoaded) {
+            this.voicesLoaded = true;
+            return Promise.resolve();
+        }
+        return new Promise((resolve) => {
+            let done = false;
+            const finish = () => {
+                if (done) return;
+                done = true;
+                this.voicesLoaded = true;
+                resolve();
+            };
+            const timer = setTimeout(finish, timeoutMs);
+            const handler = () => {
+                clearTimeout(timer);
+                if (this.synth && typeof this.synth.removeEventListener === "function") {
+                    this.synth.removeEventListener("voiceschanged", handler);
+                }
+                finish();
+            };
+            if (typeof this.synth.addEventListener === "function") {
+                this.synth.addEventListener("voiceschanged", handler);
+            } else {
+                this.synth.onvoiceschanged = handler;
+            }
+        });
+    }
+
+    /**
+     * Đảm bảo thẻ meta no-referrer giúp luồng Audio TTS Tiếng Việt (tl=vi) hoạt động ổn định trên HTTPS GitHub Pages
+     */
+    ensureNoReferrerMeta() {
+        if (typeof document === "undefined" || !document.head) return;
+        let meta = document.head.querySelector('meta[name="referrer"]');
+        if (!meta) {
+            meta = document.createElement("meta");
+            meta.name = "referrer";
+            meta.content = "no-referrer";
+            document.head.appendChild(meta);
+        } else if (meta.content !== "no-referrer") {
+            meta.content = "no-referrer";
+        }
+    }
+
+    /**
+     * Làm sạch ký hiệu trang trí & chuẩn hóa ngày tháng để giọng đọc Tiếng Việt tự nhiên, truyền cảm
+     */
+    normalizeTextForSpeech(text) {
+        if (!text) return "";
+        return String(text)
             .replace(/<[^>]*>/g, " ")
+            .replace(/\b0?(\d{1,2})\/0?(\d{1,2})\/(\d{4})\b/g, "ngày $1 tháng $2 năm $3")
+            .replace(/\b0?(\d{1,2})\/0?(\d{1,2})\b/g, "ngày $1 tháng $2")
+            .replace(/\bÂL\b/g, "Âm lịch")
+            .replace(/[•❖★✦♀♂]/g, ", ")
+            .replace(/\s*[—–]\s*/g, ", ")
             .replace(/\s+/g, " ")
             .trim();
-        const raw = clean.split(/(?<=[.!?:;\n])\s+/);
+    }
+
+    /**
+     * Chia nhỏ văn bản theo dấu câu (. ! ? : ;) và dấu phẩy (,) đảm bảo MỌI ĐOẠN LUÔN DƯỚI 180 KÝ TỰ (<= 172 ký tự)
+     * để nối tiếp mượt mà trên cả Web Speech API lẫn luồng Audio TTS Tiếng Việt (tl=vi).
+     */
+    splitText(text, maxLen = 172) {
+        const clean = this.normalizeTextForSpeech(text);
+        if (!clean) return [];
+
+        // Tách theo dấu kết câu trước (không dùng lookbehind để tương thích cả iPad/iPhone đời cũ)
+        const rawSentences = clean.match(/[^.!?:;\n]+[.!?:;\n]*/g) || [clean];
+        const sentences = rawSentences
+            .map(s => s.trim())
+            .filter(Boolean);
+
+        const subParts = [];
+        for (const sent of sentences) {
+            if (sent.length <= maxLen) {
+                subParts.push(sent);
+                continue;
+            }
+            // Câu dài trên maxLen -> tách tiếp theo dấu phẩy
+            const rawClauses = sent.match(/[^,]+,?/g) || [sent];
+            const clauses = rawClauses
+                .map(c => c.trim())
+                .filter(Boolean);
+
+            for (const clause of clauses) {
+                if (clause.length <= maxLen) {
+                    subParts.push(clause);
+                } else {
+                    // Mệnh đề không dấu phẩy vẫn dài -> cắt an toàn theo khoảng trắng từ ngữ
+                    let rest = clause;
+                    while (rest.length > maxLen) {
+                        let cut = rest.lastIndexOf(" ", maxLen);
+                        if (cut <= 20) cut = maxLen;
+                        subParts.push(rest.slice(0, cut).trim());
+                        rest = rest.slice(cut).trim();
+                    }
+                    if (rest) subParts.push(rest);
+                }
+            }
+        }
+
+        // Gom các câu quá ngắn liền nhau nhưng giữ tổng độ dài mỗi đoạn luôn <= maxLen (< 180 ký tự)
         const out = [];
         let buf = "";
-        for (let s of raw) {
-            s = s.trim();
-            if (!s) continue;
-            if ((buf + " " + s).length < 175) {
-                buf = buf ? buf + " " + s : s;
+        for (const part of subParts) {
+            if (!buf) {
+                buf = part;
+            } else if ((buf.length + 1 + part.length) <= maxLen) {
+                buf = buf + " " + part;
             } else {
-                if (buf) out.push(buf);
-                buf = s;
+                out.push(buf);
+                buf = part;
             }
         }
         if (buf) out.push(buf);
-        return out.length ? out : [clean];
+
+        return out;
     }
 
-    speak(title, fullText) {
-        if (!this.synth) {
-            if (window.showToast) window.showToast("Trình duyệt chưa hỗ trợ tổng hợp giọng đọc Tiếng Việt.", "warning");
-            return;
-        }
+    /**
+     * Danh sách các điểm cuối luồng Audio giọng Nữ Tiếng Việt (tl=vi) có dự phòng tự động
+     */
+    buildVietnameseAudioUrls(chunkText) {
+        const q = encodeURIComponent(chunkText);
+        const slowFlag = this.rate <= 0.8 ? "0.3" : "1";
+        return [
+            `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=vi&ttsspeed=${slowFlag}&q=${q}`,
+            `https://clients5.google.com/translate_tts?ie=UTF-8&client=dict-chrome-ex&tl=vi&q=${q}`,
+            `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=vi&ttsspeed=${slowFlag}&q=${q}`
+        ];
+    }
 
+    applyAudioRate(audioEl) {
+        if (!audioEl) return;
+        const effectiveRate = Math.max(0.5, Math.min(2.0, Number(this.rate) || 0.95));
+        try {
+            if ("preservesPitch" in audioEl) audioEl.preservesPitch = true;
+            if ("mozPreservesPitch" in audioEl) audioEl.mozPreservesPitch = true;
+            if ("webkitPreservesPitch" in audioEl) audioEl.webkitPreservesPitch = true;
+            audioEl.defaultPlaybackRate = effectiveRate;
+            audioEl.playbackRate = effectiveRate;
+        } catch (e) {}
+    }
+
+    cleanupAudioElement(audioEl) {
+        if (!audioEl) return;
+        try {
+            audioEl.onended = null;
+            audioEl.onerror = null;
+            audioEl.onplay = null;
+            audioEl.onloadedmetadata = null;
+            audioEl.pause();
+            audioEl.removeAttribute("src");
+            audioEl.load();
+        } catch (e) {}
+    }
+
+    preloadNextAudioChunk(nextIdx, sid) {
+        if (sid !== this.sessionId || !this.isPlaying || this.mode !== "audio") return;
+        if (nextIdx >= this.chunks.length || this.nextAudioIndex === nextIdx) return;
+
+        this.cleanupAudioElement(this.nextAudio);
+        const urls = this.buildVietnameseAudioUrls(this.chunks[nextIdx]);
+        const url = urls[this.preferredEndpointIdx] || urls[0];
+
+        const pre = new Audio();
+        pre.preload = "auto";
+        pre.src = url;
+        this.applyAudioRate(pre);
+        try { pre.load(); } catch (e) {}
+
+        this.nextAudio = pre;
+        this.nextAudioIndex = nextIdx;
+    }
+
+    async speak(title, fullText) {
+        this.ensureNoReferrerMeta();
         this.stop(false);
-        this.voice = this.getVietnameseVoice();
-        if (!this.voice && window.showToast) {
-            window.showToast("Đang phát bằng giọng vi-VN mặc định. Nên mở trên Microsoft Edge hoặc Chrome để có giọng đọc tự nhiên nhất.", "info");
-        }
 
+        const sid = ++this.sessionId;
         this.currentTitle = title || "Đang đọc Gia Phả Họ Trần Việt Nam";
-        this.chunks = this.splitText(fullText);
+        this.chunks = this.splitText(fullText, 172);
         this.chunkIndex = 0;
         if (!this.chunks.length) return;
 
         this.isPlaying = true;
         this.isPaused = false;
         this.showFloatingBar();
-        this.speakNextChunk();
+
+        // Quét giọng trình duyệt (chờ tối đa 220ms nếu danh sách giọng chưa nạp kịp)
+        await this.waitForVoicesReady(220);
+        if (sid !== this.sessionId || !this.isPlaying) return;
+
+        const viVoice = this.getVietnameseVoice(navigator.onLine !== false);
+        if (viVoice && this.synth) {
+            // TẦNG 1: Có sẵn giọng Nữ Tiếng Việt chuẩn trên trình duyệt (VD: Microsoft HoaiMy, Google Tiếng Việt, Linh)
+            this.mode = "synth";
+            this.voice = viVoice;
+            this.speakNextSynthChunk(sid);
+        } else {
+            // TẦNG 2: Trình duyệt thiếu giọng Nữ vi-VN cục bộ (như Chrome trên Windows) -> Phát luồng Audio giọng Nữ Tiếng Việt (tl=vi)
+            if (navigator.onLine === false) {
+                // Nếu hoàn toàn ngoại tuyến, thử kiểm tra lần cuối xem có giọng vi-VN cục bộ bất kỳ nào không
+                const anyOfflineVi = this.getVietnameseVoice(false);
+                if (anyOfflineVi && this.synth) {
+                    this.mode = "synth";
+                    this.voice = anyOfflineVi;
+                    this.speakNextSynthChunk(sid);
+                    return;
+                }
+                this.stop(true);
+                if (window.showToast) {
+                    window.showToast("Thiết bị đang ngoại tuyến và trình duyệt chưa có giọng Tiếng Việt cục bộ. Hãy kết nối mạng hoặc mở trên Microsoft Edge để nghe giọng nữ Tiếng Việt.", "warning");
+                }
+                return;
+            }
+            this.mode = "audio";
+            this.voice = null;
+            this.playNextAudioChunk(sid, 0);
+        }
     }
 
-    speakNextChunk() {
-        if (!this.isPlaying || this.chunkIndex >= this.chunks.length) {
-            this.isPlaying = false;
-            this.isPaused = false;
-            this.hideFloatingBar();
+    /**
+     * TẦNG 1: Đọc bằng giọng Tiếng Việt bản địa của trình duyệt (tuyệt đối khóa cứng voice vi-VN)
+     */
+    speakNextSynthChunk(sid) {
+        if (sid !== this.sessionId || !this.isPlaying) return;
+        if (this.chunkIndex >= this.chunks.length) {
+            this.finishPlayback();
             return;
         }
 
+        const viVoice = this.getVietnameseVoice(navigator.onLine !== false) || this.voice || this.getVietnameseVoice(false);
+        if (!viVoice || !this.synth) {
+            // Nếu giọng cục bộ bất ngờ không khả dụng -> chuyển mượt sang Tầng 2 Audio Tiếng Việt
+            if (navigator.onLine !== false) {
+                this.mode = "audio";
+                this.playNextAudioChunk(sid, 0);
+            } else {
+                this.stop(true);
+            }
+            return;
+        }
+
+        this.voice = viVoice;
         const utter = new SpeechSynthesisUtterance(this.chunks[this.chunkIndex]);
-        utter.lang = "vi-VN";
+        utter.voice = viVoice;
+        utter.lang = viVoice.lang || "vi-VN";
         utter.rate = this.rate;
         utter.pitch = 1.0;
 
-        const viVoice = this.getVietnameseVoice() || this.voice;
-        if (viVoice) {
-            this.voice = viVoice;
-            utter.voice = viVoice;
-        }
-
         utter.onend = () => {
-            if (this.isPlaying && !this.isPaused) {
-                this.chunkIndex++;
-                this.speakNextChunk();
-            }
+            if (sid !== this.sessionId || !this.isPlaying || this.isPaused) return;
+            this.chunkIndex++;
+            this.speakNextSynthChunk(sid);
         };
 
-        utter.onerror = () => {
-            if (this.isPlaying && !this.isPaused) {
+        utter.onerror = (ev) => {
+            if (sid !== this.sessionId || !this.isPlaying) return;
+            const errType = ev && ev.error ? String(ev.error) : "";
+            if (errType === "canceled" || errType === "interrupted") return;
+
+            // Nếu lỗi phát giọng cục bộ và đang có mạng -> chuyển sang Tầng 2 Audio giọng nữ Tiếng Việt ngay tại đoạn hiện tại
+            if (navigator.onLine !== false) {
+                try { this.synth.cancel(); } catch (e) {}
+                this.mode = "audio";
+                this.playNextAudioChunk(sid, 0);
+                return;
+            }
+            if (!this.isPaused) {
                 this.chunkIndex++;
-                this.speakNextChunk();
+                this.speakNextSynthChunk(sid);
             }
         };
 
@@ -141,23 +426,154 @@ class HoTranTTSHelper {
         this.updateFloatingBar();
     }
 
+    /**
+     * TẦNG 2: Phát luồng Audio giọng Nữ Tiếng Việt chuẩn (tl=vi), tự nạp trước đoạn kế tiếp để nối câu mượt mà
+     */
+    playNextAudioChunk(sid, attemptOffset = 0) {
+        if (sid !== this.sessionId || !this.isPlaying) return;
+        if (this.chunkIndex >= this.chunks.length) {
+            this.finishPlayback();
+            return;
+        }
+
+        const textChunk = this.chunks[this.chunkIndex];
+        const urls = this.buildVietnameseAudioUrls(textChunk);
+        if (attemptOffset >= urls.length) {
+            // Nếu đoạn hiện tại lỗi mạng ở cả 3 máy chủ dự phòng: thử qua đoạn kế hoặc báo kiểm tra mạng
+            if (navigator.onLine === false) {
+                this.stop(true);
+                if (window.showToast) {
+                    window.showToast("Mất kết nối mạng khi đang tải giọng đọc Tiếng Việt.", "warning");
+                }
+                return;
+            }
+            this.chunkIndex++;
+            if (this.chunkIndex < this.chunks.length) {
+                this.playNextAudioChunk(sid, 0);
+            } else {
+                this.finishPlayback();
+            }
+            return;
+        }
+
+        const endpointIdx = (this.preferredEndpointIdx + attemptOffset) % urls.length;
+        const targetUrl = urls[endpointIdx];
+
+        this.cleanupAudioElement(this.currentAudio);
+
+        let audio;
+        if (attemptOffset === 0 && this.nextAudio && this.nextAudioIndex === this.chunkIndex) {
+            audio = this.nextAudio;
+            this.nextAudio = null;
+            this.nextAudioIndex = -1;
+        } else {
+            audio = new Audio();
+            audio.preload = "auto";
+            audio.src = targetUrl;
+        }
+
+        this.currentAudio = audio;
+        this.applyAudioRate(audio);
+
+        audio.onloadedmetadata = () => {
+            if (sid !== this.sessionId) return;
+            this.applyAudioRate(audio);
+        };
+
+        audio.onplay = () => {
+            if (sid !== this.sessionId) return;
+            this.preferredEndpointIdx = endpointIdx;
+            this.applyAudioRate(audio);
+            this.preloadNextAudioChunk(this.chunkIndex + 1, sid);
+            this.updateFloatingBar();
+        };
+
+        audio.onended = () => {
+            if (sid !== this.sessionId || !this.isPlaying || this.isPaused) return;
+            this.chunkIndex++;
+            this.playNextAudioChunk(sid, 0);
+        };
+
+        audio.onerror = () => {
+            if (sid !== this.sessionId || !this.isPlaying) return;
+            this.playNextAudioChunk(sid, attemptOffset + 1);
+        };
+
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+            playPromise.catch((err) => {
+                if (sid !== this.sessionId || !this.isPlaying || this.isPaused) return;
+                if (err && err.name === "NotAllowedError") {
+                    this.isPaused = true;
+                    this.updateFloatingBar();
+                    if (window.showToast) {
+                        window.showToast("Hãy bấm '▶️ Tiếp Tục' để cho phép trình duyệt phát âm thanh Tiếng Việt.", "info");
+                    }
+                    return;
+                }
+                this.playNextAudioChunk(sid, attemptOffset + 1);
+            });
+        }
+
+        this.updateFloatingBar();
+    }
+
+    finishPlayback() {
+        this.cleanupAudioElement(this.currentAudio);
+        this.cleanupAudioElement(this.nextAudio);
+        this.currentAudio = null;
+        this.nextAudio = null;
+        this.nextAudioIndex = -1;
+        this.isPlaying = false;
+        this.isPaused = false;
+        this.hideFloatingBar();
+    }
+
     pause() {
-        if (!this.synth || !this.isPlaying || this.isPaused) return;
-        this.synth.pause();
+        if (!this.isPlaying || this.isPaused) return;
+        if (this.mode === "audio") {
+            if (this.currentAudio) {
+                try { this.currentAudio.pause(); } catch (e) {}
+            }
+        } else if (this.synth) {
+            try { this.synth.pause(); } catch (e) {}
+        }
         this.isPaused = true;
         this.updateFloatingBar();
     }
 
     resume() {
-        if (!this.synth || !this.isPlaying || !this.isPaused) return;
-        this.synth.resume();
+        if (!this.isPlaying || !this.isPaused) return;
         this.isPaused = false;
+
+        if (this.mode === "audio") {
+            if (this.currentAudio) {
+                this.applyAudioRate(this.currentAudio);
+                const p = this.currentAudio.play();
+                if (p && typeof p.catch === "function") {
+                    const sid = this.sessionId;
+                    p.catch(() => this.playNextAudioChunk(sid, 0));
+                }
+            } else {
+                this.playNextAudioChunk(this.sessionId, 0);
+            }
+        } else if (this.synth) {
+            try { this.synth.resume(); } catch (e) {}
+            // Phòng trường hợp giọng trực tuyến của trình duyệt tự ngắt khi tạm dừng lâu
+            setTimeout(() => {
+                if (this.isPlaying && !this.isPaused && this.mode === "synth" && this.synth && !this.synth.speaking) {
+                    this.speakNextSynthChunk(this.sessionId);
+                }
+            }, 150);
+        }
         this.updateFloatingBar();
     }
 
     togglePause() {
         if (!this.isPlaying) {
-            if (window.showToast) window.showToast("Chưa có bài đọc nào đang phát. Hãy bấm 'Nghe Đọc Bia Ký / Tiểu Sử' trước.", "info");
+            if (window.showToast) {
+                window.showToast("Chưa có bài đọc nào đang phát. Hãy bấm 'Nghe Đọc Bia Ký / Tiểu Sử' trước.", "info");
+            }
             return;
         }
         if (this.isPaused) this.resume();
@@ -165,7 +581,16 @@ class HoTranTTSHelper {
     }
 
     stop(hideBar = true) {
-        if (this.synth) this.synth.cancel();
+        this.sessionId++;
+        if (this.synth) {
+            try { this.synth.cancel(); } catch (e) {}
+        }
+        this.cleanupAudioElement(this.currentAudio);
+        this.cleanupAudioElement(this.nextAudio);
+        this.currentAudio = null;
+        this.nextAudio = null;
+        this.nextAudioIndex = -1;
+
         this.isPlaying = false;
         this.isPaused = false;
         this.chunks = [];
@@ -173,18 +598,53 @@ class HoTranTTSHelper {
         if (hideBar) this.hideFloatingBar();
     }
 
+    syncSpeedButtonsUI() {
+        const isSlow = this.rate <= 0.8;
+        const isNormal = this.rate > 0.8 && this.rate < 1.15;
+        const isFast = this.rate >= 1.15;
+
+        document.querySelectorAll(".btn-tts-speed").forEach((b) => {
+            const txt = (b.textContent || "").trim().toLowerCase();
+            const match =
+                (txt.includes("chậm") && isSlow) ||
+                (txt.includes("vừa") && isNormal) ||
+                (txt.includes("nhanh") && isFast);
+            b.classList.toggle("active", match);
+        });
+
+        document.querySelectorAll(".tts-speed-pill").forEach((b) => {
+            const r = parseFloat(b.dataset.rate || "0.95");
+            const match =
+                (r <= 0.8 && isSlow) ||
+                (r > 0.8 && r < 1.15 && isNormal) ||
+                (r >= 1.15 && isFast);
+            b.classList.toggle("active", match);
+        });
+    }
+
     setRate(newRate, btnEl = null) {
         this.rate = Number(newRate) || 0.95;
         if (btnEl && btnEl.parentElement) {
-            btnEl.parentElement.querySelectorAll(".btn-tts-speed").forEach(b => b.classList.remove("active"));
+            btnEl.parentElement.querySelectorAll(".btn-tts-speed, .tts-speed-pill").forEach(b => b.classList.remove("active"));
             btnEl.classList.add("active");
         }
-        if (this.isPlaying && this.synth) {
-            this.synth.cancel();
-            this.isPaused = false;
-            this.speakNextChunk();
-        } else {
+        this.syncSpeedButtonsUI();
+
+        if (!this.isPlaying) {
             this.updateFloatingBar();
+            return;
+        }
+
+        if (this.mode === "audio") {
+            // Với luồng Audio Tiếng Việt: cập nhật tốc độ trực tiếp ngay lập tức mà không cần ngắt câu đang đọc!
+            this.applyAudioRate(this.currentAudio);
+            this.applyAudioRate(this.nextAudio);
+            this.updateFloatingBar();
+        } else if (this.synth) {
+            const sid = ++this.sessionId;
+            try { this.synth.cancel(); } catch (e) {}
+            this.isPaused = false;
+            this.speakNextSynthChunk(sid);
         }
     }
 
@@ -222,9 +682,7 @@ class HoTranTTSHelper {
         bar.querySelector("#tts-float-stop").onclick = () => this.stop(true);
         bar.querySelectorAll(".tts-speed-pill").forEach(btn => {
             btn.onclick = () => {
-                bar.querySelectorAll(".tts-speed-pill").forEach(b => b.classList.remove("active"));
-                btn.classList.add("active");
-                this.setRate(parseFloat(btn.dataset.rate));
+                this.setRate(parseFloat(btn.dataset.rate), btn);
             };
         });
 
@@ -238,6 +696,7 @@ class HoTranTTSHelper {
         if (t) t.textContent = this.currentTitle;
         const btn = bar.querySelector("#tts-float-toggle");
         if (btn) btn.innerHTML = this.isPaused ? "▶️ Tiếp Tục" : "⏸️ Tạm Dừng";
+        this.syncSpeedButtonsUI();
     }
 
     hideFloatingBar() {
