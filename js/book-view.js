@@ -55,11 +55,12 @@ class BookView {
                     </div>
                     <ul class="toc-list">
                         <li><a class="toc-link active" href="#sec-loitua">✦ 1. Lời Tựa Gia Phả</a></li>
-                        <li><a class="toc-link" href="#sec-khoinguyen">🏛️ 2. Khởi Nguyên Đại Tộc & Chi Làng Nam</a></li>
-                        <li><a class="toc-link" href="#sec-tocuoc">⚖️ 3. Tộc Ước & Gia Huấn Đông A</a></li>
+                        <li><a class="toc-link" href="#sec-khoinguyen">🏛️ 2. Khởi Nguyên Đại Tộc &amp; Chi Làng Nam</a></li>
+                        <li><a class="toc-link" href="#sec-sukytrieutran">👑 III. Sử Ký Vương Triều Trần (Phật &amp; Thánh)</a></li>
+                        <li><a class="toc-link" href="#sec-tocuoc">⚖️ 3. Tộc Ước &amp; Gia Huấn Đông A</a></li>
                         <li><a class="toc-link" href="#sec-vankhan">🪔 4. Văn Khấn Giỗ Tổ Họ Trần</a></li>
                         <li><a class="toc-link" href="#sec-phaky">🌿 5. Phả Hệ Chi Tiết Các Đời (${members.length} vị)</a></li>
-                        <li><a class="toc-link" href="#sec-sulieukhuyet">🔍 6. Sử Liệu Còn Khuyết & Đối Chiếu</a></li>
+                        <li><a class="toc-link" href="#sec-sulieukhuyet">🔍 6. Sử Liệu Còn Khuyết &amp; Đối Chiếu</a></li>
                     </ul>
                     <div style="margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border-warm); display: flex; flex-direction: column; gap: 8px;">
                         <a href="${cfg.tu_duong_chi_url}" target="_blank" rel="noopener noreferrer" class="btn-gps" style="justify-content: center;">
@@ -73,7 +74,7 @@ class BookView {
                 </aside>
 
                 <!-- NỘI DUNG PHẢ KÝ BÊN PHẢI -->
-                <article class="book-paper">
+                <article class="book-paper" style="min-width: 0;">
                     <div class="book-cover-banner">
                         <div class="book-cover-han">${cfg.an_chu_han}</div>
                         <h2>${cfg.ten_dai_toc}</h2>
@@ -138,17 +139,20 @@ class BookView {
                     <!-- 2. KHỞI NGUYÊN ĐẠI TỘC -->
                     <section class="book-section" id="sec-khoinguyen">
                         <div class="book-section-head">
-                            <h3 class="book-section-title">2. KHỞI NGUYÊN ĐẠI TỘC HỌ TRẦN & CHI HỌ TRẦN LÀNG NAM</h3>
+                            <h3 class="book-section-title">2. KHỞI NGUYÊN ĐẠI TỘC HỌ TRẦN &amp; CHI HỌ TRẦN LÀNG NAM</h3>
                             <button type="button" class="btn-royal-sm" onclick="window.ttsSpeakBook('khoinguyen')">🔊 Nghe đọc Khởi Nguyên</button>
                         </div>
                         <div class="book-prose">
-                            <p><strong>I. Cội nguồn Tức Mặc — Thiên Trường & Hào Khí Đông A:</strong> Theo <em>Đại Việt Sử Ký Toàn Thư</em> và <em>Trần Triều Thế Phả Hành Trạng</em>, Đức Thủy Tổ <strong>Trần Kinh (Đời 1)</strong> định cư tại hương Tức Mặc (Nam Định), truyền sang <strong>Cụ Trần Hấp (Đời 2)</strong>, <strong>Cụ Trần Lý (Đời 3)</strong> và <strong>Thái Tổ Trần Thừa (Đời 4)</strong>. Hai chữ <strong>"Đông A" (東阿)</strong> chiết tự từ chữ <strong>Trần (陳)</strong> trở thành biểu tượng bất diệt của ý chí quật cường dân tộc, thượng võ kết hợp văn trị, vua tôi đồng lòng, anh em hòa mục.</p>
-                            <p><strong>II. Mạch truyền thừa Chi Họ Trần Làng Nam (Đời 5 – Đời 24):</strong> Từ <strong>An Sinh Vương Trần Liễu (Đời 5)</strong> sinh <strong>Cụ Tổ Trần Trí (Đời 6)</strong>; Cụ Trần Trí sinh <strong>Cụ Trần Quốc Hiển (Đời 7 — Khởi Tổ Chi Họ Trần Làng Nam)</strong>. Năm Tân Dậu (1381), để bảo tồn huyết mạch hoàng gia qua biến thiên lịch sử, chi tộc về khai khẩn đất Cồn Cả rồi mở mang thôn <strong>Làng Nam</strong> (tổng Ninh Cường xưa). Bài thơ cổ năm Kỷ Tỵ (1629) còn lưu truyền trong phả cũ:</p>
+                            <p><strong>I. Cội nguồn Tức Mặc — Thiên Trường &amp; Hào Khí Đông A:</strong> Theo <em>Đại Việt Sử Ký Toàn Thư</em> và <em>Trần Triều Thế Phả Hành Trạng</em>, Đức Thủy Tổ <strong>Trần Kinh (Đời 1)</strong> định cư tại hương Tức Mặc (Nam Định), truyền sang <strong>Cụ Trần Hấp (Đời 2)</strong>, <strong>Cụ Trần Lý (Đời 3)</strong> và <strong>Thái Tổ Trần Thừa (Đời 4)</strong>. Hai chữ <strong>"Đông A" (東阿)</strong> chiết tự từ chữ <strong>Trần (陳)</strong> trở thành biểu tượng bất diệt của ý chí quật cường dân tộc, thượng võ kết hợp văn trị, vua tôi đồng lòng, anh em hòa mục.</p>
+                            <p><strong>II. Mạch truyền thừa Chi Họ Trần Làng Nam (Đời 5 – Đời 25):</strong> Từ <strong>An Sinh Vương Trần Liễu (Đời 5)</strong> sinh <strong>Cụ Tổ Trần Trí (Đời 6)</strong>; Cụ Trần Trí sinh <strong>Cụ Trần Quốc Hiển (Đời 7 — Khởi Tổ Chi Họ Trần Làng Nam)</strong>. Năm Tân Dậu (1381), để bảo tồn huyết mạch hoàng gia qua biến thiên lịch sử, chi tộc về khai khẩn đất Cồn Cả rồi mở mang thôn <strong>Làng Nam</strong> (tổng Ninh Cường xưa). Bài thơ cổ năm Kỷ Tỵ (1629) còn lưu truyền trong phả cũ:</p>
                             <div style="background: var(--paper-alt); border-left: 4px solid var(--gold-primary); padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 12px 0; font-style: italic;">
                                 "Thôn Cường đất lịch quê ta / Xung quanh lau sậy bao thành núi cao / Gió đưa phảng phất dạt dào / Dập dìu như thể khác nào tầng cao / Gần xa thấp thoáng tựa hồ quân reo / Đèn dầu lấp lánh cheo leo / Nhìn sao Bắc đẩu, chiếu sông ngân hà / Bầy cây với bãi phù sa / Trùng trùng điệp điệp tiếng đà âm thanh."
                             </div>
                         </div>
                     </section>
+
+                    <!-- III. SỬ KÝ VƯƠNG TRIỀU TRẦN (1225 – 1400): NHÀ TRẦN VĨ ĐẠI — VỪA CÓ PHẬT, VỪA CÓ THÁNH -->
+                    ${this.renderSuKyTrieuTranSection()}
 
                     <!-- 3. TỘC ƯỚC -->
                     <section class="book-section" id="sec-tocuoc">
@@ -296,6 +300,242 @@ class BookView {
                     card.style.display = (!q || hay.includes(q)) ? "" : "none";
                 });
             });
+        }
+    }
+
+    renderSuKyTrieuTranSection() {
+        const sk = window.SU_KY_VUONG_TRIEU_TRAN || { chinh_su: [], vua_chinh_thong: [], vua_hau_tran: [] };
+
+        return `
+            <section class="book-section" id="sec-sukytrieutran">
+                <div class="book-section-head">
+                    <h3 class="book-section-title">III. SỬ KÝ VƯƠNG TRIỀU TRẦN (1225 – 1400): NHÀ TRẦN VĨ ĐẠI — VỪA CÓ PHẬT, VỪA CÓ THÁNH</h3>
+                    <button type="button" class="btn-royal-sm" onclick="window.bookView.speakRoyalHistory('all')">🔊 Nghe đọc Sử Ký Triều Trần</button>
+                </div>
+
+                <!-- PHẦN A: VỪA CÓ PHẬT, VỪA CÓ THÁNH -->
+                <div style="margin-bottom: 22px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+                        <h4 style="font-family: var(--font-royal); font-size: 1.08rem; color: var(--text-dark); margin: 0;">
+                            ✦ Phần A — Vương Triều Trần Vĩ Đại: Vừa Có Phật, Vừa Có Thánh (Hào Khí Đông A)
+                        </h4>
+                        <button type="button" class="btn-royal-sm-outline" onclick="window.bookView.speakRoyalHistory('phat_thanh')">🔊 Nghe Phần A</button>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin-bottom: 14px;">
+                        <!-- THẺ ĐỨC PHẬT HOÀNG -->
+                        <div style="background: var(--paper-alt); border: 2px solid var(--gold-primary); border-top: 5px solid var(--lacquer-primary); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between;">
+                            <div>
+                                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px;">
+                                    <span class="badge-pill badge-mainline">🪷 VỊ VUA HÓA PHẬT • ĐỜI THỨ 7</span>
+                                    <span style="font-size: 0.78rem; font-weight: 700; color: var(--gold-primary);">1258 – 1308</span>
+                                </div>
+                                <div style="font-family: var(--font-royal); font-size: 1.12rem; font-weight: 700; color: var(--text-dark); margin-bottom: 6px;">
+                                    Đức Phật Hoàng — Hoàng Đế Trần Nhân Tông
+                                </div>
+                                <p style="font-size: 0.92rem; line-height: 1.78; text-align: justify; margin: 0;">
+                                    Chính là <strong>Hoàng đế Trần Nhân Tông</strong> (tên húy <strong>Trần Khâm</strong>, 1258 – 1308, vua thứ 3 triều Trần). Ngài là vị minh quân hai lần trực tiếp lãnh đạo quân dân Đại Việt đánh tan đế quốc Nguyên Mông (1285, 1288). Khi đất nước thái bình, Ngài nhường ngôi cho con, lên núi Yên Tử xuất gia tu hành, hợp nhất các dòng thiền đương thời sáng lập ra <strong>Thiền phái Trúc Lâm Yên Tử</strong> mang đậm bản sắc dân tộc Việt Nam, lấy tư tưởng <em>"Cư trần lạc đạo"</em> (sống giữa đời thường mà vui với đạo, gắn đạo với đời, hộ quốc an dân) làm kim chỉ nam, được hậu thế tôn xưng là <strong>Điều Ngự Giác Hoàng Trần Nhân Tông (Đức Phật Hoàng của Việt Nam)</strong>.
+                                </p>
+                            </div>
+                            <div style="margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border-warm); display: flex; gap: 8px; flex-wrap: wrap;">
+                                <button type="button" class="btn-royal-sm" onclick="window.showMemberDetailModal('TNT_07')">📜 Bia Ký Phật Hoàng</button>
+                                <button type="button" class="btn-royal-sm-outline" onclick="window.ttsSpeakMember('TNT_07')">🔊 Nghe Bia Ký</button>
+                            </div>
+                        </div>
+
+                        <!-- THẺ ĐỨC THÁNH TRẦN -->
+                        <div style="background: var(--paper-alt); border: 2px solid var(--gold-primary); border-top: 5px solid var(--lacquer-secondary); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between;">
+                            <div>
+                                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px;">
+                                    <span class="badge-pill badge-mainline">⚔️ VỊ TƯỚNG HÓA THÁNH • ĐỜI THỨ 6</span>
+                                    <span style="font-size: 0.78rem; font-weight: 700; color: var(--gold-primary);">1228 – 1300</span>
+                                </div>
+                                <div style="font-family: var(--font-royal); font-size: 1.12rem; font-weight: 700; color: var(--text-dark); margin-bottom: 6px;">
+                                    Đức Thánh Trần — Hưng Đạo Đại Vương Trần Quốc Tuấn
+                                </div>
+                                <p style="font-size: 0.92rem; line-height: 1.78; text-align: justify; margin: 0;">
+                                    Chính là <strong>Quốc Công Tiết Chế Hưng Đạo Đại Vương Trần Quốc Tuấn</strong> (1228 – 1300, con trai An Sinh Vương Trần Liễu). Ngài là thiên tài quân sự kiệt xuất của nhân loại, ba lần góp công đánh thắng quân xâm lược Nguyên Mông, tác giả <em>Hịch Tướng Sĩ</em> và <em>Binh Thư Yếu Lược</em>. Cả cuộc đời Ngài đặt lợi ích quốc gia dân tộc lên trên hết, gạt bỏ hiềm khích riêng tư để giữ vững đoàn kết nội bộ hoàng tộc và quân dân. Vì công đức cứu nước vĩ đại và tấm lòng trung nghĩa tuyệt đối, nhân dân Việt Nam tôn kính phong Ngài là <strong>Đức Thánh Trần</strong> (<em>Cửu Thiên Vũ Đế</em>), lập đền thờ phụng muôn đời tại Kiếp Bạc và khắp mọi miền Tổ quốc.
+                                </p>
+                            </div>
+                            <div style="margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border-warm); display: flex; gap: 8px; flex-wrap: wrap;">
+                                <button type="button" class="btn-royal-sm" onclick="window.showMemberDetailModal('TQT_06')">📜 Bia Ký Đức Thánh Trần</button>
+                                <button type="button" class="btn-royal-sm-outline" onclick="window.ttsSpeakMember('TQT_06')">🔊 Nghe Bia Ký</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ý NGHĨA CHO CON CHÁU HỌ TRẦN -->
+                    <div style="background: linear-gradient(135deg, var(--lacquer-deepest), var(--lacquer-primary), var(--lacquer-secondary)); color: var(--gold-pale); border: 2px solid var(--gold-bright); border-radius: 10px; padding: 15px 20px; line-height: 1.8;">
+                        <div style="font-family: var(--font-royal); font-weight: 700; color: var(--gold-bright); font-size: 1rem; margin-bottom: 4px;">
+                            🌟 Ý NGHĨA TÂM LINH &amp; GIA HUẤN CHO MUÔN ĐỜI CON CHÁU HỌ TRẦN:
+                        </div>
+                        <div style="font-size: 0.93rem; text-align: justify;">
+                            Hiếm có vương triều nào trong lịch sử nhân loại hội tụ đủ cả đỉnh cao trí tuệ từ bi (<strong>Phật Hoàng</strong>) lẫn đỉnh cao võ công trung nghĩa (<strong>Thánh Trần</strong>). Con cháu họ Trần muôn đời khắc cốt ghi tâm: lấy đức <strong>Từ Bi</strong> của Phật Hoàng để tu tâm dưỡng tính, lấy khí phách <strong>Trung Nghĩa</strong> của Đức Thánh Trần để giữ trọn gia phong và phụng sự Tổ quốc!
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PHẦN B: 7 BỘ CHÍNH SỬ BIÊN CHÉP VỀ VƯƠNG TRIỀU TRẦN -->
+                <div style="margin-bottom: 24px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+                        <h4 style="font-family: var(--font-royal); font-size: 1.08rem; color: var(--text-dark); margin: 0;">
+                            📚 Phần B — 7 Bộ Chính Sử Biên Chép Về Vương Triều Trần (Nguồn Tra Cứu Chính Thống)
+                        </h4>
+                        <button type="button" class="btn-royal-sm-outline" onclick="window.bookView.speakRoyalHistory('chinh_su')">🔊 Nghe Phần B</button>
+                    </div>
+                    <ul class="tocuoc-list">
+                        ${sk.chinh_su.map(item => `
+                            <li>
+                                <strong>${item.stt}. <em>${item.ten_sach}</em></strong> <span style="color: var(--gold-primary); font-weight: 700;">(${item.tac_gia})</span>: ${item.ghi_chu}
+                            </li>
+                        `).join("")}
+                    </ul>
+                </div>
+
+                <!-- PHẦN C: BẢNG LÝ LỊCH TRÍCH NGANG 12 ĐỜI VUA CHÍNH THỐNG & 2 VUA HẬU TRẦN -->
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;">
+                        <h4 style="font-family: var(--font-royal); font-size: 1.08rem; color: var(--text-dark); margin: 0;">
+                            👑 Phần C — Bảng Lý Lịch Trích Ngang 12 Đời Vua Chính Thống Vương Triều Trần (175 Năm: 1225 – 1400)
+                        </h4>
+                        <button type="button" class="btn-royal-sm-outline" onclick="window.bookView.speakRoyalHistory('cac_doi_vua')">🔊 Nghe 12 Đời Vua &amp; Hậu Trần</button>
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">
+                        💡 <em>Mẹo tra cứu: Bấm trực tiếp vào Miếu hiệu bất kỳ vị Vua nào trong bảng để mở Bia Ký chi tiết &amp; nghe thuyết minh Tiếng Việt. Trên điện thoại, vuốt ngang bảng để xem trọn vẹn.</em>
+                    </p>
+
+                    <div class="admin-table-wrap" style="overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1.5px solid var(--gold-primary); border-radius: 10px; margin-bottom: 18px;">
+                        <table class="missing-data-table" style="min-width: 820px;">
+                            <thead>
+                                <tr style="background: linear-gradient(90deg, var(--lacquer-primary), var(--lacquer-secondary));">
+                                    <th style="background: transparent; color: var(--gold-bright); text-align: center; width: 46px; border-color: rgba(212,175,55,0.4);">STT</th>
+                                    <th style="background: transparent; color: var(--gold-bright); min-width: 175px; border-color: rgba(212,175,55,0.4);">Miếu hiệu / Đế hiệu</th>
+                                    <th style="background: transparent; color: var(--gold-bright); min-width: 115px; border-color: rgba(212,175,55,0.4);">Tên húy</th>
+                                    <th style="background: transparent; color: var(--gold-bright); min-width: 115px; border-color: rgba(212,175,55,0.4);">Thời gian trị vì</th>
+                                    <th style="background: transparent; color: var(--gold-bright); text-align: center; width: 78px; border-color: rgba(212,175,55,0.4);">Số năm</th>
+                                    <th style="background: transparent; color: var(--gold-bright); min-width: 150px; border-color: rgba(212,175,55,0.4);">Niên hiệu tiêu biểu</th>
+                                    <th style="background: transparent; color: var(--gold-bright); min-width: 240px; border-color: rgba(212,175,55,0.4);">Công nghiệp cốt lõi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${sk.vua_chinh_thong.map(v => `
+                                    <tr>
+                                        <td style="text-align: center; font-weight: 800; color: var(--text-dark);">${v.stt}</td>
+                                        <td>
+                                            <a href="javascript:void(0)" onclick="window.showMemberDetailModal('${v.member_id}')" style="font-family: var(--font-royal); font-weight: 700; color: var(--text-dark); text-decoration: underline;">
+                                                ${v.mieu_hieu}
+                                            </a>
+                                            <div style="margin-top: 4px; display: flex; gap: 4px; flex-wrap: wrap;">
+                                                <button type="button" class="btn-royal-sm-outline" style="padding: 2px 7px; font-size: 0.72rem;" onclick="window.ttsSpeakMember('${v.member_id}')">🔊 Nghe</button>
+                                                <button type="button" class="btn-royal-sm-outline" style="padding: 2px 7px; font-size: 0.72rem;" onclick="window.switchTab('tree', '${v.member_id}')">🌲 Cây</button>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <strong>${v.ten_huy}</strong>
+                                            <div style="font-size: 0.76rem; color: var(--text-muted);">(${v.nam_sinh_mat})</div>
+                                        </td>
+                                        <td>
+                                            <strong>${v.tri_vi}</strong>
+                                            ${v.thuong_hoang && v.thuong_hoang !== "—" ? `<div style="font-size: 0.75rem; color: var(--text-muted);">Thượng hoàng: ${v.thuong_hoang}</div>` : ""}
+                                        </td>
+                                        <td style="text-align: center;"><span class="badge-pill">${v.so_nam}</span></td>
+                                        <td style="font-size: 0.84rem; font-weight: 600;">${v.nien_hieu}</td>
+                                        <td style="font-size: 0.86rem; line-height: 1.55;">${v.cong_nghiep}</td>
+                                    </tr>
+                                    ${v.note_after ? `
+                                        <tr style="background: var(--paper-alt);">
+                                            <td colspan="7" style="padding: 10px 14px; font-size: 0.85rem; color: var(--text-dark); font-style: italic; border-left: 4px solid var(--gold-primary);">
+                                                ⚠️ <strong>${v.note_after}</strong>
+                                            </td>
+                                        </tr>
+                                    ` : ""}
+                                `).join("")}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- MỤC BỔ SUNG: 2 VỊ VUA GIAI ĐOẠN HẬU TRẦN (1407 – 1413) -->
+                    <div style="margin-top: 14px;">
+                        <h4 style="font-family: var(--font-royal); font-size: 1.02rem; color: var(--text-dark); margin-bottom: 8px;">
+                            🔥 Bổ Sung Chính Thống: 2 Vị Vua Giai Đoạn Hậu Trần (1407 – 1413 • 6 Năm Kháng Chiến Chống Quân Minh)
+                        </h4>
+                        <div class="admin-table-wrap" style="overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1.5px solid var(--gold-primary); border-radius: 10px;">
+                            <table class="missing-data-table" style="min-width: 780px;">
+                                <thead>
+                                    <tr style="background: linear-gradient(90deg, var(--lacquer-deepest), var(--lacquer-primary));">
+                                        <th style="background: transparent; color: var(--gold-bright); text-align: center; width: 46px; border-color: rgba(212,175,55,0.4);">STT</th>
+                                        <th style="background: transparent; color: var(--gold-bright); min-width: 155px; border-color: rgba(212,175,55,0.4);">Đế hiệu Hậu Trần</th>
+                                        <th style="background: transparent; color: var(--gold-bright); min-width: 170px; border-color: rgba(212,175,55,0.4);">Tên húy &amp; Huyết thống</th>
+                                        <th style="background: transparent; color: var(--gold-bright); min-width: 105px; border-color: rgba(212,175,55,0.4);">Trị vì</th>
+                                        <th style="background: transparent; color: var(--gold-bright); text-align: center; width: 78px; border-color: rgba(212,175,55,0.4);">Số năm</th>
+                                        <th style="background: transparent; color: var(--gold-bright); min-width: 110px; border-color: rgba(212,175,55,0.4);">Niên hiệu</th>
+                                        <th style="background: transparent; color: var(--gold-bright); min-width: 240px; border-color: rgba(212,175,55,0.4);">Công nghiệp kháng Minh &amp; Khí tiết Đông A</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${sk.vua_hau_tran.map(v => `
+                                        <tr>
+                                            <td style="text-align: center; font-weight: 800; color: var(--text-dark);">${v.stt}</td>
+                                            <td>
+                                                <a href="javascript:void(0)" onclick="window.showMemberDetailModal('${v.member_id}')" style="font-family: var(--font-royal); font-weight: 700; color: var(--text-dark); text-decoration: underline;">
+                                                    ${v.mieu_hieu}
+                                                </a>
+                                                <div style="margin-top: 4px; display: flex; gap: 4px;">
+                                                    <button type="button" class="btn-royal-sm-outline" style="padding: 2px 7px; font-size: 0.72rem;" onclick="window.ttsSpeakMember('${v.member_id}')">🔊 Nghe</button>
+                                                    <button type="button" class="btn-royal-sm-outline" style="padding: 2px 7px; font-size: 0.72rem;" onclick="window.switchTab('tree', '${v.member_id}')">🌲 Cây</button>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <strong>${v.ten_huy}</strong>
+                                                <div style="font-size: 0.76rem; color: var(--text-muted);">${v.quan_he}</div>
+                                            </td>
+                                            <td><strong>${v.tri_vi}</strong></td>
+                                            <td style="text-align: center;"><span class="badge-pill">${v.so_nam}</span></td>
+                                            <td style="font-size: 0.84rem; font-weight: 600;">${v.nien_hieu}</td>
+                                            <td style="font-size: 0.86rem; line-height: 1.55;">${v.cong_nghiep}</td>
+                                        </tr>
+                                    `).join("")}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        `;
+    }
+
+    speakRoyalHistory(mode = "all") {
+        if (!window.ttsHelper) return;
+        const partA = `Sử ký Vương triều Trần từ năm một nghìn hai trăm hai mươi lăm đến năm một nghìn bốn trăm: Nhà Trần vĩ đại, vừa có Phật, vừa có Thánh. ` +
+            `Thứ nhất, Đức Phật Hoàng, Vị Vua Hóa Phật: Chính là Hoàng đế Trần Nhân Tông, tên húy Trần Khâm, sinh năm một nghìn hai trăm năm mươi tám, hóa Phật năm một nghìn ba trăm linh tám, vua thứ ba triều Trần. Ngài hai lần trực tiếp lãnh đạo quân dân Đại Việt đánh tan đế quốc Nguyên Mông năm một nghìn hai trăm tám mươi lăm và một nghìn hai trăm tám mươi tám. Khi đất nước thái bình, Ngài nhường ngôi cho con, lên núi Yên Tử xuất gia tu hành, sáng lập Thiền phái Trúc Lâm Yên Tử mang đậm bản sắc dân tộc Việt Nam, lấy tư tưởng Cư trần lạc đạo làm kim chỉ nam, được tôn xưng là Điều Ngự Giác Hoàng Trần Nhân Tông, Đức Phật Hoàng của Việt Nam. ` +
+            `Thứ hai, Đức Thánh Trần, Vị Tướng Hóa Thánh: Chính là Quốc Công Tiết Chế Hưng Đạo Đại Vương Trần Quốc Tuấn, sinh năm một nghìn hai trăm hai mươi tám, mất năm một nghìn ba trăm, con trai An Sinh Vương Trần Liễu. Ngài là thiên tài quân sự kiệt xuất của nhân loại, ba lần góp công đánh thắng quân xâm lược Nguyên Mông, tác giả Hịch Tướng Sĩ và Binh Thư Yếu Lược. Cả cuộc đời Ngài đặt lợi ích quốc gia dân tộc lên trên hết, gạt bỏ hiềm khích riêng tư để giữ vững đoàn kết hoàng tộc và quân dân, được nhân dân Việt Nam tôn kính phong là Đức Thánh Trần, lập đền thờ phụng muôn đời khắp mọi miền Tổ quốc. ` +
+            `Ý nghĩa cho con cháu Họ Trần: Con cháu họ Trần lấy đức Từ Bi của Phật Hoàng để tu tâm dưỡng tính, lấy khí phách Trung Nghĩa của Đức Thánh Trần để giữ gia phong và phụng sự đất nước. `;
+
+        const partB = `Bảy bộ chính sử biên chép về Vương triều Trần gồm: Một, Đại Việt Sử Ký Toàn Thư của Lê Văn Hưu, Phan Phu Tiên và Ngô Sĩ Liên. Hai, Khâm Định Việt Sử Thông Giám Cương Mục của Quốc sử quán triều Nguyễn. Ba, An Nam Chí Lược của Lê Tắc. Bốn, Việt Sử Tiêu Án của Ngô Thì Sĩ. Năm, Lịch Triều Hiến Chương Loại Chí của Phan Huy Chú. Sáu, Đại Việt Sử Lược. Và bảy, Dư Địa Chí cùng Bình Ngô Đại Cáo của Nguyễn Trãi. `;
+
+        const partC = `Mười hai đời vua chính thống Vương triều Trần trị vì một trăm bảy mươi lăm năm gồm: ` +
+            `Một, Trần Thái Tông Trần Cảnh, trị vì ba mươi ba năm, khai sáng triều Trần, đại thắng Nguyên Mông lần một. ` +
+            `Hai, Trần Thánh Tông Trần Hoảng, trị vì hai mươi năm, trọng dụng hiền tài, củng cố quốc phòng. ` +
+            `Ba, Trần Nhân Tông Trần Khâm, trị vì mười lăm năm, đại thắng Nguyên Mông lần hai và ba, sáng lập Thiền phái Trúc Lâm Yên Tử. ` +
+            `Bốn, Trần Anh Tông Trần Thuyên, trị vì hai mươi mốt năm, giữ vững thái bình, mở mang Châu Ô, Châu Lý. ` +
+            `Năm, Trần Minh Tông Trần Mạnh, trị vì mười lăm năm, duy trì kỷ cương văn hiến, trọng dụng danh nho Chu Văn An. ` +
+            `Sáu, Trần Hiến Tông Trần Vượng, trị vì mười hai năm, giữ yên bờ cõi, phát triển nông nghiệp và giáo dục. ` +
+            `Bảy, Trần Dụ Tông Trần Hạo, trị vì hai mươi tám năm, thời kỳ đầu thịnh trị, cuối đời suy yếu. Ghi chú: Dương Nhật Lễ từ một nghìn ba trăm sáu mươi chín đến một nghìn ba trăm bảy mươi là người ngoại tộc cướp ngôi một năm, chính sử không tính vào mười hai đời vua họ Trần. ` +
+            `Tám, Trần Nghệ Tông Trần Phủ, trị vì hai năm, dẹp loạn Dương Nhật Lễ, khôi phục cơ nghiệp họ Trần. ` +
+            `Chín, Trần Duệ Tông Trần Kính, trị vì năm năm, trực tiếp cầm quân nam chinh, hy sinh nơi trận mạc. ` +
+            `Mười, Trần Phế Đế Trần Hiện, trị vì mười một năm. ` +
+            `Mười một, Trần Thuận Tông Trần Ngung, trị vì mười năm. ` +
+            `Mười hai, Trần Thiếu Đế Trần An, trị vì hai năm, vị vua cuối cùng trước khi chuyển giao sang nhà Hồ năm một nghìn bốn trăm. ` +
+            `Tiếp nối là hai vị vua giai đoạn Hậu Trần sáu năm kháng chiến chống quân Minh từ một nghìn bốn trăm linh bảy đến một nghìn bốn trăm mười ba: Giản Định Đế Trần Ngỗi và Trùng Quang Đế Trần Quý Khoáng.`;
+
+        if (mode === "phat_thanh") {
+            window.ttsHelper.speak("Sử Ký Triều Trần — Vừa Có Phật, Vừa Có Thánh", partA);
+        } else if (mode === "chinh_su") {
+            window.ttsHelper.speak("7 Bộ Chính Sử Biên Chép Về Vương Triều Trần", partB);
+        } else if (mode === "cac_doi_vua") {
+            window.ttsHelper.speak("12 Đời Vua Chính Thống Triều Trần & 2 Vua Hậu Trần", partC);
+        } else {
+            window.ttsHelper.speak("Sử Ký Vương Triều Trần (1225 – 1400)", partA + partB + partC);
         }
     }
 }

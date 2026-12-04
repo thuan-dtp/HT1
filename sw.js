@@ -4,7 +4,7 @@
  * - Tự động chạy 100% ngoại tuyến từ bộ nhớ đệm khi mất mạng
  */
 
-const CACHE_NAME = "giapha-ho-tran-vn-ht1-v1.3";
+const CACHE_NAME = "giapha-ho-tran-vn-ht1-v1.4";
 
 const ASSETS_TO_CACHE = [
     "./",

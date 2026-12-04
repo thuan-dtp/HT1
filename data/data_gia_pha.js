@@ -35,7 +35,41 @@ window.GIA_PHA_CONFIG = {
     },
     db_name: "GiaPhaHoTranVN2111DB",
     storage_prefix: "hotran_vn2111_",
-    data_version: "2026.11.26-v2-canh-ong-khien-123"
+    data_version: "2026.12.04-v3-su-ky-vuong-trieu-tran"
+};
+
+/**
+ * SỬ KÝ & LÝ LỊCH TRÍCH NGANG 12 ĐỜI VUA CHÍNH THỐNG TRIỀU TRẦN (1225 – 1400) & 2 VUA HẬU TRẦN (1407 – 1413)
+ */
+window.SU_KY_VUONG_TRIEU_TRAN = {
+    khai_quat: "Vương triều Trần trị vì 175 năm chính thống (1225 – 1400) với 12 đời Hoàng đế và 6 năm Hậu Trần (1407 – 1413) với 2 vị Hoàng đế kháng Minh — đỉnh cao rực rỡ của văn minh Đại Việt: Vừa có Phật Hoàng Trần Nhân Tông, vừa có Đức Thánh Trần Hưng Đạo Đại Vương.",
+    chinh_su: [
+        { stt: 1, ten_sach: "Đại Việt Sử Ký Toàn Thư", tac_gia: "Lê Văn Hưu, Phan Phu Tiên, Ngô Sĩ Liên", ghi_chu: "Bộ quốc sử chính thống chép trọn vẹn thế thứ, niên biểu, chiếu chế và võ công 12 đời vua Trần cùng 3 lần đại thắng Nguyên Mông." },
+        { stt: 2, ten_sach: "Khâm Định Việt Sử Thông Giám Cương Mục", tac_gia: "Quốc sử quán triều Nguyễn", ghi_chu: "Bộ sử biên niên khảo cứu, đối chiếu chi tiết các điển chương, cương vực, địa danh và nhân vật lịch sử thời Trần." },
+        { stt: 3, ten_sach: "An Nam Chí Lược", tac_gia: "Lê Tắc", ghi_chu: "Tư liệu đương thời thế kỷ XIII – XIV ghi nhận phong tục, văn chương, bang giao và tiềm lực Đại Việt thời Trần." },
+        { stt: 4, ten_sach: "Việt Sử Tiêu Án", tac_gia: "Ngô Thì Sĩ", ghi_chu: "Bộ sử bình luận sắc sảo về phép trị nước, trọng hiền tài và hào khí quân dân thời Đông A." },
+        { stt: 5, ten_sach: "Lịch Triều Hiến Chương Loại Chí", tac_gia: "Phan Huy Chú", ghi_chu: "Bộ bách khoa toàn thư đầu tiên của Việt Nam biên khảo sâu về quan chức, khoa cử, binh chế, hình luật và văn tịch triều Trần." },
+        { stt: 6, ten_sach: "Đại Việt Sử Lược", tac_gia: "Khuyết danh thời Trần", ghi_chu: "Bộ sử cổ biên soạn ngay dưới triều Trần, lưu giữ tư liệu gốc về buổi đầu dựng nghiệp và phụ lục niên hiệu các vua Trần." },
+        { stt: 7, ten_sach: "Dư Địa Chí & Bình Ngô Đại Cáo", tac_gia: "Nguyễn Trãi (ngoại tôn Đại tư đồ Trần Nguyên Đán)", ghi_chu: "Khẳng định cương vực văn hiến Đại Việt và lưu danh chiến công 'Cửa Hàm Tử bắt sống Toa Đô, sông Bạch Đằng giết tươi Ô Mã'." }
+    ],
+    vua_chinh_thong: [
+        { stt: 1, member_id: "TT_05", mieu_hieu: "Trần Thái Tông", ten_huy: "Trần Cảnh", nam_sinh_mat: "1218 – 1277", tri_vi: "1225 – 1258", so_nam: "33 năm", thuong_hoang: "1258 – 1277", nien_hieu: "Kiến Trung, Thiên Ứng Chính Bình, Nguyên Phong", cong_nghiep: "Khai sáng vương triều Trần, định lập luật pháp — khoa cử, đại thắng Nguyên Mông lần 1 (1258)." },
+        { stt: 2, member_id: "TST_06", mieu_hieu: "Trần Thánh Tông", ten_huy: "Trần Hoảng", nam_sinh_mat: "1240 – 1290", tri_vi: "1258 – 1278", so_nam: "20 năm", thuong_hoang: "1278 – 1290", nien_hieu: "Thiệu Long, Bảo Phù", cong_nghiep: "Trọng dụng hiền tài, hòa mục tôn thất, củng cố quốc phòng, chủ trì Hội nghị Diên Hồng." },
+        { stt: 3, member_id: "TNT_07", mieu_hieu: "Trần Nhân Tông (Đức Phật Hoàng)", ten_huy: "Trần Khâm", nam_sinh_mat: "1258 – 1308", tri_vi: "1278 – 1293", so_nam: "15 năm", thuong_hoang: "1293 – 1308", nien_hieu: "Thiệu Bảo, Trùng Hưng", cong_nghiep: "Đại thắng Nguyên Mông lần 2 & 3 (1285, 1288), sáng lập Thiền phái Trúc Lâm Yên Tử (Đức Phật Hoàng)." },
+        { stt: 4, member_id: "TAT_08", mieu_hieu: "Trần Anh Tông", ten_huy: "Trần Thuyên", nam_sinh_mat: "1276 – 1320", tri_vi: "1293 – 1314", so_nam: "21 năm", thuong_hoang: "1314 – 1320", nien_hieu: "Hưng Long", cong_nghiep: "Giữ vững thái bình thịnh trị, mở mang bờ cõi phía Nam (Châu Ô, Châu Lý năm 1306)." },
+        { stt: 5, member_id: "TMT_09", mieu_hieu: "Trần Minh Tông", ten_huy: "Trần Mạnh", nam_sinh_mat: "1300 – 1357", tri_vi: "1314 – 1329", so_nam: "15 năm", thuong_hoang: "1329 – 1357", nien_hieu: "Đại Khánh, Khai Thái", cong_nghiep: "Duy trì kỷ cương văn hiến, trọng dụng danh nho Chu Văn An cùng các bậc hiền thần." },
+        { stt: 6, member_id: "THT_10", mieu_hieu: "Trần Hiến Tông", ten_huy: "Trần Vượng", nam_sinh_mat: "1319 – 1341", tri_vi: "1329 – 1341", so_nam: "12 năm", thuong_hoang: "—", nien_hieu: "Khai Hựu", cong_nghiep: "Giữ yên bờ cõi, phát triển nông nghiệp và giáo dục thái bình." },
+        { stt: 7, member_id: "TDuT_10", mieu_hieu: "Trần Dụ Tông", ten_huy: "Trần Hạo", nam_sinh_mat: "1336 – 1369", tri_vi: "1341 – 1369", so_nam: "28 năm", thuong_hoang: "—", nien_hieu: "Thiệu Phong, Đại Định", cong_nghiep: "Thời kỳ đầu thịnh trị, cuối đời triều chính bắt đầu suy yếu.", note_after: "Ghi chú lịch sử (1369 – 1370): Hôn Đức Công Dương Nhật Lễ (1369 – 1370, 1 năm) là nhân vật ngoại tộc cướp ngôi, mưu đổi quốc tính sang họ Dương; các bộ chính sử Việt Nam không tính vào 12 đời vua chính thống họ Trần." },
+        { stt: 8, member_id: "TNT_10", mieu_hieu: "Trần Nghệ Tông", ten_huy: "Trần Phủ", nam_sinh_mat: "1321 – 1394", tri_vi: "1370 – 1372", so_nam: "2 năm", thuong_hoang: "1372 – 1394", nien_hieu: "Thiệu Khánh", cong_nghiep: "Dẹp loạn Dương Nhật Lễ, trung hưng khôi phục cơ nghiệp họ Trần." },
+        { stt: 9, member_id: "TDT2_10", mieu_hieu: "Trần Duệ Tông", ten_huy: "Trần Kính", nam_sinh_mat: "1337 – 1377", tri_vi: "1372 – 1377", so_nam: "5 năm", thuong_hoang: "—", nien_hieu: "Long Khánh", cong_nghiep: "Trực tiếp cầm quân nam chinh bảo vệ biên cương, hy sinh nơi trận mạc." },
+        { stt: 10, member_id: "TPD_11", mieu_hieu: "Trần Phế Đế", ten_huy: "Trần Hiện", nam_sinh_mat: "1361 – 1388", tri_vi: "1377 – 1388", so_nam: "11 năm", thuong_hoang: "—", nien_hieu: "Xương Phù", cong_nghiep: "Giai đoạn đối phó với nhiều biến động biên cương và nội chính cuối thế kỷ XIV." },
+        { stt: 11, member_id: "TThuanT_11", mieu_hieu: "Trần Thuận Tông", ten_huy: "Trần Ngung", nam_sinh_mat: "1378 – 1399", tri_vi: "1388 – 1398", so_nam: "10 năm", thuong_hoang: "1398 – 1399", nien_hieu: "Quang Thái", cong_nghiep: "Triều chính từng bước bị quyền thần Hồ Quý Ly chi phối." },
+        { stt: 12, member_id: "TTD_12", mieu_hieu: "Trần Thiếu Đế", ten_huy: "Trần Án (Trần An)", nam_sinh_mat: "1396 – ?", tri_vi: "1398 – 1400", so_nam: "2 năm", thuong_hoang: "—", nien_hieu: "Kiến Tân", cong_nghiep: "Vị vua cuối cùng của chính triều nhà Trần trước khi chuyển giao sang nhà Hồ (1400)." }
+    ],
+    vua_hau_tran: [
+        { stt: 1, member_id: "TGDD_11", mieu_hieu: "Giản Định Đế", ten_huy: "Trần Ngỗi", quan_he: "Con thứ vua Trần Nghệ Tông (Đời 11)", tri_vi: "1407 – 1409", so_nam: "2 năm", nien_hieu: "Hưng Khánh", cong_nghiep: "Dựng cờ khởi nghĩa tại Mô Độ (Ninh Bình) lập nhà Hậu Trần kháng chiến chống quân xâm lược nhà Minh, đại thắng trận Bô Cô (1408)." },
+        { stt: 2, member_id: "TTQD_12", mieu_hieu: "Trùng Quang Đế", ten_huy: "Trần Quý Khoáng", quan_he: "Cháu nội vua Trần Nghệ Tông, con Trang Định Vương Trần Ngạc (Đời 12)", tri_vi: "1409 – 1413", so_nam: "4 năm", nien_hieu: "Trùng Quang", cong_nghiep: "Kiên cường lãnh đạo cuộc kháng chiến chống quân Minh suốt 4 năm; khi sa vào tay giặc quyết tuẫn tiết giữ trọn khí phách đế vương Đông A." }
+    ]
 };
 
 /**
@@ -191,7 +225,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         cong_duc: "Giữ chức Thống quốc Thái sư 40 năm, chí công vô tư, định chế luật pháp và quốc phòng Đại Việt cực thịnh."
     },
 
-    /* =================== ĐỜI 5 -> ĐỜI 10: TRỤC CHÍNH HOÀNG ĐẾ TRIỀU TRẦN =================== */
+    /* =================== ĐỜI 5 -> ĐỜI 12: TRỤC CHÍNH 12 ĐỜI HOÀNG ĐẾ TRIỀU TRẦN & 2 VUA HẬU TRẦN =================== */
     {
         id: "TL_05",
         parent_id: "TT_04",
@@ -221,7 +255,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         chi_nhanh: "Trục Chính Thống",
         truc_chinh: true,
         ho_ten: "Trần Thái Tông (Trần Cảnh)",
-        ten_hieu: "Miếu hiệu Thái Tông • Niên hiệu Kiến Trung, Thiên Ứng Chính Bình, Nguyên Phong",
+        ten_hieu: "Vua thứ 1 Triều Trần (Trị vì 33 năm: 1225–1258) • Niên hiệu Kiến Trung, Thiên Ứng Chính Bình, Nguyên Phong",
         gioi_tinh: "Nam",
         ngay_sinh: "1218",
         con_song: false,
@@ -229,10 +263,10 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_duong: "05/05/1277",
         vo_chong: "Chiêu Thánh Hoàng Hậu (Lý Chiêu Hoàng); Thuận Thiên Hoàng Hậu (Lý Thị Oanh)",
         mo_phan: "Chiêu Lăng, Tam Đường, xã Tiến Đức, huyện Hưng Hà, tỉnh Thái Bình",
-        danh_hieu: "Hoàng Đế Khai Triều Nhà Trần",
+        danh_hieu: "Hoàng Đế Khai Sáng Vương Triều Trần (1225 – 1258)",
         so_vang: true,
-        tieu_su: "Hoàng đế khai sáng vương triều Trần (ở ngôi 1225–1258, Thượng hoàng 1258–1277). Trực tiếp cầm quân đại phá quân Mông Cổ lần thứ nhất tại Đông Bộ Đầu (1258), đồng thời là nhà tư tưởng Thiền học lớn với kiệt tác 'Khóa Hư Lục'.",
-        cong_duc: "Mở khoa thi Thái học sinh, đắp đê Đỉnh Nhĩ toàn quốc, lập Quốc Học Viện và Giảng Võ Đường."
+        tieu_su: "Vị Hoàng đế thứ nhất khai sáng vương triều Trần, tên húy Trần Cảnh (sinh 1218, băng hà 1277), trị vì 33 năm (1225–1258) và làm Thái Thượng Hoàng 19 năm (1258–1277). Ngài định lập luật pháp Hình Thư, mở khoa thi Thái học sinh, củng cố đê điều và trực tiếp cầm quân đại thắng quân xâm lược Mông Cổ lần thứ nhất (1258) tại Đông Bộ Đầu; đồng thời là bậc thiền gia lỗi lạc với tác phẩm 'Khóa Hư Lục'.",
+        cong_duc: "Khai sáng vương triều Đông A 175 năm hưng thịnh, đánh thắng đế quốc Mông Cổ lần thứ nhất, lập Quốc Học Viện và Giảng Võ Đường."
     },
     {
         id: "TST_06",
@@ -242,7 +276,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         chi_nhanh: "Trục Chính Thống",
         truc_chinh: true,
         ho_ten: "Trần Thánh Tông (Trần Hoảng)",
-        ten_hieu: "Miếu hiệu Thánh Tông • Niên hiệu Thiệu Long, Bảo Phù",
+        ten_hieu: "Vua thứ 2 Triều Trần (Trị vì 20 năm: 1258–1278) • Niên hiệu Thiệu Long, Bảo Phù",
         gioi_tinh: "Nam",
         ngay_sinh: "1240",
         con_song: false,
@@ -250,10 +284,10 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_duong: "03/07/1290",
         vo_chong: "Nguyên Thánh Thiên Cảm Hoàng Hậu Trần Thị Thiều",
         mo_phan: "Dụ Lăng, Thái Đường, huyện Hưng Hà, tỉnh Thái Bình",
-        danh_hieu: "Hoàng Đế Nhân Hiếu — Chủ Trì Hội Nghị Diên Hồng",
+        danh_hieu: "Hoàng Đế Nhân Hiếu — Chủ Trì Hội Nghị Diên Hồng (1258 – 1278)",
         so_vang: true,
-        tieu_su: "Con trưởng vua Trần Thái Tông. Trị nước lấy nhân nghĩa và hòa mục tôn thất làm gốc, chủ trì Hội nghị Bình Than (1282) và Hội nghị Diên Hồng (1285), cùng vua Nhân Tông lãnh đạo thắng lợi hai cuộc kháng chiến chống Nguyên Mông (1285, 1288).",
-        cong_duc: "Xây dựng khối đại đoàn kết toàn dân và hoàng tộc họ Trần vững như bàn thạch."
+        tieu_su: "Vị Hoàng đế thứ hai triều Trần, tên húy Trần Hoảng (sinh 1240, băng hà 1290), con trưởng vua Trần Thái Tông; trị vì 20 năm (1258–1278) và làm Thái Thượng Hoàng 12 năm (1278–1290). Ngài trọng dụng hiền tài, vun đắp tình hòa mục trong hoàng tộc, củng cố quốc phòng, khuyến khích vương hầu lập điền trang và cùng vua Trần Nhân Tông chủ trì Hội nghị Bình Than (1282), Hội nghị Diên Hồng (1285) đánh thắng quân Nguyên Mông.",
+        cong_duc: "Xây dựng khối đại đoàn kết toàn dân và tôn thất họ Trần vững như bàn thạch, đặt nền móng cho hai cuộc đại thắng Nguyên Mông 1285 và 1288."
     },
     {
         id: "TNT_07",
@@ -263,18 +297,18 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         chi_nhanh: "Trục Chính Thống",
         truc_chinh: true,
         ho_ten: "Trần Nhân Tông (Trần Khâm)",
-        ten_hieu: "Đức Phật Hoàng Trần Nhân Tông — Điều Ngự Giác Hoàng",
+        ten_hieu: "Vua thứ 3 Triều Trần (Trị vì 15 năm: 1278–1293) • Đức Phật Hoàng — Điều Ngự Giác Hoàng",
         gioi_tinh: "Nam",
         ngay_sinh: "1258",
         con_song: false,
         ngay_mat_am: "03/11",
         ngay_mat_duong: "16/12/1308",
-        vo_chong: "Khâm Từ Bảo Thánh Hoàng Hậu Trần Thị Trinh (con gái Hưng Đạo Vương)",
+        vo_chong: "Khâm Từ Bảo Thánh Hoàng Hậu Trần Thị Trinh (con gái Hưng Đạo Đại Vương)",
         mo_phan: "Đức Lăng (Hưng Hà, Thái Bình) & Tháp Huệ Quang, Chùa Hoa Yên, Yên Tử, Quảng Ninh",
-        danh_hieu: "Phật Hoàng Trần Nhân Tông — Sơ Tổ Thiền Phái Trúc Lâm",
+        danh_hieu: "Đức Phật Hoàng Trần Nhân Tông — Sơ Tổ Thiền Phái Trúc Lâm Yên Tử",
         so_vang: true,
-        tieu_su: "Bậc minh quân anh hùng dân tộc và danh nhân văn hóa — tư tưởng lỗi lạc. Hai lần trực tiếp thống lĩnh đại quân đánh tan 50 vạn quân Nguyên Mông (1285, 1288). Sau khi nhường ngôi, Ngài lên núi Yên Tử tu hành đắc đạo, sáng lập Thiền phái Trúc Lâm Yên Tử mang bản sắc nhập thế thuần Việt.",
-        cong_duc: "Bảo toàn độc lập Đại Việt, mở rộng cõi Nam (châu Ô, châu Lý) bằng ngoại giao hòa hiếu, để lại kiệt tác 'Cư Trần Lạc Đạo Phú'."
+        tieu_su: "Vị Hoàng đế thứ ba triều Trần, tên húy Trần Khâm (1258–1308), trị vì 15 năm (1278–1293, niên hiệu Thiệu Bảo, Trùng Hưng) và làm Thái Thượng Hoàng 15 năm. Ngài là bậc minh quân hai lần trực tiếp lãnh đạo quân dân Đại Việt đánh tan đế quốc Nguyên Mông (1285, 1288). Khi đất nước thái bình, Ngài nhường ngôi cho con, lên núi Yên Tử xuất gia tu hành, hợp nhất các dòng thiền đương thời sáng lập ra Thiền phái Trúc Lâm Yên Tử mang đậm bản sắc dân tộc Việt Nam với tư tưởng 'Cư trần lạc đạo' (gắn đạo với đời, hộ quốc an dân), được hậu thế tôn xưng là Điều Ngự Giác Hoàng — Đức Phật Hoàng của Việt Nam.",
+        cong_duc: "Hai lần đại thắng quân Nguyên Mông bảo toàn non sông Đại Việt, sáng lập Thiền phái Trúc Lâm Yên Tử, để lại kiệt tác 'Cư Trần Lạc Đạo Phú'."
     },
     {
         id: "TAT_08",
@@ -284,7 +318,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         chi_nhanh: "Trục Chính Thống",
         truc_chinh: true,
         ho_ten: "Trần Anh Tông (Trần Thuyên)",
-        ten_hieu: "Miếu hiệu Anh Tông • Niên hiệu Hưng Long",
+        ten_hieu: "Vua thứ 4 Triều Trần (Trị vì 21 năm: 1293–1314) • Niên hiệu Hưng Long",
         gioi_tinh: "Nam",
         ngay_sinh: "1276",
         con_song: false,
@@ -292,10 +326,10 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_duong: "21/04/1320",
         vo_chong: "Thuận Thánh Bảo Từ Hoàng Hậu",
         mo_phan: "Thái Lăng, xã An Sinh, thị xã Đông Triều, tỉnh Quảng Ninh",
-        danh_hieu: "Hoàng Đế Hưng Long Thịnh Trị",
+        danh_hieu: "Hoàng Đế Hưng Long Thịnh Trị (1293 – 1314)",
         so_vang: true,
-        tieu_su: "Con trưởng Phật Hoàng Trần Nhân Tông. Trị vì 21 năm thái bình thịnh trị, kỷ cương nghiêm minh, tiếp nhận châu Ô và châu Lý (Thuận Hóa) vào đại gia đình Đại Việt năm 1306.",
-        cong_duc: "Mở mang bờ cõi phương Nam và phát triển nền văn hiến Đại Việt rực rỡ."
+        tieu_su: "Vị Hoàng đế thứ tư triều Trần, tên húy Trần Thuyên (1276–1320), con trưởng Đức Phật Hoàng Trần Nhân Tông; trị vì 21 năm (1293–1314, niên hiệu Hưng Long) và làm Thái Thượng Hoàng 6 năm. Ngài giữ vững vận nước thái bình thịnh trị, pháp luật nghiêm minh, trọng dụng các hiền thần Phạm Ngũ Lão, Trương Hán Siêu, Đoàn Nhữ Hài và mở mang bờ cõi phía Nam (tiếp nhận Châu Ô, Châu Lý năm 1306).",
+        cong_duc: "Giữ vững nền thái bình Hưng Long và mở rộng cương vực Đại Việt về phương Nam."
     },
     {
         id: "TMT_09",
@@ -305,7 +339,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         chi_nhanh: "Trục Chính Thống",
         truc_chinh: true,
         ho_ten: "Trần Minh Tông (Trần Mạnh)",
-        ten_hieu: "Miếu hiệu Minh Tông • Niên hiệu Đại Khánh, Khai Thái",
+        ten_hieu: "Vua thứ 5 Triều Trần (Trị vì 15 năm: 1314–1329) • Niên hiệu Đại Khánh, Khai Thái",
         gioi_tinh: "Nam",
         ngay_sinh: "1300",
         con_song: false,
@@ -313,10 +347,10 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_duong: "10/03/1357",
         vo_chong: "Hiến Từ Tuyên Thánh Hoàng Hậu",
         mo_phan: "Mục Lăng, xã An Sinh, thị xã Đông Triều, tỉnh Quảng Ninh",
-        danh_hieu: "Thánh Quân Trọng Hiền Tài",
+        danh_hieu: "Hoàng Đế Văn Hiến — Trọng Dụng Hiền Tài (1314 – 1329)",
         so_vang: true,
-        tieu_su: "Vị vua nhân hậu, chuộng người ngay thẳng, quy tụ hàng loạt bậc đại danh nho như Chu Văn An, Trương Hán Siêu, Mạc Đĩnh Chi, Đoàn Nhữ Hài, Phạm Sư Mạnh.",
-        cong_duc: "Đưa nền học thuật, lễ nhạc và pháp trị triều Trần lên đỉnh cao thanh bình."
+        tieu_su: "Vị Hoàng đế thứ năm triều Trần, tên húy Trần Mạnh (1300–1357), con vua Trần Anh Tông; trị vì 15 năm (1314–1329, niên hiệu Đại Khánh, Khai Thái) và làm Thái Thượng Hoàng 28 năm (1329–1357). Ngài nổi tiếng nhân hậu, chí công vô tư, duy trì kỷ cương văn hiến cực thịnh và đặc biệt trọng dụng Vạn thế sư biểu Chu Văn An cùng các danh thần Mạc Đĩnh Chi, Trương Hán Siêu, Nguyễn Trung Ngạn.",
+        cong_duc: "Đưa nền học thuật, giáo dục Quốc Tử Giám và lễ nhạc pháp trị triều Trần lên đỉnh cao thanh bình."
     },
     {
         id: "THT_10",
@@ -326,60 +360,207 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         chi_nhanh: "Trục Chính Thống",
         truc_chinh: true,
         ho_ten: "Trần Hiến Tông (Trần Vượng)",
-        ten_hieu: "Miếu hiệu Hiến Tông • Niên hiệu Khai Hựu",
+        ten_hieu: "Vua thứ 6 Triều Trần (Trị vì 12 năm: 1329–1341) • Niên hiệu Khai Hựu",
         gioi_tinh: "Nam",
         ngay_sinh: "1319",
         con_song: false,
         ngay_mat_am: "11/06",
         ngay_mat_duong: "1341",
         vo_chong: "Hiển Từ Hoàng Hậu",
-        mo_phan: "Xương Lăng, An Sinh, Đông Triều, Quảng Ninh",
-        danh_hieu: "Trần Hiến Tông Hoàng Đế",
+        mo_phan: "Xương Lăng, xã An Sinh, thị xã Đông Triều, tỉnh Quảng Ninh",
+        danh_hieu: "Hoàng Đế Khai Hựu Thái Bình (1329 – 1341)",
+        so_vang: true,
+        tieu_su: "Vị Hoàng đế thứ sáu triều Trần, tên húy Trần Vượng (1319–1341), con vua Trần Minh Tông; trị vì 12 năm (1329–1341, niên hiệu Khai Hựu) dưới sự dìu dắt của Thượng hoàng Minh Tông. Sinh thời Ngài tư chất thông tuệ mẫn tiệp, giữ yên bờ cõi, chăm lo khuyến nông và phát triển giáo dục khoa cử.",
+        cong_duc: "Giữ yên cương vực biên thùy, phát triển nông nghiệp và nền giáo dục Đại Việt."
+    },
+    {
+        id: "TDuT_10",
+        parent_id: "TMT_09",
+        doi_thu: 10,
+        thu_tu: 2,
+        chi_nhanh: "Trục Chính Thống",
+        truc_chinh: true,
+        ho_ten: "Trần Dụ Tông (Trần Hạo)",
+        ten_hieu: "Vua thứ 7 Triều Trần (Trị vì 28 năm: 1341–1369) • Niên hiệu Thiệu Phong, Đại Định",
+        gioi_tinh: "Nam",
+        ngay_sinh: "1336",
+        con_song: false,
+        ngay_mat_am: "25/05",
+        ngay_mat_duong: "1369",
+        vo_chong: "Nghi Thánh Hoàng Hậu",
+        mo_phan: "Phụ Lăng, xã An Sinh, thị xã Đông Triều, tỉnh Quảng Ninh",
+        danh_hieu: "Trần Dụ Tông Hoàng Đế (1341 – 1369)",
         so_vang: false,
-        tieu_su: "Con trưởng vua Trần Minh Tông, thông tuệ mẫn tiệp, trị vì 13 năm giữ vững cơ nghiệp thái bình.",
-        cong_duc: "Tiếp nối nền chính trị khoan hòa thương dân của các tiên đế triều Trần."
+        tieu_su: "Vị Hoàng đế thứ bảy triều Trần, tên húy Trần Hạo (1336–1369), con thứ mười vua Trần Minh Tông, em vua Trần Hiến Tông; trị vì 28 năm (1341–1369, niên hiệu Thiệu Phong, Đại Định). Thời kỳ đầu (Thiệu Phong) nhờ Thượng hoàng Minh Tông coi sóc nên đất nước thịnh trị, định rõ quan chế và pháp luật; cuối đời triều chính bắt đầu suy yếu, sau khi vua băng hà xảy ra biến cố ngoại tộc Dương Nhật Lễ tiếm ngôi 1 năm (1369–1370).",
+        cong_duc: "Chỉnh đốn pháp luật và tiếp nối bang giao ổn định suốt những năm đầu niên hiệu Thiệu Phong."
     },
     {
         id: "TNT_10",
         parent_id: "TMT_09",
         doi_thu: 10,
-        thu_tu: 2,
+        thu_tu: 3,
         chi_nhanh: "Trục Chính Thống",
-        truc_chinh: false,
+        truc_chinh: true,
         ho_ten: "Trần Nghệ Tông (Trần Phủ)",
-        ten_hieu: "Miếu hiệu Nghệ Tông • Niên hiệu Thiệu Khánh",
+        ten_hieu: "Vua thứ 8 Triều Trần (Trị vì 2 năm: 1370–1372) • Niên hiệu Thiệu Khánh",
         gioi_tinh: "Nam",
         ngay_sinh: "1321",
         con_song: false,
         ngay_mat_am: "15/12",
         ngay_mat_duong: "1394",
         vo_chong: "Thục Đức Hoàng Hậu",
-        mo_phan: "Nguyên Lăng, An Sinh, Đông Triều, Quảng Ninh",
-        danh_hieu: "Hoàng Đế Trung Hưng Xã Tắc",
+        mo_phan: "Nguyên Lăng, xã An Sinh, thị xã Đông Triều, tỉnh Quảng Ninh",
+        danh_hieu: "Hoàng Đế Trung Hưng Cơ Nghiệp Họ Trần (1370 – 1372)",
         so_vang: true,
-        tieu_su: "Con thứ ba vua Trần Minh Tông. Năm Canh Tuất (1370) cùng tôn thất họ Trần dẹp loạn Dương Nhật Lễ, khôi phục cơ đồ nhà Trần.",
-        cong_duc: "Trung hưng vương triều Trần, giữ gìn tôn miếu tổ tiên."
+        tieu_su: "Vị Hoàng đế thứ tám triều Trần, tên húy Trần Phủ (1321–1394), con thứ ba vua Trần Minh Tông; trị vì 2 năm (1370–1372, niên hiệu Thiệu Khánh) và làm Thái Thượng Hoàng 22 năm (1372–1394). Mùa thu năm Canh Tuất (1370), trước họa ngoại tộc Hôn Đức Công Dương Nhật Lễ cướp ngôi và mưu sát tôn thất, Ngài cùng các vương hầu họ Trần dấy quân dẹp loạn Dương Nhật Lễ, khôi phục trọn vẹn cơ nghiệp và tôn miếu nhà Trần.",
+        cong_duc: "Dẹp loạn ngoại tộc Dương Nhật Lễ, trung hưng xã tắc và giữ gìn chính thống vương triều Trần."
     },
     {
         id: "TDT2_10",
         parent_id: "TMT_09",
         doi_thu: 10,
-        thu_tu: 3,
+        thu_tu: 4,
         chi_nhanh: "Trục Chính Thống",
-        truc_chinh: false,
+        truc_chinh: true,
         ho_ten: "Trần Duệ Tông (Trần Kính)",
-        ten_hieu: "Miếu hiệu Duệ Tông • Niên hiệu Long Khánh",
+        ten_hieu: "Vua thứ 9 Triều Trần (Trị vì 5 năm: 1372–1377) • Niên hiệu Long Khánh",
         gioi_tinh: "Nam",
         ngay_sinh: "1337",
         con_song: false,
         ngay_mat_am: "23/01",
         ngay_mat_duong: "1377",
         vo_chong: "Gia Từ Hoàng Hậu Lê Thị",
-        mo_phan: "Hy Lăng, An Sinh, Đông Triều, Quảng Ninh",
-        danh_hieu: "Dũng Liệt Quân Vương",
+        mo_phan: "Hy Lăng, xã An Sinh, thị xã Đông Triều, tỉnh Quảng Ninh",
+        danh_hieu: "Dũng Liệt Quân Vương — Vị Vua Thân Chinh Nơi Trận Mạc (1372 – 1377)",
         so_vang: true,
-        tieu_su: "Em vua Trần Nghệ Tông, chí khí cương nghị quả cảm, chấn chỉnh quân đội bảo vệ biên cương phía Nam Tổ quốc.",
-        cong_duc: "Vì nước quên thân nơi chiến trường biên viễn."
+        tieu_su: "Vị Hoàng đế thứ chín triều Trần, tên húy Trần Kính (1337–1377), con thứ mười một vua Trần Minh Tông, được anh là vua Trần Nghệ Tông nhường ngôi; trị vì 5 năm (1372–1377, niên hiệu Long Khánh). Ngài có chí khí cương nghị quả cảm, chăm rèn luyện quân ngũ, củng cố biên phòng và trực tiếp thân chinh cầm quân nam chinh bảo vệ bờ cõi, anh dũng hy sinh nơi trận mạc năm Đinh Tỵ (1377).",
+        cong_duc: "Chấn chỉnh quân lực quốc gia, nêu gương dũng liệt vì nước quên thân nơi chiến trường biên viễn."
+    },
+    {
+        id: "TPD_11",
+        parent_id: "TDT2_10",
+        doi_thu: 11,
+        thu_tu: 1,
+        chi_nhanh: "Trục Chính Thống",
+        truc_chinh: true,
+        ho_ten: "Trần Phế Đế (Trần Hiện)",
+        ten_hieu: "Vua thứ 10 Triều Trần (Trị vì 11 năm: 1377–1388) • Niên hiệu Xương Phù",
+        gioi_tinh: "Nam",
+        ngay_sinh: "1361",
+        con_song: false,
+        ngay_mat_am: "06/12",
+        ngay_mat_duong: "1388",
+        vo_chong: "Quang Loan Hoàng Hậu",
+        mo_phan: "Khu lăng tẩm An Sinh, thị xã Đông Triều, tỉnh Quảng Ninh",
+        danh_hieu: "Hoàng Đế Triều Trần Đời Thứ 10 (1377 – 1388)",
+        so_vang: false,
+        tieu_su: "Vị Hoàng đế thứ mười triều Trần, tên húy Trần Hiện (1361–1388), con vua Trần Duệ Tông; nối ngôi sau khi phụ hoàng hy sinh nơi chiến trận và trị vì 11 năm (1377–1388, niên hiệu Xương Phù). Trong giai đoạn đất nước đối phó với nhiều cuộc chiến bảo vệ biên cương phía Nam và những biến động nội trị cuối thế kỷ XIV, Ngài nỗ lực cùng các tướng lĩnh tôn thất như Trần Khát Chân giữ yên kinh thành Thăng Long.",
+        cong_duc: "Chèo chống quốc gia qua giai đoạn đầy thử thách cuối thế kỷ XIV."
+    },
+    {
+        id: "TThuanT_11",
+        parent_id: "TNT_10",
+        doi_thu: 11,
+        thu_tu: 1,
+        chi_nhanh: "Trục Chính Thống",
+        truc_chinh: true,
+        ho_ten: "Trần Thuận Tông (Trần Ngung)",
+        ten_hieu: "Vua thứ 11 Triều Trần (Trị vì 10 năm: 1388–1398) • Niên hiệu Quang Thái",
+        gioi_tinh: "Nam",
+        ngay_sinh: "1378",
+        con_song: false,
+        ngay_mat_am: "22/04",
+        ngay_mat_duong: "1399",
+        vo_chong: "Khâm Thánh Hoàng Hậu",
+        mo_phan: "An Sinh, thị xã Đông Triều, tỉnh Quảng Ninh",
+        danh_hieu: "Trần Thuận Tông Hoàng Đế (1388 – 1398)",
+        so_vang: false,
+        tieu_su: "Vị Hoàng đế thứ mười một triều Trần, tên húy Trần Ngung (1378–1399), con út vua Trần Nghệ Tông; trị vì 10 năm (1388–1398, niên hiệu Quang Thái). Dưới thời Ngài, Thượng tướng Trần Khát Chân lập đại công đánh bại quân Chiêm Thành trên sông Hải Triều (1390), song sau khi Thượng hoàng Nghệ Tông băng hà (1394), quyền bính triều đình ngày càng bị quyền thần Hồ Quý Ly thâu tóm.",
+        cong_duc: "Gìn giữ chính thống nhà Trần suốt 10 năm niên hiệu Quang Thái."
+    },
+    {
+        id: "TGDD_11",
+        parent_id: "TNT_10",
+        doi_thu: 11,
+        thu_tu: 2,
+        chi_nhanh: "Trục Chính Thống",
+        truc_chinh: true,
+        ho_ten: "Giản Định Đế (Trần Ngỗi)",
+        ten_hieu: "Hoàng Đế Khai Sáng Nhà Hậu Trần (Trị vì 2 năm: 1407–1409) • Niên hiệu Hưng Khánh",
+        gioi_tinh: "Nam",
+        ngay_sinh: "Khoảng 1370",
+        con_song: false,
+        ngay_mat_am: "",
+        ngay_mat_duong: "1409",
+        vo_chong: "Hoàng hậu nhà Hậu Trần",
+        mo_phan: "Vùng kháng chiến Trường Yên — Nghệ An",
+        danh_hieu: "Giản Định Hoàng Đế — Khởi Xướng Kháng Chiến Chống Quân Minh",
+        so_vang: true,
+        tieu_su: "Con thứ vua Trần Nghệ Tông, tước Giản Định Vương. Tháng 10 năm Đinh Hợi (1407), khi giặc Minh đô hộ nước ta, Ngài dựng cờ khởi nghĩa tại bến Mô Độ (Ninh Bình), xưng là Giản Định Hoàng Đế (niên hiệu Hưng Khánh, 1407–1409), lập ra nhà Hậu Trần quy tụ hào kiệt cả nước như Đặng Tất, Nguyễn Cảnh Chân đánh tan hàng vạn quân Minh trong đại thắng Bô Cô (1408).",
+        cong_duc: "Khôi phục ngọn cờ độc lập Đông A, mở đầu 6 năm kháng chiến oanh liệt của nhà Hậu Trần chống giặc Minh xâm lược."
+    },
+    {
+        id: "TMV_11",
+        parent_id: "TNT_10",
+        doi_thu: 11,
+        thu_tu: 3,
+        chi_nhanh: "Trục Chính Thống",
+        truc_chinh: true,
+        ho_ten: "Trang Định Vương Trần Ngạc",
+        ten_hieu: "Thái Úy Trang Định Đại Vương — Mẫn Vương",
+        gioi_tinh: "Nam",
+        ngay_sinh: "Khoảng 1355",
+        con_song: false,
+        ngay_mat_am: "",
+        ngay_mat_duong: "1391",
+        vo_chong: "Vương phi Hoàng tộc",
+        mo_phan: "An Sinh, Đông Triều, Quảng Ninh",
+        danh_hieu: "Thái Úy Trang Định Vương — Thân Phụ Vua Trùng Quang Đế",
+        so_vang: false,
+        tieu_su: "Con trưởng vua Trần Nghệ Tông, giữ trọng trách Thái úy thống lĩnh việc quân quốc triều Trần, hết lòng bảo vệ xã tắc họ Trần và sinh thành Hoàng đế Hậu Trần Trùng Quang Đế Trần Quý Khoáng.",
+        cong_duc: "Trung kiên bảo vệ vương quyền nhà Trần và nối truyền huyết mạch sang vua Trùng Quang Đế."
+    },
+    {
+        id: "TTD_12",
+        parent_id: "TThuanT_11",
+        doi_thu: 12,
+        thu_tu: 1,
+        chi_nhanh: "Trục Chính Thống",
+        truc_chinh: true,
+        ho_ten: "Trần Thiếu Đế (Trần Án / Trần An)",
+        ten_hieu: "Vua thứ 12 Cuối Cùng Chính Triều Trần (Trị vì 2 năm: 1398–1400) • Niên hiệu Kiến Tân",
+        gioi_tinh: "Nam",
+        ngay_sinh: "1396",
+        con_song: false,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Kinh thành Đại Việt",
+        danh_hieu: "Trần Thiếu Đế — Hoàng Đế Thứ 12 Vương Triều Trần (1398 – 1400)",
+        so_vang: false,
+        tieu_su: "Vị Hoàng đế thứ mười hai và cuối cùng của chính triều nhà Trần (1225–1400), tên húy Trần Án (sử cũng chép là Trần An, sinh năm 1396), con trưởng vua Trần Thuận Tông; lên ngôi lúc nhỏ tuổi, trị vì 2 năm (1398–1400, niên hiệu Kiến Tân) trước khi ngoại thích Hồ Quý Ly ép nhường ngôi chuyển giao sang nhà Hồ vào tháng 2 năm Canh Thìn (1400), khép lại 175 năm chính triều Đông A rực rỡ.",
+        cong_duc: "Đánh dấu mốc kết thúc 12 đời vua chính thống kéo dài 175 năm (1225–1400) của Vương triều Trần trong lịch sử Việt Nam."
+    },
+    {
+        id: "TTQD_12",
+        parent_id: "TMV_11",
+        doi_thu: 12,
+        thu_tu: 1,
+        chi_nhanh: "Trục Chính Thống",
+        truc_chinh: true,
+        ho_ten: "Trùng Quang Đế (Trần Quý Khoáng)",
+        ten_hieu: "Hoàng Đế Hậu Trần (Trị vì 4 năm: 1409–1413) • Niên hiệu Trùng Quang",
+        gioi_tinh: "Nam",
+        ngay_sinh: "Khoảng 1388",
+        con_song: false,
+        ngay_mat_am: "",
+        ngay_mat_duong: "1414",
+        vo_chong: "Hoàng hậu nhà Hậu Trần",
+        mo_phan: "Tuẫn tiết giữ khí tiết trên đường bị giải sang phương Bắc (1414)",
+        danh_hieu: "Trùng Quang Hoàng Đế — Biểu Tượng Khí Tiết Bất Khuất Hậu Trần",
+        so_vang: true,
+        tieu_su: "Cháu nội vua Trần Nghệ Tông, con trai Thái úy Trang Định Vương Trần Ngạc. Lên ngôi năm Kỷ Sửu (1409) tại Chi La (Hà Tĩnh), lấy niên hiệu Trùng Quang (trị vì 1409–1413, 4 năm), cùng các trung thần Đặng Dung, Nguyễn Cảnh Dị, Nguyễn Súy kiên cường lãnh đạo nhân dân kháng chiến chống quân xâm lược nhà Minh từ Hoan — Ái ra tới đồng bằng Bắc Bộ. Năm 1413 khi thế cô sa vào tay giặc, Ngài nhảy xuống nước tuẫn tiết giữ trọn khí phách bất khuất của bậc đế vương họ Trần.",
+        cong_duc: "Thắp sáng ngọn lửa yêu nước quật cường Đông A suốt giai đoạn Hậu Trần (1407–1413), mở đường cho khởi nghĩa Lam Sơn toàn thắng sau này."
     },
 
     /* =================== CHI 1: NHÁNH AN SINH VƯƠNG & ĐỨC THÁNH TRẦN HƯNG ĐẠO =================== */
@@ -433,7 +614,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         chi_nhanh: "Chi 1 (An Sinh Vương & Hưng Đạo Vương)",
         truc_chinh: true,
         ho_ten: "Trần Quốc Tuấn (Hưng Đạo Đại Vương)",
-        ten_hieu: "Quốc Công Tiết Chế Nhân Vũ Hưng Đạo Đại Vương — Đức Thánh Trần",
+        ten_hieu: "Quốc Công Tiết Chế Nhân Vũ Hưng Đạo Đại Vương — Đức Thánh Trần (Cửu Thiên Vũ Đế)",
         gioi_tinh: "Nam",
         ngay_sinh: "1228",
         con_song: false,
@@ -441,10 +622,10 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_duong: "03/10/1300",
         vo_chong: "Thiên Thành Công Chúa Trần Thị Dung",
         mo_phan: "Đền Kiếp Bạc (TP. Chí Linh, Hải Dương) & Đền Bảo Lộc (Mỹ Lộc, Nam Định)",
-        danh_hieu: "Đức Thánh Trần — Anh Hùng Dân Tộc & Danh Nhân Quân Sự Thế Giới",
+        danh_hieu: "Đức Thánh Trần — Thiên Tài Quân Sự Kiệt Xuất Nhân Loại",
         so_vang: true,
-        tieu_su: "Con thứ ba An Sinh Vương Trần Liễu. Quốc công Tiết chế thống lĩnh toàn quân Đại Việt đánh tan 50 vạn quân xâm lược Nguyên Mông (1285, 1288) với đại thắng Bạch Đằng Giang chấn động hoàn cầu. Ngài gác bỏ niềm riêng gia tộc vì đại nghĩa giang sơn, viết nên thiên cổ hùng văn 'Hịch Tướng Sĩ' và 'Binh Thư Yếu Lược'.",
-        cong_duc: "Bảo tồn giang sơn Đại Việt, được muôn dân suy tôn Đức Thánh Trần Cửu Thiên Vũ Đế hương khói vạn đời."
+        tieu_su: "Con trai thứ ba An Sinh Vương Trần Liễu (sinh 1228, hóa thánh ngày 20/08 năm Canh Tý 1300). Quốc Công Tiết Chế thống lĩnh toàn quân Đại Việt, thiên tài quân sự kiệt xuất của nhân loại, ba lần góp công đánh thắng quân xâm lược Nguyên Mông (1258, 1285, 1288) với đại thắng Bạch Đằng Giang lịch sử; tác giả thiên cổ hùng văn 'Hịch Tướng Sĩ' và bộ binh pháp 'Binh Thư Yếu Lược'. Cả cuộc đời Ngài đặt lợi ích quốc gia dân tộc lên trên hết, gạt bỏ hiềm khích riêng tư để giữ vững đoàn kết nội bộ hoàng tộc và quân dân. Vì công đức cứu nước vĩ đại và tấm lòng trung nghĩa tuyệt đối, nhân dân Việt Nam tôn kính phong Ngài là Đức Thánh Trần (Cửu Thiên Vũ Đế), lập đền thờ phụng muôn đời tại Kiếp Bạc và khắp mọi miền Tổ quốc.",
+        cong_duc: "Ba lần đánh thắng đế quốc Nguyên Mông bảo toàn giang sơn Đại Việt, nêu gương đại đoàn kết và đại trung nghĩa muôn đời cho con cháu họ Trần và dân tộc Việt Nam."
     },
     {
         id: "TQN_07",
@@ -2893,16 +3074,27 @@ class FamilyDataManager {
             const baseList = JSON.parse(JSON.stringify(window.DEFAULT_MEMBERS_HO_TRAN));
             const baseIds = new Set(baseList.map(m => m.id));
 
-            // Giữ lại các thành viên hợp lệ do người dùng thêm tay trước đó (nếu có và không bị lỗi "Chưa rõ tên")
+            // Giữ lại các thành viên thêm mới & các thông tin chi nhánh do người dùng cập nhật trước đó (không làm mất dữ liệu các Chi!)
             if (Array.isArray(preserveCustomFrom)) {
+                const baseMap = new Map(baseList.map(m => [m.id, m]));
                 preserveCustomFrom.forEach(m => {
-                    if (
-                        m && m.id && !baseIds.has(m.id) &&
-                        m.ho_ten && !String(m.ho_ten).includes("Chưa rõ tên") &&
-                        Number(m.doi_thu) > 1 && m.parent_id
-                    ) {
-                        baseList.push(m);
-                        baseIds.add(m.id);
+                    if (!m || !m.id || !m.ho_ten || String(m.ho_ten).includes("Chưa rõ tên")) return;
+                    if (!baseIds.has(m.id)) {
+                        if (Number(m.doi_thu) > 1 && m.parent_id) {
+                            baseList.push(m);
+                            baseIds.add(m.id);
+                        }
+                    } else {
+                        // Bảo toàn các trường thông tin bổ sung ở Chi Họ Trần Làng Nam / các Chi địa phương nếu người dùng từng sửa tay
+                        const target = baseMap.get(m.id);
+                        const branchStr = String(target?.chi_nhanh || "");
+                        if (target && (branchStr.includes("Làng Nam") || branchStr.includes("Chí Hòa"))) {
+                            ["ngay_sinh", "ngay_mat_am", "ngay_mat_duong", "vo_chong", "mo_phan", "tieu_su", "cong_duc"].forEach(field => {
+                                if (m[field] && !target[field]) {
+                                    target[field] = m[field];
+                                }
+                            });
+                        }
                     }
                 });
             }
@@ -2990,7 +3182,7 @@ class FamilyDataManager {
         if (!branch || branch === "Tất cả") return true;
         const cn = String(member.chi_nhanh || "");
         if (branch === "Trục Chính Thống") {
-            return cn === "Trục Chính Thống" || (member.truc_chinh && member.doi_thu <= 10 && !cn.includes("Làng Nam"));
+            return cn === "Trục Chính Thống" || (member.truc_chinh && member.doi_thu <= 12 && !cn.includes("Làng Nam"));
         }
         if (branch === "Chi Họ Trần Làng Nam") {
             return cn.includes("Làng Nam") || cn.includes("Chí Hòa");
@@ -3251,6 +3443,10 @@ class FamilyDataManager {
         }, null, 4);
         const membersJson = JSON.stringify(this.members, null, 4);
 
+        const suKyJson = window.SU_KY_VUONG_TRIEU_TRAN
+            ? `\nwindow.SU_KY_VUONG_TRIEU_TRAN = ${JSON.stringify(window.SU_KY_VUONG_TRIEU_TRAN, null, 4)};\n`
+            : "";
+
         return `/**
  * TỆP SAO LƯU CƠ SỞ DỮ LIỆU GIA PHẢ HỌ TRẦN VIỆT NAM (data_gia_pha.js)
  * Xuất lúc: ${new Date().toLocaleString("vi-VN")}
@@ -3258,7 +3454,7 @@ class FamilyDataManager {
  */
 
 window.GIA_PHA_CONFIG = ${cfgJson};
-
+${suKyJson}
 window.DEFAULT_MEMBERS_HO_TRAN = ${membersJson};
 
 ` + HoTranIDBStorage.toString() + `\n\nwindow.IDBStorage = new HoTranIDBStorage();\n\n` + FamilyDataManager.toString() + `\n\nwindow.familyDataManager = new FamilyDataManager();\n`;
