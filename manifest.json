@@ -1,7 +1,7 @@
 {
   "name": "GIA PHẢ HỌ TRẦN VIỆT NAM — Hào Khí Đông A",
   "short_name": "Gia Phả Họ Trần",
-  "description": "Website Gia Phả Số đa nền tảng (Offline-first / PWA) Đại Tộc Họ Trần Việt Nam & Chi Họ Trần Làng Nam — Khởi xướng & Số hóa: Trần Văn Thuần (Đời 23).",
+  "description": "Website Gia Phả Số đa nền tảng (Offline-first / PWA) Đại Tộc Họ Trần Việt Nam & Chi Họ Trần Lãng Nam — Khởi xướng & Số hóa: Trần Văn Thuần (Đời 23).",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

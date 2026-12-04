@@ -10,7 +10,7 @@
     "use strict";
 
     const ALL_BRANCH_OPTIONS = [
-        "Chi Họ Trần Làng Nam",
+        "Chi Họ Trần Lãng Nam",
         "Chi Cụ Chí Hòa",
         "Chi Cụ Chí Hòa - Nhánh ông Long",
         "Chi Cụ Chí Hòa - Nhánh ông Thịnh",
@@ -331,7 +331,7 @@
         document.getElementById("m-con-song").value = "true";
         document.getElementById("form-mode-title").textContent = "➕ THÊM NGƯỜI MỚI VÀO GIA PHẢ";
         const session = window.authManager.getCurrentSession();
-        populateBranchSelect(session && !window.authManager.isTongQuan() ? session.scope_branch : "Chi Họ Trần Làng Nam");
+        populateBranchSelect(session && !window.authManager.isTongQuan() ? session.scope_branch : "Chi Họ Trần Lãng Nam");
         populateParentSelect("", "");
     }
 
@@ -349,7 +349,7 @@
         document.getElementById("m-gioi-tinh").value = m.gioi_tinh || "Nam";
         document.getElementById("m-doi-thu").value = m.doi_thu || 1;
         document.getElementById("m-thu-tu").value = m.thu_tu || 1;
-        populateBranchSelect(m.chi_nhanh || "Chi Họ Trần Làng Nam");
+        populateBranchSelect(m.chi_nhanh || "Chi Họ Trần Lãng Nam");
         document.getElementById("m-truc-chinh").checked = !!m.truc_chinh;
         document.getElementById("m-con-song").value = m.con_song ? "true" : "false";
         document.getElementById("m-ngay-sinh").value = m.ngay_sinh || "";
@@ -443,7 +443,7 @@
 
         renderScopeBanner();
         renderStats();
-        populateBranchSelect(session && !isTQ ? session.scope_branch : "Chi Họ Trần Làng Nam");
+        populateBranchSelect(session && !isTQ ? session.scope_branch : "Chi Họ Trần Lãng Nam");
         populateParentSelect(document.getElementById("m-parent-id")?.value || "", document.getElementById("m-id")?.value || "");
         renderMembersTable();
         await renderBranchAccountsTable();
@@ -541,7 +541,7 @@
             }
 
             const chosenBranch = window.authManager.isTongQuan()
-                ? (document.getElementById("m-chi-nhanh").value || "Chi Họ Trần Làng Nam")
+                ? (document.getElementById("m-chi-nhanh").value || "Chi Họ Trần Lãng Nam")
                 : (window.authManager.canManageBranch(document.getElementById("m-chi-nhanh").value)
                     ? document.getElementById("m-chi-nhanh").value
                     : session.scope_branch);
@@ -1003,7 +1003,7 @@
                                     ngay_sinh: parsed.ngay_sinh || "",
                                     ngay_mat_am: "",
                                     vo_chong: "",
-                                    mo_phan: "Quê hương Làng Nam",
+                                    mo_phan: "Quê hương Lãng Nam",
                                     danh_hieu: `Hậu duệ Đời ${gc.gen}`,
                                     tieu_su: parentObj ? `Hậu duệ Đời thứ ${gc.gen}, con của ${parentObj.ho_ten}.` : `Hậu duệ Đời thứ ${gc.gen}.`,
                                     cong_duc: "",
@@ -1071,7 +1071,7 @@
                         ngay_sinh: String(r.ngay_sinh || normRow["ngay sinh"] || normRow["nam sinh"] || parsedName.ngay_sinh || "").trim(),
                         ngay_mat_am: String(r.ngay_mat_am || normRow["ngay mat am"] || normRow["ngay gio"] || "").trim(),
                         vo_chong: String(r.vo_chong || normRow["vo chong"] || normRow["phoi ngau"] || "").trim(),
-                        mo_phan: String(r.mo_phan || normRow["mo phan"] || normRow["que quan"] || "Quê hương Làng Nam").trim(),
+                        mo_phan: String(r.mo_phan || normRow["mo phan"] || normRow["que quan"] || "Quê hương Lãng Nam").trim(),
                         danh_hieu: String(r.danh_hieu || normRow["danh hieu"] || `Hậu duệ Đời ${rawGen}`).trim(),
                         tieu_su: String(r.tieu_su || normRow["tieu su"] || normRow["ghi chu"] || "").trim(),
                         cong_duc: String(r.cong_duc || normRow["cong duc"] || "").trim(),

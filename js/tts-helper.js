@@ -745,24 +745,24 @@ class HoTranTTSHelper {
         if (sectionKey === "loitua") {
             this.speak(
                 "Lời Tựa Gia Phả Họ Trần Việt Nam",
-                `Lời Tựa Gia Phả Họ Trần Việt Nam — Hào Khí Đông A & Chi Họ Trần Làng Nam.
+                `Lời Tựa Gia Phả Họ Trần Việt Nam — Hào Khí Đông A & Chi Họ Trần Lãng Nam.
                 Cây có cội mới trổ cành xanh lá, nước có nguồn mới biển rộng sông sâu. Người sinh ra trên cõi đời nhờ ân đức cao dày của Tiên Tổ mà nên hình nên vóc, lập thân dựng nghiệp.
                 Đại Tộc Họ Trần Việt Nam khởi phát từ Đức Thủy Tổ Trần Kinh nơi đất thiêng Tức Mặc, Thiên Trường, Nam Định và Thái Đường, Long Hưng, dựng nên vương triều Đông A lừng lẫy một trăm bảy mươi lăm năm, ba lần đại phá quân Nguyên Mông bảo toàn non sông Đại Việt.
-                Nối liền huyết mạch từ Thái Tổ Trần Thừa, An Sinh Vương Trần Liễu, Cụ Tổ Trần Trí và Cụ Quốc Hiển về khai khẩn đất bãi phù sa Cồn Cả — Làng Nam, Chi Họ Trần Làng Nam trải suốt hai mươi tư thế hệ luôn rạng ngời hiếu đễ, cần cù và khoa bảng.
+                Nối liền huyết mạch từ Thái Tổ Trần Thừa, An Sinh Vương Trần Liễu, Cụ Tổ Trần Trí và Cụ Quốc Hiển về khai khẩn đất bãi phù sa Cồn Cả — Lãng Nam, Chi Họ Trần Lãng Nam trải suốt hai mươi tư thế hệ luôn rạng ngời hiếu đễ, cần cù và khoa bảng.
                 Bộ Gia Phả Số này do hậu duệ Đời hai mươi ba Trần Văn Thuần khởi xướng và số hóa, nguyện làm cầu nối tâm linh gắn kết muôn đời con cháu Họ Trần Việt Nam hướng về nguồn cội, lưu truyền vạn thế.`
             );
         } else if (sectionKey === "khoinguyen") {
             this.speak(
                 "Khởi Nguyên Đại Tộc Họ Trần Việt Nam",
-                `Khởi nguyên Đại Tộc Họ Trần Việt Nam và Chi Họ Trần Làng Nam.
+                `Khởi nguyên Đại Tộc Họ Trần Việt Nam và Chi Họ Trần Lãng Nam.
                 Từ Đức Thủy Tổ Trần Kinh Đời thứ nhất tại Tức Mặc, truyền qua Cụ Trần Hấp, Cụ Trần Lý, Thái Tổ Trần Thừa đến các vị Hoàng đế anh minh Trần Thái Tông, Trần Thánh Tông, Phật Hoàng Trần Nhân Tông, cùng Quốc công Tiết chế Hưng Đạo Đại Vương Trần Quốc Tuấn.
-                Nhánh Chi Họ Trần Làng Nam nối trực hệ từ An Sinh Vương Trần Liễu Đời năm, qua Cụ Trần Trí Đời sáu, Cụ Trần Quốc Hiển Đời bảy dời về vùng bãi bồi Trực Ninh, Nam Định năm một nghìn ba trăm tám mươi mốt, truyền qua Cụ Ông Quyền Tự Đời mười chín, Cụ Chí Hòa Trần Văn Hòa Đời hai mươi cùng ba cành Ông Long, Ông Thịnh, Ông Vượng tới thế hệ Đời hai mươi tư ngày nay.`
+                Nhánh Chi Họ Trần Lãng Nam nối trực hệ từ An Sinh Vương Trần Liễu Đời năm, qua Cụ Trần Trí Đời sáu, Cụ Trần Quốc Hiển Đời bảy dời về vùng bãi bồi Trực Ninh, Nam Định năm một nghìn ba trăm tám mươi mốt, truyền qua Cụ Ông Quyền Tự Đời mười chín, Cụ Chí Hòa Trần Văn Hòa Đời hai mươi cùng ba cành Ông Long, Ông Thịnh, Ông Vượng tới thế hệ Đời hai mươi tư ngày nay.`
             );
         } else if (sectionKey === "tocuoc") {
             this.speak(
                 "Tộc Ước Đại Tộc Họ Trần Việt Nam",
                 `Tộc Ước và Gia Huấn Họ Trần Việt Nam.
-                Điều một: Thờ kính Tổ tiên, giữ trọn đạo Hiếu; hằng năm hướng về ngày Kỵ Thủy Tổ mười tám tháng Giêng, Đại lễ Đức Thánh Trần hai mươi tháng Tám và ngày Kỵ Tổ Chi Họ Trần Làng Nam rằm tháng Năm âm lịch.
+                Điều một: Thờ kính Tổ tiên, giữ trọn đạo Hiếu; hằng năm hướng về ngày Kỵ Thủy Tổ mười tám tháng Giêng, Đại lễ Đức Thánh Trần hai mươi tháng Tám và ngày Kỵ Tổ Chi Họ Trần Lãng Nam rằm tháng Năm âm lịch.
                 Điều hai: Thượng hòa hạ mục, đoàn kết tôn tộc như lời di huấn của Hưng Đạo Đại Vương, anh em một nhà đồng lòng đùm bọc lẫn nhau.
                 Điều ba: Chăm lo khuyến học khuyến tài, rèn luyện đạo đức, chí khí tự cường Đông A, phụng sự Tổ quốc và làm rạng danh tiên tổ.
                 Điều bốn: Gìn giữ Từ Đường, bảo vệ lăng mộ tổ tiên và thường xuyên bồi đắp Gia Phả Số đầy đủ, chuẩn xác lưu truyền muôn đời sau.`
@@ -770,10 +770,10 @@ class HoTranTTSHelper {
         } else if (sectionKey === "vankhan") {
             this.speak(
                 "Văn Khấn Giỗ Tổ Họ Trần Việt Nam",
-                `Văn khấn Giỗ Tổ Đại Tộc Họ Trần Việt Nam và Chi Họ Trần Làng Nam.
+                `Văn khấn Giỗ Tổ Đại Tộc Họ Trần Việt Nam và Chi Họ Trần Lãng Nam.
                 Nam mô A Di Đà Phật! Con kính lạy chín phương Trời, mười phương Chư Phật. Con kính lạy Hoàng Thiên Hậu Thổ chư vị Tôn thần.
                 Con kính lạy Đức Thủy Tổ Họ Trần Việt Nam Trần Tự Kinh, Thái Tổ Chiêu Đức Hoàng Đế Trần Thừa, Quốc Công Tiết Chế Hưng Đạo Đại Vương Trần Quốc Tuấn, Đức Phật Hoàng Trần Nhân Tông cùng chư vị Tiên Đế, Vương Hầu Tôn Thất Triều Trần.
-                Con kính lạy Cụ Tổ Trần Trí, Cụ Khởi Tổ Trần Quốc Hiển, Cụ Ông Quyền Tự, Cụ Tổ Chí Hòa Trần Văn Hòa cùng liệt vị Cao Tằng Tổ Khảo, Cao Tằng Tổ Tỷ Chi Họ Trần Làng Nam.
+                Con kính lạy Cụ Tổ Trần Trí, Cụ Khởi Tổ Trần Quốc Hiển, Cụ Ông Quyền Tự, Cụ Tổ Chí Hòa Trần Văn Hòa cùng liệt vị Cao Tằng Tổ Khảo, Cao Tằng Tổ Tỷ Chi Họ Trần Lãng Nam.
                 Hôm nay ngày lành tháng tốt, hậu duệ chúng con thành tâm dâng nén tâm hương, lễ bạc lòng thành kính dâng trước linh đài. Cúi xin Tổ tiên chứng giám, phù hộ toàn tộc bình an khang thái, vạn đại vinh xương. Nam mô A Di Đà Phật!`
             );
         }

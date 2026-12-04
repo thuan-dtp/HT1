@@ -1,31 +1,31 @@
 /**
  * CƠ SỞ DỮ LIỆU & TRÌNH QUẢN LÝ PHẢ HỆ TOÀN DIỆN — GIA PHẢ HỌ TRẦN VIỆT NAM
  * - Khẩu hiệu: Tinh Hoa Truyền Thừa & Kết Nối Các Chi Phái Toàn Quốc • Hào Khí Đông A
- * - Khởi xướng & Số hóa: Trần Văn Thuần — Hậu duệ Đời 23 • Chi Họ Trần Làng Nam • ĐT/Zalo: 0977.181.611
- * - Từ đường hành lễ: Từ Đường Chi Họ Trần Làng Nam & Từ Đường Đại Tộc Họ Trần Việt Nam
+ * - Khởi xướng & Số hóa: Trần Văn Thuần — Hậu duệ Đời 23 • Chi Họ Trần Lãng Nam • ĐT/Zalo: 0977.181.611
+ * - Từ đường hành lễ: Từ Đường Chi Họ Trần Lãng Nam & Từ Đường Đại Tộc Họ Trần Việt Nam
  * - Hợp nhất Trục Chính Thống Triều Trần, Chi 1 (An Sinh Vương & Hưng Đạo Vương),
- *   Chi 2 (Chiêu Minh Vương & Chiêu Văn Vương) và Chi Họ Trần Làng Nam (Đời 1 -> Đời 24).
+ *   Chi 2 (Chiêu Minh Vương & Chiêu Văn Vương) và Chi Họ Trần Lãng Nam (Đời 1 -> Đời 24).
  * - Lưu trữ ngoại tuyến độc lập bằng IndexedDB: GiaPhaHoTranVN2111DB
  */
 
 window.GIA_PHA_CONFIG = {
     ten_dai_toc: "GIA PHẢ HỌ TRẦN VIỆT NAM",
-    ten_chi_phai: "Chi Họ Trần Làng Nam",
+    ten_chi_phai: "Chi Họ Trần Lãng Nam",
     tieu_de_day_du: "GIA PHẢ HỌ TRẦN VIỆT NAM — Tinh Hoa Truyền Thừa & Kết Nối Các Chi Phái Toàn Quốc • Hào Khí Đông A",
     an_chu_han: "陳",
     khau_hieu: "Tinh Hoa Truyền Thừa & Kết Nối Các Chi Phái Toàn Quốc • Hào Khí Đông A",
-    noi_hanh_le: "Từ Đường Chi Họ Trần Làng Nam & Từ Đường Đại Tộc Họ Trần Việt Nam",
-    que_quan: "Từ Đường Chi Họ Trần Làng Nam (Đồng Thái, Ninh Cường / Trực Cường, Trực Ninh, Nam Định) & Đền Trần Thiên Trường (Nam Định)",
-    tu_duong_chi_query: "Từ đường họ Trần Làng Nam, Đồng Thái, Ninh Cường, Trực Ninh, Nam Định",
+    noi_hanh_le: "Từ Đường Chi Họ Trần Lãng Nam & Từ Đường Đại Tộc Họ Trần Việt Nam",
+    que_quan: "Từ Đường Chi Họ Trần Lãng Nam (Đồng Thái, Ninh Cường / Trực Cường, Trực Ninh, Nam Định) & Đền Trần Thiên Trường (Nam Định)",
+    tu_duong_chi_query: "Từ đường họ Trần Lãng Nam, Đồng Thái, Ninh Cường, Trực Ninh, Nam Định",
     tu_duong_chi_url: "https://www.google.com/maps/search/?api=1&query=T%E1%BB%AB+%C4%91%C6%B0%E1%BB%9Dng+h%E1%BB%8D+Tr%E1%BA%A7n+%C4%90%E1%BB%93ng+Th%C3%A1i,+Ninh+C%C6%B0%E1%BB%9Dng,+Tr%E1%BB%B1c+Ninh,+Nam+%C4%90%E1%BB%8Bnh",
     tu_duong_daitoc_query: "Khu di tích Đền Trần, Phường Lộc Vượng, Thành phố Nam Định",
     tu_duong_daitoc_url: "https://www.google.com/maps/search/?api=1&query=Khu+di+t%C3%ADch+%C4%90%E1%BB%81n+Tr%E1%BA%A7n,+L%E1%BB%99c+V%C6%B0%E1%BB%A3ng,+Nam+%C4%90%E1%BB%8Bnh",
     ngay_gio_to_daitoc: "18 tháng Giêng Âm lịch (Giỗ Thủy Tổ Trần Kinh & Lễ Khai Ấn Đền Trần) • 20 tháng 8 Âm lịch (Đại lễ Đức Thánh Trần Hưng Đạo)",
-    ngay_gio_to_chi: "15 tháng 5 Âm lịch (Kỵ nhật Cụ Ông Quyền Tự — Chi Họ Trần Làng Nam)",
+    ngay_gio_to_chi: "15 tháng 5 Âm lịch (Kỵ nhật Cụ Ông Quyền Tự — Chi Họ Trần Lãng Nam)",
     tac_gia: {
         ho_ten: "Trần Văn Thuần",
         doi_thu: 23,
-        chi_phai: "Chi Họ Trần Làng Nam",
+        chi_phai: "Chi Họ Trần Lãng Nam",
         vai_tro: "Khởi xướng & Số hóa",
         dien_thoai: "0977.181.611",
         dien_thoai_raw: "0977181611",
@@ -35,7 +35,7 @@ window.GIA_PHA_CONFIG = {
     },
     db_name: "GiaPhaHoTranVN2111DB",
     storage_prefix: "hotran_vn2111_",
-    data_version: "2026.12.04-v4-chinh-su-di-san-nha-tran"
+    data_version: "2026.12.04-v5-lang-nam-canh-cu-vuong-137"
 };
 
 /**
@@ -99,7 +99,7 @@ window.SU_KY_VUONG_TRIEU_TRAN = {
 };
 
 /**
- * DỮ LIỆU GỐC 24 ĐỜI GIA PHẢ HỌ TRẦN VIỆT NAM & CHI HỌ TRẦN LÀNG NAM
+ * DỮ LIỆU GỐC 24 ĐỜI GIA PHẢ HỌ TRẦN VIỆT NAM & CHI HỌ TRẦN LÃNG NAM
  */
 window.DEFAULT_MEMBERS_HO_TRAN = [
     /* =================== ĐỜI 1 -> ĐỜI 4: CỘI NGUỒN ĐẠI TỘC =================== */
@@ -268,9 +268,9 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_duong: "23/04/1251",
         vo_chong: "Thiện Đạo Quốc Mẫu; Thuận Thiên Công Chúa Lý Thị Oanh",
         mo_phan: "Đền Cao An Phụ, thị xã Kinh Môn, tỉnh Hải Dương & Khu lăng mộ Yên Sinh (An Sinh), Đông Triều, Quảng Ninh",
-        danh_hieu: "An Sinh Vương — Thượng Tổ Nhánh Làng Nam & Nhánh Vạn Kiếp",
+        danh_hieu: "An Sinh Vương — Thượng Tổ Nhánh Lãng Nam & Nhánh Vạn Kiếp",
         so_vang: true,
-        tieu_su: "Con trưởng Thượng hoàng Trần Thừa (1211–1251), anh ruột vua Trần Thái Tông. Ngài được phong thực ấp tại vùng Yên Sinh (Đông Triều, Quảng Ninh ngày nay), mở mang điền trang dựng nên phên giậu Đông Bắc, giữ trọn đại nghĩa quốc gia và dốc lòng tìm bậc kỳ tài nuôi dạy con trai là Trần Quốc Tuấn trở thành bậc đại anh hùng văn võ song toàn; đồng thời là thân phụ của Tuệ Trung Thượng Sĩ Trần Tung và Cụ Tổ Trần Trí (Thượng tổ Chi Họ Trần Làng Nam).",
+        tieu_su: "Con trưởng Thượng hoàng Trần Thừa (1211–1251), anh ruột vua Trần Thái Tông. Ngài được phong thực ấp tại vùng Yên Sinh (Đông Triều, Quảng Ninh ngày nay), mở mang điền trang dựng nên phên giậu Đông Bắc, giữ trọn đại nghĩa quốc gia và dốc lòng tìm bậc kỳ tài nuôi dạy con trai là Trần Quốc Tuấn trở thành bậc đại anh hùng văn võ song toàn; đồng thời là thân phụ của Tuệ Trung Thượng Sĩ Trần Tung và Cụ Tổ Trần Trí (Thượng tổ Chi Họ Trần Lãng Nam).",
         cong_duc: "Khai cơ vùng Yên Sinh — Đông Bắc, giữ trọn đại nghĩa tông miếu, sinh thành và giáo dưỡng Đức Thánh Trần Hưng Đạo Đại Vương."
     },
     {
@@ -929,16 +929,16 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         cong_duc: "Sinh thành và hun đúc nhân cách Đại anh hùng dân tộc Nguyễn Trãi."
     },
 
-    /* =================== CHI HỌ TRẦN LÀNG NAM (ĐỜI 6 -> ĐỜI 24, NỐI TRỰC HỆ TỪ AN SINH VƯƠNG TL_05) =================== */
+    /* =================== CHI HỌ TRẦN LÃNG NAM (ĐỜI 6 -> ĐỜI 24, NỐI TRỰC HỆ TỪ AN SINH VƯƠNG TL_05) =================== */
     {
         id: "LN_06_Tri",
         parent_id: "TL_05",
         doi_thu: 6,
         thu_tu: 4,
-        chi_nhanh: "Chi Họ Trần Làng Nam",
+        chi_nhanh: "Chi Họ Trần Lãng Nam",
         truc_chinh: true,
         ho_ten: "Trần Trí",
-        ten_hieu: "Cụ Tổ Trần Trí — Thượng Tổ Chi Họ Trần Làng Nam",
+        ten_hieu: "Cụ Tổ Trần Trí — Thượng Tổ Chi Họ Trần Lãng Nam",
         gioi_tinh: "Nam",
         ngay_sinh: "Khoảng 1235",
         con_song: false,
@@ -946,20 +946,20 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_duong: "",
         vo_chong: "Chính thất Phu nhân",
         mo_phan: "Khu lăng mộ An Sinh, Đông Triều, Quảng Ninh",
-        danh_hieu: "Vương Tử Triều Trần — Thượng Tổ Nhánh Làng Nam",
+        danh_hieu: "Vương Tử Triều Trần — Thượng Tổ Nhánh Lãng Nam",
         so_vang: true,
         tieu_su: "Con trai An Sinh Vương Trần Liễu, anh em ruột với Hưng Đạo Đại Vương Trần Quốc Tuấn và Tuệ Trung Thượng Sĩ Trần Tung. Cụ phụng dưỡng phụ vương và trông coi điền trang duyên hải.",
-        cong_duc: "Khởi nguồn huyết mạch truyền thừa xuống Chi Họ Trần Làng Nam."
+        cong_duc: "Khởi nguồn huyết mạch truyền thừa xuống Chi Họ Trần Lãng Nam."
     },
     {
         id: "LN_07_QuocHien",
         parent_id: "LN_06_Tri",
         doi_thu: 7,
         thu_tu: 1,
-        chi_nhanh: "Chi Họ Trần Làng Nam",
+        chi_nhanh: "Chi Họ Trần Lãng Nam",
         truc_chinh: true,
         ho_ten: "Trần Quốc Hiển",
-        ten_hieu: "Cụ Quốc Hiển — Khởi Tổ Chi Họ Trần Làng Nam",
+        ten_hieu: "Cụ Quốc Hiển — Khởi Tổ Chi Họ Trần Lãng Nam",
         gioi_tinh: "Nam",
         ngay_sinh: "Khoảng 1260",
         con_song: false,
@@ -967,17 +967,17 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_duong: "",
         vo_chong: "Chính thất Phu nhân",
         mo_phan: "Khu lăng tẩm Cồn Cả, xã Cát Thành, huyện Trực Ninh, tỉnh Nam Định",
-        danh_hieu: "Khởi Tổ Chi Họ Trần Làng Nam",
+        danh_hieu: "Khởi Tổ Chi Họ Trần Lãng Nam",
         so_vang: true,
-        tieu_su: "Con trai Cụ Trần Trí. Qua biến cố lịch sử cuối thế kỷ XIV (1381), chi tộc tạm lánh nạn đổi chữ để bảo toàn huyết thống vương tộc, dời về vùng bãi bồi Cồn Cả (Trực Ninh, Nam Định) khai hoang lập ấp, mở đầu cơ nghiệp Chi Họ Trần Làng Nam (nguyên thôn Lãng Nam, tổng Ninh Cường, xã Trực Cường, Trực Ninh, Nam Định — nay thuộc thôn Đồng Thái, xã Ninh Cường).",
-        cong_duc: "Khai khẩn đất bãi phù sa ven sông Ninh Cơ, bảo tồn huyết mạch tông thất Đông A truyền đời tại quê hương Làng Nam."
+        tieu_su: "Con trai Cụ Trần Trí. Qua biến cố lịch sử cuối thế kỷ XIV (1381), chi tộc tạm lánh nạn đổi chữ để bảo toàn huyết thống vương tộc, dời về vùng bãi bồi Cồn Cả (Trực Ninh, Nam Định) khai hoang lập ấp, mở đầu cơ nghiệp Chi Họ Trần Lãng Nam (nguyên thôn Lãng Nam, tổng Ninh Cường, xã Trực Cường, Trực Ninh, Nam Định — nay thuộc thôn Đồng Thái, xã Ninh Cường).",
+        cong_duc: "Khai khẩn đất bãi phù sa ven sông Ninh Cơ, bảo tồn huyết mạch tông thất Đông A truyền đời tại quê hương Lãng Nam."
     },
     {
         id: "LN_07_QuocToan",
         parent_id: "LN_06_Tri",
         doi_thu: 7,
         thu_tu: 2,
-        chi_nhanh: "Chi Họ Trần Làng Nam",
+        chi_nhanh: "Chi Họ Trần Lãng Nam",
         truc_chinh: false,
         ho_ten: "Trần Quốc Toản",
         ten_hieu: "Vương tôn Quốc Toản",
@@ -998,7 +998,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         parent_id: "LN_06_Tri",
         doi_thu: 7,
         thu_tu: 3,
-        chi_nhanh: "Chi Họ Trần Làng Nam",
+        chi_nhanh: "Chi Họ Trần Lãng Nam",
         truc_chinh: false,
         ho_ten: "Trần Quốc Uất (Nhánh Cụ Trí)",
         ten_hieu: "Vương tôn Quốc Uất",
@@ -1019,7 +1019,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         parent_id: "LN_06_Tri",
         doi_thu: 7,
         thu_tu: 4,
-        chi_nhanh: "Chi Họ Trần Làng Nam",
+        chi_nhanh: "Chi Họ Trần Lãng Nam",
         truc_chinh: false,
         ho_ten: "Trần Quốc Tảng (Nhánh Cụ Trí)",
         ten_hieu: "Vương tôn Quốc Tảng",
@@ -1040,7 +1040,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         parent_id: "LN_06_Tri",
         doi_thu: 7,
         thu_tu: 5,
-        chi_nhanh: "Chi Họ Trần Làng Nam",
+        chi_nhanh: "Chi Họ Trần Lãng Nam",
         truc_chinh: false,
         ho_ten: "Trần Quốc Nghĩa",
         ten_hieu: "Vương tôn Quốc Nghĩa",
@@ -1061,7 +1061,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         parent_id: "LN_06_Tri",
         doi_thu: 7,
         thu_tu: 6,
-        chi_nhanh: "Chi Họ Trần Làng Nam",
+        chi_nhanh: "Chi Họ Trần Lãng Nam",
         truc_chinh: false,
         ho_ten: "Công Chúa Trinh",
         ten_hieu: "Quận Chúa Hoàng Tộc",
@@ -1082,7 +1082,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         parent_id: "LN_06_Tri",
         doi_thu: 7,
         thu_tu: 7,
-        chi_nhanh: "Chi Họ Trần Làng Nam",
+        chi_nhanh: "Chi Họ Trần Lãng Nam",
         truc_chinh: false,
         ho_ten: "Công Chúa Nguyên",
         ten_hieu: "Quận Chúa Phu nhân",
@@ -1103,7 +1103,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         parent_id: "LN_07_QuocHien",
         doi_thu: 8,
         thu_tu: 1,
-        chi_nhanh: "Chi Họ Trần Làng Nam",
+        chi_nhanh: "Chi Họ Trần Lãng Nam",
         truc_chinh: true,
         ho_ten: "Cụ Tổ Vô Vi",
         ten_hieu: "Đệ Bát Thế Tổ Hiệu Vô Vi",
@@ -1114,17 +1114,17 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_duong: "",
         vo_chong: "Chính thất Phu nhân",
         mo_phan: "Vùng đất Cồn Cả, Trực Ninh, Nam Định",
-        danh_hieu: "Đệ Bát Thế Tổ Chi Làng Nam",
+        danh_hieu: "Đệ Bát Thế Tổ Chi Lãng Nam",
         so_vang: false,
         tieu_su: "Con trai trưởng Cụ Quốc Hiển. Tu dưỡng đạo đức thanh cao, lấy hiệu Vô Vi, truyền dạy con cháu lấy nông tang và hiếu đễ làm gốc.",
-        cong_duc: "Kế thừa tông mạch Chi Họ Trần Làng Nam."
+        cong_duc: "Kế thừa tông mạch Chi Họ Trần Lãng Nam."
     },
     {
         id: "LN_08_QuangHuy",
         parent_id: "LN_07_QuocHien",
         doi_thu: 8,
         thu_tu: 2,
-        chi_nhanh: "Chi Họ Trần Làng Nam",
+        chi_nhanh: "Chi Họ Trần Lãng Nam",
         truc_chinh: false,
         ho_ten: "Cụ Quang Huy",
         ten_hieu: "Tiền nhân Đời 8",
@@ -1145,7 +1145,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         parent_id: "LN_08_VoVi",
         doi_thu: 9,
         thu_tu: 1,
-        chi_nhanh: "Chi Họ Trần Làng Nam",
+        chi_nhanh: "Chi Họ Trần Lãng Nam",
         truc_chinh: true,
         ho_ten: "Cụ Tổ Đức Nghị",
         ten_hieu: "Đệ Cửu Thế Tổ",
@@ -1166,7 +1166,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         parent_id: "LN_09_DucNghi",
         doi_thu: 10,
         thu_tu: 1,
-        chi_nhanh: "Chi Họ Trần Làng Nam",
+        chi_nhanh: "Chi Họ Trần Lãng Nam",
         truc_chinh: true,
         ho_ten: "Cụ Tổ Chính Đạo",
         ten_hieu: "Đệ Thập Thế Tổ",
@@ -1187,7 +1187,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         parent_id: "LN_10_ChinhDao",
         doi_thu: 11,
         thu_tu: 1,
-        chi_nhanh: "Chi Họ Trần Làng Nam",
+        chi_nhanh: "Chi Họ Trần Lãng Nam",
         truc_chinh: true,
         ho_ten: "Cụ Tổ Chân Tu",
         ten_hieu: "Thế Tổ Đời 11",
@@ -1197,7 +1197,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "Phu nhân",
-        mo_phan: "Đất tổ Làng Nam, Trực Ninh, Nam Định",
+        mo_phan: "Đất tổ Lãng Nam, Trực Ninh, Nam Định",
         danh_hieu: "Thế Tổ Đời 11",
         so_vang: false,
         tieu_su: "Con Cụ Chính Đạo, cần lao chất phác, tích thiện tu nhân.",
@@ -1208,7 +1208,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         parent_id: "LN_11_ChanTu",
         doi_thu: 12,
         thu_tu: 1,
-        chi_nhanh: "Chi Họ Trần Làng Nam",
+        chi_nhanh: "Chi Họ Trần Lãng Nam",
         truc_chinh: true,
         ho_ten: "Cụ Tổ Cung Chính",
         ten_hieu: "Thế Tổ Đời 12",
@@ -1218,7 +1218,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "Phu nhân",
-        mo_phan: "Đất tổ Làng Nam, Trực Ninh, Nam Định",
+        mo_phan: "Đất tổ Lãng Nam, Trực Ninh, Nam Định",
         danh_hieu: "Thế Tổ Đời 12",
         so_vang: false,
         tieu_su: "Con Cụ Chân Tu, khiêm cung chính trực.",
@@ -1229,7 +1229,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         parent_id: "LN_12_CungChinh",
         doi_thu: 13,
         thu_tu: 1,
-        chi_nhanh: "Chi Họ Trần Làng Nam",
+        chi_nhanh: "Chi Họ Trần Lãng Nam",
         truc_chinh: true,
         ho_ten: "Cụ Tổ Cung Dũng",
         ten_hieu: "Thế Tổ Đời 13",
@@ -1239,7 +1239,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "Phu nhân",
-        mo_phan: "Đất tổ Làng Nam, Trực Ninh, Nam Định",
+        mo_phan: "Đất tổ Lãng Nam, Trực Ninh, Nam Định",
         danh_hieu: "Thế Tổ Đời 13",
         so_vang: false,
         tieu_su: "Con Cụ Cung Chính, văn võ kiêm toàn, bảo vệ hương thôn.",
@@ -1250,7 +1250,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         parent_id: "LN_13_CungDung",
         doi_thu: 14,
         thu_tu: 1,
-        chi_nhanh: "Chi Họ Trần Làng Nam",
+        chi_nhanh: "Chi Họ Trần Lãng Nam",
         truc_chinh: true,
         ho_ten: "Cụ Tổ Quang Tá",
         ten_hieu: "Thế Tổ Đời 14",
@@ -1260,7 +1260,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "Phu nhân",
-        mo_phan: "Đất tổ Làng Nam, Trực Ninh, Nam Định",
+        mo_phan: "Đất tổ Lãng Nam, Trực Ninh, Nam Định",
         danh_hieu: "Thế Tổ Đời 14",
         so_vang: false,
         tieu_su: "Con Cụ Cung Dũng, mở mang điền trang bãi bồi ven sông.",
@@ -1271,7 +1271,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         parent_id: "LN_14_QuangTa",
         doi_thu: 15,
         thu_tu: 1,
-        chi_nhanh: "Chi Họ Trần Làng Nam",
+        chi_nhanh: "Chi Họ Trần Lãng Nam",
         truc_chinh: true,
         ho_ten: "Cụ Tổ Đình Bá",
         ten_hieu: "Thế Tổ Đời 15",
@@ -1281,7 +1281,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "Phu nhân",
-        mo_phan: "Đất tổ Làng Nam, Trực Ninh, Nam Định",
+        mo_phan: "Đất tổ Lãng Nam, Trực Ninh, Nam Định",
         danh_hieu: "Thế Tổ Đời 15",
         so_vang: false,
         tieu_su: "Con Cụ Quang Tá, bậc trưởng lão uy tín trong hương ước làng xã.",
@@ -1292,7 +1292,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         parent_id: "LN_15_DinhBa",
         doi_thu: 16,
         thu_tu: 1,
-        chi_nhanh: "Chi Họ Trần Làng Nam",
+        chi_nhanh: "Chi Họ Trần Lãng Nam",
         truc_chinh: true,
         ho_ten: "Cụ Tổ Kim Lan",
         ten_hieu: "Thế Tổ Đời 16",
@@ -1302,7 +1302,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "Phu nhân",
-        mo_phan: "Đất tổ Làng Nam, Trực Ninh, Nam Định",
+        mo_phan: "Đất tổ Lãng Nam, Trực Ninh, Nam Định",
         danh_hieu: "Thế Tổ Đời 16",
         so_vang: false,
         tieu_su: "Con Cụ Đình Bá, gia đạo hòa mục, trọng nghĩa tình.",
@@ -1313,7 +1313,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         parent_id: "LN_16_KimLan",
         doi_thu: 17,
         thu_tu: 1,
-        chi_nhanh: "Chi Họ Trần Làng Nam",
+        chi_nhanh: "Chi Họ Trần Lãng Nam",
         truc_chinh: true,
         ho_ten: "Cụ Tổ Nghi Phồn",
         ten_hieu: "Thế Tổ Đời 17",
@@ -1323,7 +1323,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "Phu nhân",
-        mo_phan: "Đất tổ Làng Nam, Trực Ninh, Nam Định",
+        mo_phan: "Đất tổ Lãng Nam, Trực Ninh, Nam Định",
         danh_hieu: "Thế Tổ Đời 17",
         so_vang: false,
         tieu_su: "Con Cụ Kim Lan, con cháu ngày một đông đúc phồn vinh.",
@@ -1334,7 +1334,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         parent_id: "LN_17_NghiPhon",
         doi_thu: 18,
         thu_tu: 1,
-        chi_nhanh: "Chi Họ Trần Làng Nam",
+        chi_nhanh: "Chi Họ Trần Lãng Nam",
         truc_chinh: true,
         ho_ten: "Cụ Tổ Huy Mão",
         ten_hieu: "Thế Tổ Đời 18",
@@ -1344,10 +1344,10 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "Phu nhân",
-        mo_phan: "Đất tổ Làng Nam, Trực Ninh, Nam Định",
+        mo_phan: "Đất tổ Lãng Nam, Trực Ninh, Nam Định",
         danh_hieu: "Thế Tổ Đời 18",
         so_vang: false,
-        tieu_su: "Con Cụ Nghi Phồn; đương thời năm Kỷ Tỵ (1629) trong họ có bài thơ cổ ca ngợi vùng đất thôn Cường — Làng Nam phù sa trù phú.",
+        tieu_su: "Con Cụ Nghi Phồn; đương thời năm Kỷ Tỵ (1629) trong họ có bài thơ cổ ca ngợi vùng đất thôn Cường — Lãng Nam phù sa trù phú.",
         cong_duc: ""
     },
     {
@@ -1355,7 +1355,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         parent_id: "LN_18_HuyMao",
         doi_thu: 19,
         thu_tu: 1,
-        chi_nhanh: "Chi Họ Trần Làng Nam",
+        chi_nhanh: "Chi Họ Trần Lãng Nam",
         truc_chinh: true,
         ho_ten: "Cụ Ông Quyền Tự",
         ten_hieu: "Hiệu Tự Quân — Tiền Nhân Phụng Tự Đời 19",
@@ -1365,11 +1365,11 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "15/05",
         ngay_mat_duong: "",
         vo_chong: "Cụ Bà Phu nhân (Kỵ nhật 22/01 Âm lịch)",
-        mo_phan: "Nghĩa trang xứ Đồng Làng Nam, xã Ninh Cường, Trực Ninh, Nam Định",
+        mo_phan: "Nghĩa trang xứ Đồng Lãng Nam, xã Ninh Cường, Trực Ninh, Nam Định",
         danh_hieu: "Tiền Nhân Phụng Tự — Đời 19",
         so_vang: true,
-        tieu_su: "Bậc tiền bối Đời thứ 19 của Chi Họ Trần Làng Nam, giữ quyền tự phụng thờ hương hỏa tổ tiên. Ngày giỗ Cụ Ông là 15 tháng 5 Âm lịch, ngày giỗ Cụ Bà là 22 tháng Giêng Âm lịch hằng năm được toàn chi trang trọng hành lễ.",
-        cong_duc: "Gìn giữ ngọn đèn hương hỏa Từ Đường Chi Họ Trần Làng Nam truyền lại cho muôn đời sau."
+        tieu_su: "Bậc tiền bối Đời thứ 19 của Chi Họ Trần Lãng Nam, giữ quyền tự phụng thờ hương hỏa tổ tiên. Ngày giỗ Cụ Ông là 15 tháng 5 Âm lịch, ngày giỗ Cụ Bà là 22 tháng Giêng Âm lịch hằng năm được toàn chi trang trọng hành lễ.",
+        cong_duc: "Gìn giữ ngọn đèn hương hỏa Từ Đường Chi Họ Trần Lãng Nam truyền lại cho muôn đời sau."
     },
     {
         id: "LN_20_ChiHoa",
@@ -1386,10 +1386,10 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "Bà cả: Trần Quý Lương (Kỵ 12/04 ÂL); Bà hai: Trần Thị Yêm (Kỵ 16/02 ÂL)",
-        mo_phan: "Khu lăng mộ Làng Nam, xã Trực Cường, huyện Trực Ninh, tỉnh Nam Định",
+        mo_phan: "Khu lăng mộ Lãng Nam, xã Trực Cường, huyện Trực Ninh, tỉnh Nam Định",
         danh_hieu: "Cụ Tổ Phân Nhánh Chí Hòa — Đời 20",
         so_vang: true,
-        tieu_su: "Cụ Chí Hòa (Trần Văn Hòa) là bậc Thủy tổ của Phân nhánh Cụ Chí Hòa thuộc Chi Họ Trần Làng Nam. Cụ tính tình khoan hòa nhân hậu, cần kiệm gây dựng cơ nghiệp. Cụ Bà cả là Trần Quý Lương (kỵ 12/04 ÂL); Cụ Bà hai là Trần Thị Yêm (kỵ 16/02 ÂL). Cụ sinh hạ 3 người con trai lập thành 3 cành lớn: Cành ông Long, Cành ông Thịnh và Cành ông Vượng.",
+        tieu_su: "Cụ Chí Hòa (Trần Văn Hòa) là bậc Thủy tổ của Phân nhánh Cụ Chí Hòa thuộc Chi Họ Trần Lãng Nam. Cụ tính tình khoan hòa nhân hậu, cần kiệm gây dựng cơ nghiệp. Cụ Bà cả là Trần Quý Lương (kỵ 12/04 ÂL); Cụ Bà hai là Trần Thị Yêm (kỵ 16/02 ÂL). Cụ sinh hạ 3 người con trai lập thành 3 cành lớn: Cành ông Long, Cành ông Thịnh và Cành ông Vượng.",
         cong_duc: "Khởi dựng Phân nhánh Cụ Chí Hòa sum suê phúc ấm truyền cho 3 cành con cháu."
     },
 
@@ -1409,7 +1409,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "Cụ Bà Long (Chính thất)",
-        mo_phan: "Nghĩa trang Làng Nam, Trực Cường, Trực Ninh, Nam Định",
+        mo_phan: "Nghĩa trang Lãng Nam, Trực Cường, Trực Ninh, Nam Định",
         danh_hieu: "Trưởng Cành Cụ Chí Hòa — Đời 21",
         so_vang: false,
         tieu_su: "Con trai trưởng Cụ Chí Hòa, chăm lo phụng dưỡng cha mẹ và gìn giữ hương khói từ đường.",
@@ -1430,7 +1430,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "Cụ Bà Thịnh (Chính thất)",
-        mo_phan: "Nghĩa trang Làng Nam, Trực Cường, Trực Ninh, Nam Định",
+        mo_phan: "Nghĩa trang Lãng Nam, Trực Cường, Trực Ninh, Nam Định",
         danh_hieu: "Trưởng Cành Hai — Đời 21",
         so_vang: false,
         tieu_su: "Con trai thứ hai Cụ Chí Hòa, hiền lương chất phác, con cháu đông đúc thuận hòa.",
@@ -1451,11 +1451,11 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "21/07",
         ngay_mat_duong: "29/08/1983",
         vo_chong: "Cụ Bà Phạm Thị Nguyệt Em (1930 – Kỵ 18/03 ÂL, thọ 69 tuổi)",
-        mo_phan: "Nghĩa trang quê nhà Làng Nam (Đồng Thái, Ninh Cường, Trực Ninh, Nam Định)",
-        danh_hieu: "Trưởng Cành Ba — Đời 21",
+        mo_phan: "Nghĩa trang quê nhà Lãng Nam (Đồng Thái, Ninh Cường, Trực Ninh, Nam Định)",
+        danh_hieu: "Trưởng Cành Ba — Đời 21 (Chi Họ Trần Lãng Nam)",
         so_vang: true,
-        tieu_su: "Con trai thứ ba Cụ Chí Hòa. Cụ sinh năm 1924, tạ thế ngày 21 tháng 7 năm Quý Hợi (1983), hưởng thọ 59 tuổi. Cụ Bà Phạm Thị Nguyệt Em sinh năm 1930, tạ thế ngày 18 tháng 3 năm Kỷ Mão (1999), hưởng thọ 69 tuổi. Hai Cụ trọn đạo phu thê nhân đức, sinh hạ và nuôi dạy hai nhánh con là ông Trần Văn Hưng và ông Trần Văn Cát.",
-        cong_duc: "Đặt nền móng hiếu học, nghĩa tình cho con cháu Cành ông Vượng."
+        tieu_su: "Con trai thứ ba Cụ Chí Hòa (Chi Họ Trần Lãng Nam). Cụ sinh năm 1924, tạ thế ngày 21 tháng 7 năm Quý Hợi (1983), hưởng thọ 59 tuổi. Cụ Bà Phạm Thị Nguyệt Em sinh năm 1930, tạ thế ngày 18 tháng 3 năm Kỷ Mão (1999), hưởng thọ 69 tuổi. Hai Cụ trọn đạo phu thê nhân đức, sinh hạ và nuôi dạy 9 người con Đời thứ 22 theo thứ tự từ chị cả xuống em út gồm: Trần Thị Xuân, Trần Thị Yến, Trần Thị Thanh, Trần Văn Hưng, Trần Văn Cát, Trần Thị Bưởi, Trần Thị Xê, Trần Thị Đào và Trần Thị Mận.",
+        cong_duc: "Đặt nền móng hiếu học, nghĩa tình cho 9 nhánh con cháu Cành Cụ Trần Đức Vượng thuộc Chi Họ Trần Lãng Nam."
     },
 
     /* =================== ĐỜI 22 =================== */
@@ -1474,7 +1474,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "Bà Cung",
-        mo_phan: "Quê hương Làng Nam, Ninh Cường, Nam Định",
+        mo_phan: "Quê hương Lãng Nam, Ninh Cường, Nam Định",
         danh_hieu: "Đời thứ 22 — Nhánh ông Long",
         so_vang: false,
         tieu_su: "Con trai Cụ Trần Đức Long.",
@@ -1495,7 +1495,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "Bà Khiêm",
-        mo_phan: "Quê hương Làng Nam, Ninh Cường, Nam Định",
+        mo_phan: "Quê hương Lãng Nam, Ninh Cường, Nam Định",
         danh_hieu: "Đời thứ 22 — Nhánh ông Long",
         so_vang: false,
         tieu_su: "Con trai Cụ Trần Đức Long.",
@@ -1516,7 +1516,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "Bà Nhuận",
-        mo_phan: "Quê hương Làng Nam, Ninh Cường, Nam Định",
+        mo_phan: "Quê hương Lãng Nam, Ninh Cường, Nam Định",
         danh_hieu: "Đời thứ 22 — Nhánh ông Thịnh",
         so_vang: false,
         tieu_su: "Con trai Cụ Trần Văn Thịnh.",
@@ -1537,11 +1537,11 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "Bà Khiên",
-        mo_phan: "Quê hương Làng Nam, Ninh Cường, Nam Định",
-        danh_hieu: "Đời thứ 22 — Chi Họ Trần Làng Nam (Nhánh ông Thịnh)",
+        mo_phan: "Quê hương Lãng Nam, Ninh Cường, Nam Định",
+        danh_hieu: "Đời thứ 22 — Chi Họ Trần Lãng Nam (Nhánh ông Thịnh)",
         so_vang: true,
-        tieu_su: "Con trai thứ hai của Cụ Trần Văn Thịnh (Chi Họ Trần Làng Nam). Sinh hạ và nuôi dạy 8 người con Đời thứ 23 (Trần Văn Đại, Trần Thị Chung, Trần Văn Thưởng, Trần Thị Phòng, Trần Văn Mạnh, Trần Văn Tuấn, Trần Văn Văn, Trần Văn Minh) cùng 16 cháu nội Đời 24 và 11 chắt nội Đời 25 sum vầy, hiếu thuận.",
-        cong_duc: "Vun đắp Cành ông Trần Văn Khiên (35 hậu duệ Đời 23 – Đời 25) đoàn kết, giữ gìn gia phong Chi Họ Trần Làng Nam."
+        tieu_su: "Con trai thứ hai của Cụ Trần Văn Thịnh (Chi Họ Trần Lãng Nam). Sinh hạ và nuôi dạy 8 người con Đời thứ 23 (Trần Văn Đại, Trần Thị Chung, Trần Văn Thưởng, Trần Thị Phòng, Trần Văn Mạnh, Trần Văn Tuấn, Trần Văn Văn, Trần Văn Minh) cùng 16 cháu nội Đời 24 và 11 chắt nội Đời 25 sum vầy, hiếu thuận.",
+        cong_duc: "Vun đắp Cành ông Trần Văn Khiên (35 hậu duệ Đời 23 – Đời 25) đoàn kết, giữ gìn gia phong Chi Họ Trần Lãng Nam."
     },
     {
         id: "LN_22_Hung_T",
@@ -1558,52 +1558,200 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "Bà Hùng",
-        mo_phan: "Quê hương Làng Nam, Ninh Cường, Nam Định",
+        mo_phan: "Quê hương Lãng Nam, Ninh Cường, Nam Định",
         danh_hieu: "Đời thứ 22 — Nhánh ông Thịnh",
         so_vang: false,
         tieu_su: "Con trai Cụ Trần Văn Thịnh.",
+        cong_duc: ""
+    },
+    /* ===== 9 NGƯỜI CON ĐỜI 22 CỦA CỤ TRẦN ĐỨC VƯỢNG (TỪ CHỊ CẢ THỨ 1 ĐẾN EM ÚT THỨ 9) ===== */
+    {
+        id: "LN_22_Xuan_V",
+        parent_id: "LN_21_Vuong",
+        doi_thu: 22,
+        thu_tu: 1,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Vượng",
+        truc_chinh: false,
+        ho_ten: "Trần Thị Xuân",
+        ten_hieu: "Thứ 1 (Chị cả) — Cành Cụ Trần Đức Vượng",
+        gioi_tinh: "Nữ",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Lãng Nam, Ninh Cường, Trực Ninh, Nam Định",
+        danh_hieu: "Đời thứ 22 — Chi Họ Trần Lãng Nam (Nhánh ông Vượng)",
+        so_vang: false,
+        tieu_su: "Con gái cả (thứ 1) của Cụ Trần Đức Vượng và Cụ Bà Phạm Thị Nguyệt Em — Chi Họ Trần Lãng Nam.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_22_Yen_V",
+        parent_id: "LN_21_Vuong",
+        doi_thu: 22,
+        thu_tu: 2,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Vượng",
+        truc_chinh: false,
+        ho_ten: "Trần Thị Yến",
+        ten_hieu: "Thứ 2 — Cành Cụ Trần Đức Vượng",
+        gioi_tinh: "Nữ",
+        ngay_sinh: "",
+        con_song: false,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Nghĩa trang quê hương Lãng Nam, Ninh Cường, Nam Định",
+        danh_hieu: "Đời thứ 22 — Chi Họ Trần Lãng Nam (Nhánh ông Vượng)",
+        so_vang: false,
+        tieu_su: "Con gái thứ 2 của Cụ Trần Đức Vượng và Cụ Bà Phạm Thị Nguyệt Em — Chi Họ Trần Lãng Nam (Đã mất, ngày kỵ nhật đang cập nhật).",
+        cong_duc: ""
+    },
+    {
+        id: "LN_22_Thanh_V",
+        parent_id: "LN_21_Vuong",
+        doi_thu: 22,
+        thu_tu: 3,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Vượng",
+        truc_chinh: false,
+        ho_ten: "Trần Thị Thanh",
+        ten_hieu: "Thứ 3 — Cành Cụ Trần Đức Vượng",
+        gioi_tinh: "Nữ",
+        ngay_sinh: "",
+        con_song: false,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Nghĩa trang quê hương Lãng Nam, Ninh Cường, Nam Định",
+        danh_hieu: "Đời thứ 22 — Chi Họ Trần Lãng Nam (Nhánh ông Vượng)",
+        so_vang: false,
+        tieu_su: "Con gái thứ 3 của Cụ Trần Đức Vượng và Cụ Bà Phạm Thị Nguyệt Em — Chi Họ Trần Lãng Nam (Đã mất, ngày kỵ nhật đang cập nhật).",
         cong_duc: ""
     },
     {
         id: "LN_22_Hung",
         parent_id: "LN_21_Vuong",
         doi_thu: 22,
-        thu_tu: 1,
+        thu_tu: 4,
         chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Vượng",
         truc_chinh: true,
         ho_ten: "Trần Văn Hưng",
-        ten_hieu: "Ông Hưng — Trưởng Cành Ông Vượng",
+        ten_hieu: "Thứ 4 (Trưởng nam) — Trưởng Cành Ông Vượng",
         gioi_tinh: "Nam",
         ngay_sinh: "1957",
         con_song: true,
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "Bà Nguyễn Thị Hạt (Sinh năm 1959, quê Đồng Thái, Ninh Cường)",
-        mo_phan: "Thôn Đồng Thái, xã Ninh Cường (Làng Nam, Trực Cường, Trực Ninh, Nam Định)",
-        danh_hieu: "Trưởng Cành Ông Vượng — Đời 22",
+        mo_phan: "Thôn Đồng Thái, xã Ninh Cường (Lãng Nam, Trực Cường, Trực Ninh, Nam Định)",
+        danh_hieu: "Trưởng Cành Ông Vượng — Đời 22 (Chi Họ Trần Lãng Nam)",
         so_vang: true,
-        tieu_su: "Con trai cả của Cụ Trần Đức Vượng và Cụ Bà Phạm Thị Nguyệt Em, sinh năm 1957. Cùng Phu nhân là Bà Nguyễn Thị Hạt (sinh năm 1959) cần kiệm mẫu mực, nuôi dạy 4 người con Đời thứ 23 (Trần Văn Thoan, Trần Văn Thuần, Trần Văn Thế, Trần Thị Huyền) trưởng thành, hiếu thảo, thành đạt.",
-        cong_duc: "Chăm lo việc họ, gắn kết con cháu Chi Họ Trần Làng Nam hướng về cội nguồn Tiên Tổ."
+        tieu_su: "Con thứ 4 (trưởng nam) của Cụ Trần Đức Vượng và Cụ Bà Phạm Thị Nguyệt Em, sinh năm 1957. Cùng Phu nhân là Bà Nguyễn Thị Hạt (sinh năm 1959) cần kiệm mẫu mực, nuôi dạy 4 người con Đời thứ 23 (Trần Văn Thoan, Trần Văn Thuần, Trần Văn Thế, Trần Thị Huyền) trưởng thành, hiếu thảo, thành đạt.",
+        cong_duc: "Chăm lo việc họ, gắn kết con cháu Chi Họ Trần Lãng Nam hướng về cội nguồn Tiên Tổ."
     },
     {
         id: "LN_22_Cat",
         parent_id: "LN_21_Vuong",
         doi_thu: 22,
-        thu_tu: 2,
+        thu_tu: 5,
         chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Vượng",
         truc_chinh: false,
         ho_ten: "Trần Văn Cát",
-        ten_hieu: "Ông Cát (Cành Thứ)",
+        ten_hieu: "Thứ 5 (Thứ nam) — Cành Cụ Trần Đức Vượng",
         gioi_tinh: "Nam",
         ngay_sinh: "1959",
         con_song: false,
         ngay_mat_am: "",
         ngay_mat_duong: "2015",
         vo_chong: "Bà Phạm Thị Biên",
-        mo_phan: "Nghĩa trang quê nhà Làng Nam, Ninh Cường, Nam Định",
-        danh_hieu: "Đời thứ 22 — Nhánh ông Vượng",
+        mo_phan: "Nghĩa trang quê nhà Lãng Nam, Ninh Cường, Nam Định",
+        danh_hieu: "Đời thứ 22 — Chi Họ Trần Lãng Nam (Nhánh ông Vượng)",
         so_vang: false,
-        tieu_su: "Con trai thứ của Cụ Trần Đức Vượng, sinh năm 1959, mất năm 2015. Hiền hòa chất phác, thương yêu con cháu họ hàng.",
+        tieu_su: "Con thứ 5 (thứ nam) của Cụ Trần Đức Vượng và Cụ Bà Phạm Thị Nguyệt Em, sinh năm 1959, mất năm 2015 (ngày kỵ nhật đang cập nhật). Hiền hòa chất phác, thương yêu con cháu họ hàng.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_22_Buoi_V",
+        parent_id: "LN_21_Vuong",
+        doi_thu: 22,
+        thu_tu: 6,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Vượng",
+        truc_chinh: false,
+        ho_ten: "Trần Thị Bưởi",
+        ten_hieu: "Thứ 6 — Cành Cụ Trần Đức Vượng",
+        gioi_tinh: "Nữ",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Lãng Nam, Ninh Cường, Trực Ninh, Nam Định",
+        danh_hieu: "Đời thứ 22 — Chi Họ Trần Lãng Nam (Nhánh ông Vượng)",
+        so_vang: false,
+        tieu_su: "Con gái thứ 6 của Cụ Trần Đức Vượng và Cụ Bà Phạm Thị Nguyệt Em — Chi Họ Trần Lãng Nam.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_22_Xe_V",
+        parent_id: "LN_21_Vuong",
+        doi_thu: 22,
+        thu_tu: 7,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Vượng",
+        truc_chinh: false,
+        ho_ten: "Trần Thị Xê",
+        ten_hieu: "Thứ 7 — Cành Cụ Trần Đức Vượng",
+        gioi_tinh: "Nữ",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Lãng Nam, Ninh Cường, Trực Ninh, Nam Định",
+        danh_hieu: "Đời thứ 22 — Chi Họ Trần Lãng Nam (Nhánh ông Vượng)",
+        so_vang: false,
+        tieu_su: "Con gái thứ 7 của Cụ Trần Đức Vượng và Cụ Bà Phạm Thị Nguyệt Em — Chi Họ Trần Lãng Nam.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_22_Dao_V",
+        parent_id: "LN_21_Vuong",
+        doi_thu: 22,
+        thu_tu: 8,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Vượng",
+        truc_chinh: false,
+        ho_ten: "Trần Thị Đào",
+        ten_hieu: "Thứ 8 — Cành Cụ Trần Đức Vượng",
+        gioi_tinh: "Nữ",
+        ngay_sinh: "",
+        con_song: true,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Quê hương Lãng Nam, Ninh Cường, Trực Ninh, Nam Định",
+        danh_hieu: "Đời thứ 22 — Chi Họ Trần Lãng Nam (Nhánh ông Vượng)",
+        so_vang: false,
+        tieu_su: "Con gái thứ 8 của Cụ Trần Đức Vượng và Cụ Bà Phạm Thị Nguyệt Em — Chi Họ Trần Lãng Nam.",
+        cong_duc: ""
+    },
+    {
+        id: "LN_22_Man_V",
+        parent_id: "LN_21_Vuong",
+        doi_thu: 22,
+        thu_tu: 9,
+        chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Vượng",
+        truc_chinh: false,
+        ho_ten: "Trần Thị Mận",
+        ten_hieu: "Thứ 9 (Em út) — Cành Cụ Trần Đức Vượng",
+        gioi_tinh: "Nữ",
+        ngay_sinh: "",
+        con_song: false,
+        ngay_mat_am: "",
+        ngay_mat_duong: "",
+        vo_chong: "",
+        mo_phan: "Nghĩa trang quê hương Lãng Nam, Ninh Cường, Nam Định",
+        danh_hieu: "Đời thứ 22 — Chi Họ Trần Lãng Nam (Nhánh ông Vượng)",
+        so_vang: false,
+        tieu_su: "Con gái út (thứ 9) của Cụ Trần Đức Vượng và Cụ Bà Phạm Thị Nguyệt Em — Chi Họ Trần Lãng Nam (Đã mất, ngày kỵ nhật đang cập nhật).",
         cong_duc: ""
     },
 
@@ -1623,7 +1771,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 23",
         so_vang: false,
         tieu_su: "Con trai ông Trần Văn Cung.",
@@ -1644,7 +1792,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 23",
         so_vang: false,
         tieu_su: "Con trai ông Trần Văn Khiêm.",
@@ -1665,7 +1813,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 23",
         so_vang: false,
         tieu_su: "Con trai ông Trần Văn Nhuận.",
@@ -1686,7 +1834,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 23",
         so_vang: false,
         tieu_su: "Con trai ông Trần Văn Nhuận.",
@@ -1707,7 +1855,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 23",
         so_vang: false,
         tieu_su: "Con trai ông Trần Văn Nhuận.",
@@ -1728,7 +1876,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 23",
         so_vang: false,
         tieu_su: "Con trai ông Trần Văn Nhuận.",
@@ -1749,7 +1897,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 23",
         so_vang: false,
         tieu_su: "Con trai ông Trần Văn Nhuận.",
@@ -1770,7 +1918,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 23",
         so_vang: false,
         tieu_su: "Con trai ông Trần Văn Nhuận.",
@@ -1792,10 +1940,10 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 23 — Cành ông Trần Văn Khiên",
         so_vang: false,
-        tieu_su: "Con trai cả của ông Trần Văn Khiên (Chi Họ Trần Làng Nam). Sinh hạ 4 người con Đời 24 gồm: Trần Thị Ngát, Trần Thị Nga, Trần Văn Dương và Trần Văn Dưỡng.",
+        tieu_su: "Con trai cả của ông Trần Văn Khiên (Chi Họ Trần Lãng Nam). Sinh hạ 4 người con Đời 24 gồm: Trần Thị Ngát, Trần Thị Nga, Trần Văn Dương và Trần Văn Dưỡng.",
         cong_duc: ""
     },
     {
@@ -1813,10 +1961,10 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 23 — Cành ông Trần Văn Khiên",
         so_vang: false,
-        tieu_su: "Con gái thứ hai của ông Trần Văn Khiên (Chi Họ Trần Làng Nam).",
+        tieu_su: "Con gái thứ hai của ông Trần Văn Khiên (Chi Họ Trần Lãng Nam).",
         cong_duc: ""
     },
     {
@@ -1834,10 +1982,10 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Nghĩa trang quê nhà Làng Nam, Ninh Cường, Nam Định",
+        mo_phan: "Nghĩa trang quê nhà Lãng Nam, Ninh Cường, Nam Định",
         danh_hieu: "Hậu duệ Đời 23 — Cành ông Trần Văn Khiên",
         so_vang: false,
-        tieu_su: "Con trai thứ ba của ông Trần Văn Khiên (Chi Họ Trần Làng Nam). Sinh hạ 2 người con gái Đời 24 là Trần Thị Hoa và Trần Thị Phượng.",
+        tieu_su: "Con trai thứ ba của ông Trần Văn Khiên (Chi Họ Trần Lãng Nam). Sinh hạ 2 người con gái Đời 24 là Trần Thị Hoa và Trần Thị Phượng.",
         cong_duc: ""
     },
     {
@@ -1855,10 +2003,10 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 23 — Cành ông Trần Văn Khiên",
         so_vang: false,
-        tieu_su: "Con gái thứ tư của ông Trần Văn Khiên (Chi Họ Trần Làng Nam).",
+        tieu_su: "Con gái thứ tư của ông Trần Văn Khiên (Chi Họ Trần Lãng Nam).",
         cong_duc: ""
     },
     {
@@ -1876,10 +2024,10 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 23 — Cành ông Trần Văn Khiên",
         so_vang: false,
-        tieu_su: "Con trai thứ năm của ông Trần Văn Khiên (Chi Họ Trần Làng Nam). Sinh hạ 2 người con trai Đời 24 là Trần Văn Chuẩn và Trần Văn Chỉnh.",
+        tieu_su: "Con trai thứ năm của ông Trần Văn Khiên (Chi Họ Trần Lãng Nam). Sinh hạ 2 người con trai Đời 24 là Trần Văn Chuẩn và Trần Văn Chỉnh.",
         cong_duc: ""
     },
     {
@@ -1897,10 +2045,10 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 23 — Cành ông Trần Văn Khiên",
         so_vang: false,
-        tieu_su: "Con trai thứ sáu của ông Trần Văn Khiên (Chi Họ Trần Làng Nam). Sinh hạ 3 người con Đời 24 gồm: Trần Thị Thim, Trần Văn Công và Trần Văn Trình.",
+        tieu_su: "Con trai thứ sáu của ông Trần Văn Khiên (Chi Họ Trần Lãng Nam). Sinh hạ 3 người con Đời 24 gồm: Trần Thị Thim, Trần Văn Công và Trần Văn Trình.",
         cong_duc: ""
     },
     {
@@ -1918,10 +2066,10 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 23 — Cành ông Trần Văn Khiên",
         so_vang: false,
-        tieu_su: "Con trai thứ bảy của ông Trần Văn Khiên (Chi Họ Trần Làng Nam). Sinh hạ 3 người con Đời 24 gồm: Trần Văn Phóng, Trần Thị Lan và Trần Thị Vy.",
+        tieu_su: "Con trai thứ bảy của ông Trần Văn Khiên (Chi Họ Trần Lãng Nam). Sinh hạ 3 người con Đời 24 gồm: Trần Văn Phóng, Trần Thị Lan và Trần Thị Vy.",
         cong_duc: ""
     },
     {
@@ -1939,10 +2087,10 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 23 — Cành ông Trần Văn Khiên",
         so_vang: false,
-        tieu_su: "Con trai út của ông Trần Văn Khiên (Chi Họ Trần Làng Nam). Sinh hạ 2 người con trai Đời 24 là Trần Văn Chính và Trần Văn Nghĩa.",
+        tieu_su: "Con trai út của ông Trần Văn Khiên (Chi Họ Trần Lãng Nam). Sinh hạ 2 người con trai Đời 24 là Trần Văn Chính và Trần Văn Nghĩa.",
         cong_duc: ""
     },
     {
@@ -1960,7 +2108,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 23",
         so_vang: false,
         tieu_su: "Con trai ông Trần Văn Hùng.",
@@ -1981,7 +2129,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 23",
         so_vang: false,
         tieu_su: "Con trai ông Trần Văn Hùng.",
@@ -2002,7 +2150,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 23",
         so_vang: false,
         tieu_su: "Con trai ông Trần Văn Hùng.",
@@ -2023,7 +2171,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "Bà Vũ Thị Thúy (Sinh năm 1987, Bảo Lộc, Lâm Đồng)",
-        mo_phan: "Quê quán Làng Nam, Ninh Cường, Nam Định",
+        mo_phan: "Quê quán Lãng Nam, Ninh Cường, Nam Định",
         danh_hieu: "Hậu duệ Đời 23 — Trưởng nam ông Trần Văn Hưng",
         so_vang: true,
         tieu_su: "Con trai trưởng của ông Trần Văn Hưng và bà Nguyễn Thị Hạt, sinh ngày 10/05/1979. Cùng phu nhân Vũ Thị Thúy xây dựng gia đình hạnh phúc, sinh hạ 2 con là Trần Anh Đức và Trần Ngọc Trang.",
@@ -2044,10 +2192,10 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "Bà Tô Thị Mến (Sinh ngày 03/03/1983, Tam Hưng, Thanh Oai, Hà Nội)",
-        mo_phan: "Hà Nội • Quê gốc: Chi Họ Trần Làng Nam, Ninh Cường, Trực Ninh, Nam Định",
+        mo_phan: "Hà Nội • Quê gốc: Chi Họ Trần Lãng Nam, Ninh Cường, Trực Ninh, Nam Định",
         danh_hieu: "Khởi Xướng & Số Hóa Gia Phả Họ Trần Việt Nam — Hậu Duệ Đời 23 (ĐT/Zalo: 0977.181.611)",
         so_vang: true,
-        tieu_su: "Con trai thứ hai của ông Trần Văn Hưng và bà Nguyễn Thị Hạt, sinh ngày 05/10/1981. Là người tâm huyết khởi xướng, khảo cứu phả điệp và xây dựng trọn bộ Website Gia Phả Số đa nền tảng (Offline-first / PWA) cho GIA PHẢ HỌ TRẦN VIỆT NAM và Chi Họ Trần Làng Nam. Phu nhân là bà Tô Thị Mến (sinh 03/03/1983, quê hương Nhân Lý, Tam Hưng, Thanh Oai, Hà Nội), vợ chồng hòa thuận, sinh hạ 3 người con gái chăm ngoan hiếu học: Trần Ngọc Anh, Trần Thúy Vân và Trần Kim Khánh.",
+        tieu_su: "Con trai thứ hai của ông Trần Văn Hưng và bà Nguyễn Thị Hạt, sinh ngày 05/10/1981. Là người tâm huyết khởi xướng, khảo cứu phả điệp và xây dựng trọn bộ Website Gia Phả Số đa nền tảng (Offline-first / PWA) cho GIA PHẢ HỌ TRẦN VIỆT NAM và Chi Họ Trần Lãng Nam. Phu nhân là bà Tô Thị Mến (sinh 03/03/1983, quê hương Nhân Lý, Tam Hưng, Thanh Oai, Hà Nội), vợ chồng hòa thuận, sinh hạ 3 người con gái chăm ngoan hiếu học: Trần Ngọc Anh, Trần Thúy Vân và Trần Kim Khánh.",
         cong_duc: "Khởi xướng & Số hóa trọn bộ Gia Phả Họ Trần Việt Nam chạy 100% ngoại tuyến lưu truyền vạn thế."
     },
     {
@@ -2065,7 +2213,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "Bà Mai Thanh Nga (Sinh năm 1983, Phú Lãm, Hà Đông, Hà Nội)",
-        mo_phan: "Hà Nội • Quê gốc: Làng Nam, Ninh Cường, Nam Định",
+        mo_phan: "Hà Nội • Quê gốc: Lãng Nam, Ninh Cường, Nam Định",
         danh_hieu: "Hậu duệ Đời 23",
         so_vang: true,
         tieu_su: "Con trai thứ ba của ông Trần Văn Hưng và bà Nguyễn Thị Hạt, sinh ngày 12/01/1983. Kết duyên cùng bà Mai Thanh Nga, sinh hạ 2 con trai là Trần Quang Minh và Trần Phúc Nguyên.",
@@ -2107,7 +2255,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 23",
         so_vang: false,
         tieu_su: "Con trai ông Trần Văn Cát và bà Phạm Thị Biên.",
@@ -2128,7 +2276,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 23",
         so_vang: false,
         tieu_su: "Con gái ông Trần Văn Cát và bà Phạm Thị Biên.",
@@ -2151,7 +2299,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê gốc Làng Nam, Ninh Cường, Nam Định",
+        mo_phan: "Quê gốc Lãng Nam, Ninh Cường, Nam Định",
         danh_hieu: "Hậu duệ Đời 24",
         so_vang: false,
         tieu_su: "Con trai ông Trần Văn Thoan và bà Vũ Thị Thúy.",
@@ -2172,7 +2320,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê gốc Làng Nam, Ninh Cường, Nam Định",
+        mo_phan: "Quê gốc Lãng Nam, Ninh Cường, Nam Định",
         danh_hieu: "Hậu duệ Đời 24",
         so_vang: false,
         tieu_su: "Con gái ông Trần Văn Thoan và bà Vũ Thị Thúy.",
@@ -2284,7 +2432,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         cong_duc: ""
     },
 
-    /* =================== ĐỜI 24 & ĐỜI 25: HẬU DUỆ CÀNH ÔNG TRẦN VĂN KHIÊN (CHI HỌ TRẦN LÀNG NAM) =================== */
+    /* =================== ĐỜI 24 & ĐỜI 25: HẬU DUỆ CÀNH ÔNG TRẦN VĂN KHIÊN (CHI HỌ TRẦN LÃNG NAM) =================== */
     // --- 4 con Đời 24 của ông Trần Văn Đại (LN_23_Dai) ---
     {
         id: "LN_24_Ngat_Dai",
@@ -2301,10 +2449,10 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 24 — Cành ông Trần Văn Khiên",
         so_vang: false,
-        tieu_su: "Con gái đầu của ông Trần Văn Đại, cháu nội ông Trần Văn Khiên (Chi Họ Trần Làng Nam).",
+        tieu_su: "Con gái đầu của ông Trần Văn Đại, cháu nội ông Trần Văn Khiên (Chi Họ Trần Lãng Nam).",
         cong_duc: ""
     },
     {
@@ -2322,10 +2470,10 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 24 — Cành ông Trần Văn Khiên",
         so_vang: false,
-        tieu_su: "Con gái thứ hai của ông Trần Văn Đại, cháu nội ông Trần Văn Khiên (Chi Họ Trần Làng Nam).",
+        tieu_su: "Con gái thứ hai của ông Trần Văn Đại, cháu nội ông Trần Văn Khiên (Chi Họ Trần Lãng Nam).",
         cong_duc: ""
     },
     {
@@ -2343,7 +2491,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 24 — Cành ông Trần Văn Khiên",
         so_vang: false,
         tieu_su: "Con trai của ông Trần Văn Đại, cháu nội ông Trần Văn Khiên. Sinh hạ 2 người con Đời 25 là Trần Thị Ánh Nguyệt và Trần Đức Duy.",
@@ -2364,10 +2512,10 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 24 — Cành ông Trần Văn Khiên",
         so_vang: false,
-        tieu_su: "Con trai út của ông Trần Văn Đại, cháu nội ông Trần Văn Khiên (Chi Họ Trần Làng Nam).",
+        tieu_su: "Con trai út của ông Trần Văn Đại, cháu nội ông Trần Văn Khiên (Chi Họ Trần Lãng Nam).",
         cong_duc: ""
     },
 
@@ -2387,10 +2535,10 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 24 — Cành ông Trần Văn Khiên",
         so_vang: false,
-        tieu_su: "Con gái đầu của ông Trần Văn Thưởng, cháu nội ông Trần Văn Khiên (Chi Họ Trần Làng Nam).",
+        tieu_su: "Con gái đầu của ông Trần Văn Thưởng, cháu nội ông Trần Văn Khiên (Chi Họ Trần Lãng Nam).",
         cong_duc: ""
     },
     {
@@ -2408,10 +2556,10 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 24 — Cành ông Trần Văn Khiên",
         so_vang: false,
-        tieu_su: "Con gái thứ hai của ông Trần Văn Thưởng, cháu nội ông Trần Văn Khiên (Chi Họ Trần Làng Nam).",
+        tieu_su: "Con gái thứ hai của ông Trần Văn Thưởng, cháu nội ông Trần Văn Khiên (Chi Họ Trần Lãng Nam).",
         cong_duc: ""
     },
 
@@ -2431,7 +2579,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 24 — Cành ông Trần Văn Khiên",
         so_vang: false,
         tieu_su: "Con trai cả của ông Trần Văn Mạnh, cháu nội ông Trần Văn Khiên. Sinh hạ 3 người con Đời 25 gồm: Trần Thu Giang, Trần Phương Thảo và Trần Tiến Đạt.",
@@ -2452,7 +2600,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 24 — Cành ông Trần Văn Khiên",
         so_vang: false,
         tieu_su: "Con trai thứ hai của ông Trần Văn Mạnh, cháu nội ông Trần Văn Khiên. Sinh hạ 2 người con Đời 25 là Trần Quang Hiếu và Trần Minh Anh.",
@@ -2475,10 +2623,10 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 24 — Cành ông Trần Văn Khiên",
         so_vang: false,
-        tieu_su: "Con gái đầu của ông Trần Văn Tuấn, cháu nội ông Trần Văn Khiên (Chi Họ Trần Làng Nam).",
+        tieu_su: "Con gái đầu của ông Trần Văn Tuấn, cháu nội ông Trần Văn Khiên (Chi Họ Trần Lãng Nam).",
         cong_duc: ""
     },
     {
@@ -2496,7 +2644,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 24 — Cành ông Trần Văn Khiên",
         so_vang: false,
         tieu_su: "Con trai của ông Trần Văn Tuấn, cháu nội ông Trần Văn Khiên. Sinh hạ 2 người con Đời 25 là Trần Gia Bảo và Trần Huyền My.",
@@ -2517,10 +2665,10 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 24 — Cành ông Trần Văn Khiên",
         so_vang: false,
-        tieu_su: "Con trai út của ông Trần Văn Tuấn, cháu nội ông Trần Văn Khiên (Chi Họ Trần Làng Nam).",
+        tieu_su: "Con trai út của ông Trần Văn Tuấn, cháu nội ông Trần Văn Khiên (Chi Họ Trần Lãng Nam).",
         cong_duc: ""
     },
 
@@ -2540,10 +2688,10 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 24 — Cành ông Trần Văn Khiên",
         so_vang: false,
-        tieu_su: "Con trai đầu của ông Trần Văn Văn, cháu nội ông Trần Văn Khiên (Chi Họ Trần Làng Nam).",
+        tieu_su: "Con trai đầu của ông Trần Văn Văn, cháu nội ông Trần Văn Khiên (Chi Họ Trần Lãng Nam).",
         cong_duc: ""
     },
     {
@@ -2561,10 +2709,10 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 24 — Cành ông Trần Văn Khiên",
         so_vang: false,
-        tieu_su: "Con gái thứ hai của ông Trần Văn Văn, cháu nội ông Trần Văn Khiên (Chi Họ Trần Làng Nam).",
+        tieu_su: "Con gái thứ hai của ông Trần Văn Văn, cháu nội ông Trần Văn Khiên (Chi Họ Trần Lãng Nam).",
         cong_duc: ""
     },
     {
@@ -2582,10 +2730,10 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 24 — Cành ông Trần Văn Khiên",
         so_vang: false,
-        tieu_su: "Con gái út của ông Trần Văn Văn, cháu nội ông Trần Văn Khiên (Chi Họ Trần Làng Nam).",
+        tieu_su: "Con gái út của ông Trần Văn Văn, cháu nội ông Trần Văn Khiên (Chi Họ Trần Lãng Nam).",
         cong_duc: ""
     },
 
@@ -2605,7 +2753,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 24 — Cành ông Trần Văn Khiên",
         so_vang: false,
         tieu_su: "Con trai cả của ông Trần Văn Minh, cháu nội ông Trần Văn Khiên. Sinh hạ 2 người con Đời 25 là Trần Phương Quỳnh và Trần Quốc Cường.",
@@ -2626,10 +2774,10 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 24 — Cành ông Trần Văn Khiên",
         so_vang: false,
-        tieu_su: "Con trai thứ hai của ông Trần Văn Minh, cháu nội ông Trần Văn Khiên (Chi Họ Trần Làng Nam).",
+        tieu_su: "Con trai thứ hai của ông Trần Văn Minh, cháu nội ông Trần Văn Khiên (Chi Họ Trần Lãng Nam).",
         cong_duc: ""
     },
 
@@ -2650,7 +2798,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 25 — Cành ông Trần Văn Khiên",
         so_vang: false,
         tieu_su: "Con gái đầu của anh Trần Văn Dương, cháu nội ông Trần Văn Đại, chắt nội ông Trần Văn Khiên.",
@@ -2671,7 +2819,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 25 — Cành ông Trần Văn Khiên",
         so_vang: false,
         tieu_su: "Con trai của anh Trần Văn Dương, cháu nội ông Trần Văn Đại, chắt nội ông Trần Văn Khiên.",
@@ -2694,7 +2842,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 25 — Cành ông Trần Văn Khiên",
         so_vang: false,
         tieu_su: "Con gái đầu của anh Trần Văn Chuẩn, cháu nội ông Trần Văn Mạnh, chắt nội ông Trần Văn Khiên.",
@@ -2715,7 +2863,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 25 — Cành ông Trần Văn Khiên",
         so_vang: false,
         tieu_su: "Con gái thứ hai của anh Trần Văn Chuẩn, cháu nội ông Trần Văn Mạnh, chắt nội ông Trần Văn Khiên.",
@@ -2736,7 +2884,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 25 — Cành ông Trần Văn Khiên",
         so_vang: false,
         tieu_su: "Con trai út của anh Trần Văn Chuẩn, cháu nội ông Trần Văn Mạnh, chắt nội ông Trần Văn Khiên.",
@@ -2759,7 +2907,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 25 — Cành ông Trần Văn Khiên",
         so_vang: false,
         tieu_su: "Con trai đầu của anh Trần Văn Chỉnh, cháu nội ông Trần Văn Mạnh, chắt nội ông Trần Văn Khiên.",
@@ -2780,7 +2928,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 25 — Cành ông Trần Văn Khiên",
         so_vang: false,
         tieu_su: "Con thứ hai của anh Trần Văn Chỉnh, cháu nội ông Trần Văn Mạnh, chắt nội ông Trần Văn Khiên.",
@@ -2803,7 +2951,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 25 — Cành ông Trần Văn Khiên",
         so_vang: false,
         tieu_su: "Con trai đầu của anh Trần Văn Công, cháu nội ông Trần Văn Tuấn, chắt nội ông Trần Văn Khiên.",
@@ -2824,7 +2972,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 25 — Cành ông Trần Văn Khiên",
         so_vang: false,
         tieu_su: "Con gái thứ hai của anh Trần Văn Công, cháu nội ông Trần Văn Tuấn, chắt nội ông Trần Văn Khiên.",
@@ -2847,7 +2995,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 25 — Cành ông Trần Văn Khiên",
         so_vang: false,
         tieu_su: "Con gái đầu của anh Trần Văn Chính, cháu nội ông Trần Văn Minh, chắt nội ông Trần Văn Khiên.",
@@ -2868,7 +3016,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_am: "",
         ngay_mat_duong: "",
         vo_chong: "",
-        mo_phan: "Quê hương Làng Nam",
+        mo_phan: "Quê hương Lãng Nam",
         danh_hieu: "Hậu duệ Đời 25 — Cành ông Trần Văn Khiên",
         so_vang: false,
         tieu_su: "Con trai thứ hai của anh Trần Văn Chính, cháu nội ông Trần Văn Minh, chắt nội ông Trần Văn Khiên.",
@@ -2970,6 +3118,17 @@ class HoTranIDBStorage {
             const req = tx.objectStore("guestbook").add(entry);
             req.onsuccess = () => resolve(req.result);
             req.onerror = () => reject(req.error);
+        });
+    }
+
+    async putGuestbookEntry(entry) {
+        const db = await this.open();
+        if (!db || !entry) return false;
+        return new Promise((resolve) => {
+            const tx = db.transaction("guestbook", "readwrite");
+            const req = tx.objectStore("guestbook").put(entry);
+            req.onsuccess = () => resolve(true);
+            req.onerror = () => resolve(false);
         });
     }
 
@@ -3095,29 +3254,47 @@ class FamilyDataManager {
         const storedMembers = await window.IDBStorage.getAllMembers();
         const fileVersion = window.GIA_PHA_CONFIG.data_version;
 
+        const oldLegacyTitle = "L\u00E0ng Nam";
+        const oldLegacyUpper = "L\u00C0NG NAM";
+        const oldLegacyLower = "l\u00E0ng Nam";
+        const fixLangNamText = (val) => {
+            if (typeof val !== "string" || !val) return val;
+            return val
+                .split(oldLegacyUpper).join("LÃNG NAM")
+                .split(oldLegacyTitle).join("Lãng Nam")
+                .split(oldLegacyLower).join("lãng Nam");
+        };
+
+        const fixMemberSpelling = (m) => {
+            if (!m || typeof m !== "object") return m;
+            ["chi_nhanh", "ho_ten", "ten_hieu", "mo_phan", "danh_hieu", "tieu_su", "cong_duc", "vo_chong"].forEach(k => {
+                if (typeof m[k] === "string") m[k] = fixLangNamText(m[k]);
+            });
+            return m;
+        };
+
         const resetToCleanDefault = async (preserveCustomFrom = null) => {
             try { localStorage.removeItem(this.SYNC_STORAGE_KEY); } catch (e) {}
             const baseList = JSON.parse(JSON.stringify(window.DEFAULT_MEMBERS_HO_TRAN));
             const baseIds = new Set(baseList.map(m => m.id));
 
-            // Giữ lại các thành viên thêm mới & các thông tin chi nhánh do người dùng cập nhật trước đó (không làm mất dữ liệu các Chi!)
+            // Giữ lại các thành viên thêm mới & các thông tin chi nhánh do người dùng cập nhật trước đó (chuẩn hóa chính tả Lãng Nam)
             if (Array.isArray(preserveCustomFrom)) {
                 const baseMap = new Map(baseList.map(m => [m.id, m]));
                 preserveCustomFrom.forEach(m => {
                     if (!m || !m.id || !m.ho_ten || String(m.ho_ten).includes("Chưa rõ tên")) return;
                     if (!baseIds.has(m.id)) {
                         if (Number(m.doi_thu) > 1 && m.parent_id) {
-                            baseList.push(m);
+                            baseList.push(fixMemberSpelling({ ...m }));
                             baseIds.add(m.id);
                         }
                     } else {
-                        // Bảo toàn các trường thông tin bổ sung ở Chi Họ Trần Làng Nam / các Chi địa phương nếu người dùng từng sửa tay
                         const target = baseMap.get(m.id);
                         const branchStr = String(target?.chi_nhanh || "");
-                        if (target && (branchStr.includes("Làng Nam") || branchStr.includes("Chí Hòa"))) {
+                        if (target && (branchStr.includes("Lãng Nam") || branchStr.includes(oldLegacyTitle) || branchStr.includes("Chí Hòa"))) {
                             ["ngay_sinh", "ngay_mat_am", "ngay_mat_duong", "vo_chong", "mo_phan", "tieu_su", "cong_duc"].forEach(field => {
                                 if (m[field] && !target[field]) {
-                                    target[field] = m[field];
+                                    target[field] = fixLangNamText(m[field]);
                                 }
                             });
                         }
@@ -3165,15 +3342,29 @@ class FamilyDataManager {
             }
         });
 
-        // Khởi tạo lưu bút mẫu trang trọng nếu sổ lưu bút đang trống
+        // Khởi tạo lưu bút mẫu trang trọng nếu sổ lưu bút đang trống (hoặc tự chuẩn hóa chính tả Lãng Nam cho lưu bút cũ)
         const gb = await window.IDBStorage.getAllGuestbook();
         if (!gb || gb.length === 0) {
             await window.IDBStorage.addGuestbookEntry({
-                ten_nguoi_gui: "Trần Văn Thuần (Đời 23 — Chi Họ Trần Làng Nam)",
-                chi_nhanh: "Chi Họ Trần Làng Nam • ĐT/Zalo: 0977.181.611",
-                loi_chuc: "Con cháu đời thứ 23 thành kính dâng nén tâm hương bái vọng Đức Thủy Tổ Trần Kinh, Đức Thánh Trần Hưng Đạo Đại Vương cùng liệt vị Tiên Tổ Họ Trần Việt Nam và Chi Họ Trần Làng Nam. Nguyện cầu Tổ đức trường tồn, vạn đại anh linh phù hộ toàn tộc đoàn kết, hưng thịnh muôn đời!",
+                ten_nguoi_gui: "Trần Văn Thuần (Đời 23 — Chi Họ Trần Lãng Nam)",
+                chi_nhanh: "Chi Họ Trần Lãng Nam • ĐT/Zalo: 0977.181.611",
+                loi_chuc: "Con cháu đời thứ 23 thành kính dâng nén tâm hương bái vọng Đức Thủy Tổ Trần Kinh, Đức Thánh Trần Hưng Đạo Đại Vương cùng liệt vị Tiên Tổ Họ Trần Việt Nam và Chi Họ Trần Lãng Nam. Nguyện cầu Tổ đức trường tồn, vạn đại anh linh phù hộ toàn tộc đoàn kết, hưng thịnh muôn đời!",
                 thoi_gian: new Date().toISOString()
             });
+        } else if (typeof window.IDBStorage.putGuestbookEntry === "function") {
+            for (const item of gb) {
+                const updatedName = fixLangNamText(item.ten_nguoi_gui);
+                const updatedBranch = fixLangNamText(item.chi_nhanh);
+                const updatedWish = fixLangNamText(item.loi_chuc);
+                if (updatedName !== item.ten_nguoi_gui || updatedBranch !== item.chi_nhanh || updatedWish !== item.loi_chuc) {
+                    await window.IDBStorage.putGuestbookEntry({
+                        ...item,
+                        ten_nguoi_gui: updatedName,
+                        chi_nhanh: updatedBranch,
+                        loi_chuc: updatedWish
+                    });
+                }
+            }
         }
 
         this.sortMembers();
@@ -3207,11 +3398,13 @@ class FamilyDataManager {
     isMemberInBranch(member, branch) {
         if (!branch || branch === "Tất cả") return true;
         const cn = String(member.chi_nhanh || "");
-        if (branch === "Trục Chính Thống") {
-            return cn === "Trục Chính Thống" || (member.truc_chinh && member.doi_thu <= 12 && !cn.includes("Làng Nam"));
+        const bNorm = String(branch || "");
+        const legacyLN = "L\u00E0ng Nam";
+        if (bNorm === "Trục Chính Thống") {
+            return cn === "Trục Chính Thống" || (member.truc_chinh && member.doi_thu <= 12 && !cn.includes("Lãng Nam") && !cn.includes(legacyLN));
         }
-        if (branch === "Chi Họ Trần Làng Nam") {
-            return cn.includes("Làng Nam") || cn.includes("Chí Hòa");
+        if (bNorm === "Chi Họ Trần Lãng Nam" || bNorm === ("Chi Họ Trần " + legacyLN) || bNorm === "chi-lang-nam") {
+            return cn.includes("Lãng Nam") || cn.includes(legacyLN) || cn.includes("Chí Hòa");
         }
         if (branch === "Chi Cụ Chí Hòa") {
             return cn.includes("Chí Hòa");
@@ -3420,14 +3613,14 @@ class FamilyDataManager {
                     gioi_tinh: raw.gioi_tinh === "Nữ" ? "Nữ" : "Nam",
                     doi_thu: safeGen,
                     thu_tu: Number(raw.thu_tu) || 1,
-                    chi_nhanh: String(raw.chi_nhanh || "Chi Họ Trần Làng Nam"),
+                    chi_nhanh: String(raw.chi_nhanh || "Chi Họ Trần Lãng Nam"),
                     truc_chinh: Boolean(raw.truc_chinh),
                     con_song: raw.con_song !== false,
                     ngay_sinh: String(raw.ngay_sinh || ""),
                     ngay_mat_am: String(raw.ngay_mat_am || ""),
                     ngay_mat_duong: String(raw.ngay_mat_duong || ""),
                     vo_chong: String(raw.vo_chong || ""),
-                    mo_phan: String(raw.mo_phan || "Quê hương Làng Nam"),
+                    mo_phan: String(raw.mo_phan || "Quê hương Lãng Nam"),
                     danh_hieu: String(raw.danh_hieu || `Hậu duệ Đời ${safeGen}`),
                     so_vang: Boolean(raw.so_vang),
                     tieu_su: String(raw.tieu_su || ""),

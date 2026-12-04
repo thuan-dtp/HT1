@@ -94,7 +94,21 @@ class HoTranAuthManager {
             accounts = merged;
             await this.saveAllAccounts(accounts);
         } else {
-            // Đảm bảo tài khoản Tổng Quản Trị luôn giữ đủ tên hiển thị & alias chuẩn
+            // Đảm bảo tài khoản Tổng Quản Trị luôn giữ đủ tên hiển thị & alias chuẩn, đồng thời chuẩn hóa chính tả Lãng Nam cho các tài khoản Chi cũ
+            const oldLegacyLower = "L\u00E0ng Nam";
+            const oldLegacyUpper = "L\u00C0NG NAM";
+            let changedAcc = false;
+            accounts.forEach(a => {
+                if (!a) return;
+                if (typeof a.scope_branch === "string" && (a.scope_branch.includes(oldLegacyLower) || a.scope_branch.includes(oldLegacyUpper))) {
+                    a.scope_branch = a.scope_branch.split(oldLegacyLower).join("Lãng Nam").split(oldLegacyUpper).join("LÃNG NAM");
+                    changedAcc = true;
+                }
+                if (typeof a.role_title === "string" && (a.role_title.includes(oldLegacyLower) || a.role_title.includes(oldLegacyUpper))) {
+                    a.role_title = a.role_title.split(oldLegacyLower).join("Lãng Nam").split(oldLegacyUpper).join("LÃNG NAM");
+                    changedAcc = true;
+                }
+            });
             const adminAcc = accounts.find(a => a.id === "admin_tong_quan");
             if (adminAcc) {
                 adminAcc.holder = "Trần Văn Thuần (Tổng Quản Trị)";
@@ -103,6 +117,9 @@ class HoTranAuthManager {
                 adminAcc.aliases = ["0977181611", "tranvanthuan"];
                 adminAcc.scope_branch = "Tất cả";
                 adminAcc.status = "active";
+                changedAcc = true;
+            }
+            if (changedAcc) {
                 await this.saveAllAccounts(accounts);
             }
         }

@@ -228,7 +228,7 @@ class ClassicTree {
                 if (d.data.truc_chinh) return "★ Trục Chính";
                 const b = String(d.data.chi_nhanh || "");
                 if (b.includes(" - ")) return b.split(" - ").pop();
-                if (b.includes("Làng Nam")) return "Chi Làng Nam";
+                if (b.includes("Lãng Nam") || b.includes("L\u00E0ng Nam")) return "Chi Lãng Nam";
                 if (b.startsWith("Chi 1")) return "Chi 1 Đông A";
                 if (b.startsWith("Chi 2")) return "Chi 2 Đông A";
                 return b.length > 16 ? b.slice(0, 15) + "…" : b;

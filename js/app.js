@@ -157,7 +157,7 @@ window.currentTab = "tree";
                                     📍 Chỉ đường bản đồ
                                 </a>
                                 <a href="${cfg.tu_duong_chi_url}" target="_blank" rel="noopener noreferrer" class="btn-gps">
-                                    🏛️ GPS Từ Đường Chi Làng Nam
+                                    🏛️ GPS Từ Đường Chi Lãng Nam
                                 </a>
                             </div>
                         </div>
@@ -243,7 +243,7 @@ window.currentTab = "tree";
         document.getElementById("contrib-member-id").value = m ? m.id : "";
         document.getElementById("contrib-member-info").textContent = m
             ? `${m.ho_ten} — Đời thứ ${m.doi_thu} (${m.chi_nhanh})`
-            : "Bổ sung sử liệu chung cho Gia Phả Họ Trần Việt Nam & Chi Họ Trần Làng Nam";
+            : "Bổ sung sử liệu chung cho Gia Phả Họ Trần Việt Nam & Chi Họ Trần Lãng Nam";
         modal.classList.add("active");
     };
 
@@ -458,7 +458,7 @@ window.currentTab = "tree";
             window.playTempleBell();
             await window.IDBStorage.addGuestbookEntry({
                 ten_nguoi_gui: name,
-                chi_nhanh: branch || "Chi Họ Trần Làng Nam",
+                chi_nhanh: branch || "Chi Họ Trần Lãng Nam",
                 loi_chuc: prayer,
                 thoi_gian: new Date().toISOString()
             });

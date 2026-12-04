@@ -66,12 +66,12 @@ class GoldenSearchTab {
         const list = window.familyDataManager.getAnniversaries();
         const year = new Date().getFullYear();
 
-        // Bổ sung các ngày Kỵ Nhật phối ngẫu truyền thống của Chi Họ Trần Làng Nam (như Cụ Bà Quyền Tự 22/01 ÂL, Bà Cả Trần Quý Lương 12/04 ÂL, Bà Hai Trần Thị Yêm 16/02 ÂL, Cụ Bà Phạm Thị Nguyệt Em 18/03 ÂL)
+        // Bổ sung các ngày Kỵ Nhật phối ngẫu truyền thống của Chi Họ Trần Lãng Nam (như Cụ Bà Quyền Tự 22/01 ÂL, Bà Cả Trần Quý Lương 12/04 ÂL, Bà Hai Trần Thị Yêm 16/02 ÂL, Cụ Bà Phạm Thị Nguyệt Em 18/03 ÂL)
         const extraSpouseAnniversaries = [
-            { title: "Cụ Bà Quyền Tự (Phu nhân Cụ Ông Quyền Tự)", doi_thu: 19, chi_nhanh: "Chi Họ Trần Làng Nam", lunarDay: 22, lunarMonth: 1, lunarDateStr: "22/01 ÂL", mo_phan: "Nghĩa trang xứ Đồng Làng Nam, Ninh Cường", memberId: "LN_19_QuyenTu" },
-            { title: "Cụ Bà Hai Trần Thị Yêm (Phối ngẫu Cụ Chí Hòa)", doi_thu: 20, chi_nhanh: "Chi Cụ Chí Hòa", lunarDay: 16, lunarMonth: 2, lunarDateStr: "16/02 ÂL", mo_phan: "Khu lăng mộ Làng Nam, Trực Cường", memberId: "LN_20_ChiHoa" },
-            { title: "Cụ Bà Phạm Thị Nguyệt Em (Phối ngẫu Cụ Trần Đức Vượng)", doi_thu: 21, chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Vượng", lunarDay: 18, lunarMonth: 3, lunarDateStr: "18/03 ÂL", mo_phan: "Nghĩa trang quê nhà Làng Nam", memberId: "LN_21_Vuong" },
-            { title: "Cụ Bà Cả Trần Quý Lương (Nguyên phối Cụ Chí Hòa)", doi_thu: 20, chi_nhanh: "Chi Cụ Chí Hòa", lunarDay: 12, lunarMonth: 4, lunarDateStr: "12/04 ÂL", mo_phan: "Khu lăng mộ Làng Nam, Trực Cường", memberId: "LN_20_ChiHoa" }
+            { title: "Cụ Bà Quyền Tự (Phu nhân Cụ Ông Quyền Tự)", doi_thu: 19, chi_nhanh: "Chi Họ Trần Lãng Nam", lunarDay: 22, lunarMonth: 1, lunarDateStr: "22/01 ÂL", mo_phan: "Nghĩa trang xứ Đồng Lãng Nam, Ninh Cường", memberId: "LN_19_QuyenTu" },
+            { title: "Cụ Bà Hai Trần Thị Yêm (Phối ngẫu Cụ Chí Hòa)", doi_thu: 20, chi_nhanh: "Chi Cụ Chí Hòa", lunarDay: 16, lunarMonth: 2, lunarDateStr: "16/02 ÂL", mo_phan: "Khu lăng mộ Lãng Nam, Trực Cường", memberId: "LN_20_ChiHoa" },
+            { title: "Cụ Bà Phạm Thị Nguyệt Em (Phối ngẫu Cụ Trần Đức Vượng)", doi_thu: 21, chi_nhanh: "Chi Cụ Chí Hòa - Nhánh ông Vượng", lunarDay: 18, lunarMonth: 3, lunarDateStr: "18/03 ÂL", mo_phan: "Nghĩa trang quê nhà Lãng Nam", memberId: "LN_21_Vuong" },
+            { title: "Cụ Bà Cả Trần Quý Lương (Nguyên phối Cụ Chí Hòa)", doi_thu: 20, chi_nhanh: "Chi Cụ Chí Hòa", lunarDay: 12, lunarMonth: 4, lunarDateStr: "12/04 ÂL", mo_phan: "Khu lăng mộ Lãng Nam, Trực Cường", memberId: "LN_20_ChiHoa" }
         ];
 
         const combined = [
@@ -163,7 +163,7 @@ class GoldenSearchTab {
             <div class="incense-altar-scene">
                 <div class="altar-table-top">ĐÔNG A VẠN ĐẠI ANH LINH • LƯU ĐỨC TRƯỜNG TỒN</div>
                 <div style="font-size:0.88rem; color:#FBEBD1; margin-top:4px;">
-                    Không gian tâm linh Từ Đường Đại Tộc Họ Trần Việt Nam & Chi Họ Trần Làng Nam — Con cháu muôn phương thành kính dâng hương
+                    Không gian tâm linh Từ Đường Đại Tộc Họ Trần Việt Nam & Chi Họ Trần Lãng Nam — Con cháu muôn phương thành kính dâng hương
                 </div>
                 <div class="altar-items-row">
                     <div class="candle-left">🕯️</div>
@@ -192,7 +192,7 @@ class GoldenSearchTab {
                         </div>
                         <div class="form-group">
                             <label>Thuộc Chi / Nhánh / Nơi cư ngụ:</label>
-                            <input type="text" id="inline-incense-branch" class="form-control" placeholder="VD: Đời 23 — Chi Họ Trần Làng Nam">
+                            <input type="text" id="inline-incense-branch" class="form-control" placeholder="VD: Đời 23 — Chi Họ Trần Lãng Nam">
                         </div>
                         <div class="form-group">
                             <label>Lời nguyện cầu & tri ân Tiên Tổ (*):</label>
@@ -213,7 +213,7 @@ class GoldenSearchTab {
         const honors = window.familyDataManager.getHonorList();
         return `
             <div class="text-center" style="margin-bottom: 18px;">
-                <h2 class="section-gold-title">🏆 SỔ VÀNG VINH DANH ĐẠI TỘC HỌ TRẦN & CHI LÀNG NAM</h2>
+                <h2 class="section-gold-title">🏆 SỔ VÀNG VINH DANH ĐẠI TỘC HỌ TRẦN & CHI LÃNG NAM</h2>
                 <p class="section-desc">Lưu danh muôn thuở công đức các bậc Thủy Tổ, Tiên Đế, Danh Tướng Đông A và các vị tiêu biểu phụng sự dòng tộc.</p>
             </div>
             <div class="honor-grid">
