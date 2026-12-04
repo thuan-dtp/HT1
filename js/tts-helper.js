@@ -706,12 +706,31 @@ class HoTranTTSHelper {
 
     speakMember(memberId) {
         if (!window.familyDataManager) return;
-        const m = window.familyDataManager.getMemberById(memberId);
+        const dm = window.familyDataManager;
+        const m = dm.getMemberById(memberId);
         if (!m) return;
 
-        const isPrivate = window.isPrivacyMode && m.con_song;
-        const parent = m.parent_id ? window.familyDataManager.getMemberById(m.parent_id) : null;
-        const children = window.familyDataManager.getChildren(m.id);
+        const isPrivate = dm.shouldHideLivingDetails(m);
+        const parent = m.parent_id ? dm.getMemberById(m.parent_id) : null;
+        const children = dm.getChildren(m.id);
+
+        if (m.con_song && isPrivate) {
+            // Cấp 1 (Khách hoặc ngoài phạm vi Cành): Chỉ đọc Họ tên, Đời, Thứ bậc, Cha/Mẹ, Vợ/Chồng (và các con nếu có) — tuyệt đối không đọc ngày sinh, SĐT, địa chỉ
+            let script = `Kính đọc thông tin thành viên trong Gia Phả Họ Trần Việt Nam. `;
+            script += `Họ và tên: ${m.ho_ten}. `;
+            script += `Thuộc Đời thứ ${m.doi_thu}, ${m.chi_nhanh}. `;
+            if (m.ten_hieu) script += `Thứ bậc: ${m.ten_hieu}. `;
+            if (parent) script += `Con của ${parent.ho_ten}. `;
+            const cleanSpouse = dm.sanitizeLivingText(m.vo_chong);
+            if (cleanSpouse && cleanSpouse !== "Đã lập gia đình") {
+                script += `Phối ngẫu: ${cleanSpouse}. `;
+            }
+            if (children.length > 0) {
+                script += `Các con gồm ${children.length} người: ${children.map(c => c.ho_ten).join(", ")}.`;
+            }
+            this.speak(`Bia ký: ${m.ho_ten} (Đời thứ ${m.doi_thu})`, script);
+            return;
+        }
 
         let script = `Kính đọc Bia ký tiểu sử và hành trạng trong Gia Phả Họ Trần Việt Nam. `;
         script += `Họ và tên: ${m.ho_ten}. `;
@@ -719,12 +738,13 @@ class HoTranTTSHelper {
         script += `Thuộc Đời thứ ${m.doi_thu}, ${m.chi_nhanh}. Giới tính: ${m.gioi_tinh}. `;
         if (parent) script += `Là hậu duệ trực hệ của ${parent.ho_ten}. `;
         if (m.danh_hieu) script += `Danh hiệu: ${m.danh_hieu}. `;
-        script += isPrivate
-            ? `Tình trạng: Hiện đang tại thế, thông tin ngày sinh được ẩn bảo mật. `
-            : `Năm sinh: ${m.ngay_sinh || "Đang cập nhật"}. ${m.con_song ? "Hiện đang tại thế." : "Tình trạng: Đã khuất, bậc tiền nhân."} `;
-
-        if (!m.con_song && m.ngay_mat_am) {
-            script += `Ngày kỵ nhật âm lịch: ${m.ngay_mat_am}. `;
+        if (m.con_song) {
+            if (m.ngay_sinh) script += `Ngày tháng năm sinh: ${m.ngay_sinh}. `;
+        } else {
+            script += `Năm sinh: ${m.ngay_sinh || "Đang cập nhật"}. Tình trạng: Tiền nhân đã khuất. `;
+            if (m.ngay_mat_am) {
+                script += `Ngày kỵ nhật âm lịch: ${m.ngay_mat_am}. `;
+            }
         }
         if (m.vo_chong) {
             script += `Phối ngẫu: ${m.vo_chong}. `;

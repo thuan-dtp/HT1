@@ -503,9 +503,9 @@
 
             <!-- ================= 3. PHÂN QUYỀN CHO NGƯỜI PHỤ TRÁCH CHI (CHỈ TỔNG QUẢN TRỊ MỚI THẤY) ================= -->
             <div class="easy-card" id="tong-quan-permission-section" style="display:none; border-color:var(--gold-primary); border-width:2.5px;">
-                <div class="easy-card-title">👥 PHÂN QUYỀN CHO NGƯỜI PHỤ TRÁCH CHI (DÀNH RIÊNG TỔNG QUẢN TRỊ)</div>
+                <div class="easy-card-title">👥 PHÂN QUYỀN TÀI KHOẢN CHI / CÀNH (DÀNH RIÊNG TỔNG QUẢN TRỊ)</div>
                 <div class="easy-card-sub">
-                    Tổng Quản Trị cấp quyền bằng <strong>Số điện thoại + Mật khẩu dễ nhớ</strong>. Người được cấp khi đăng nhập sẽ tự động khóa đúng vào Chi đó (chỉ thêm, sửa, xóa được người trong Chi mình phụ trách).
+                    Tổng Quản Trị cấp quyền bằng <strong>Số điện thoại + Mật khẩu dễ nhớ</strong> và chọn <strong>Phạm vi Cành được xem &amp; quản lý</strong> (ví dụ: <em>Cụ Trần Đức Vượng - Đời 21</em>, <em>Ông Trần Văn Khiên - Đời 22</em>...). Người được cấp khi đăng nhập sẽ xem đầy đủ ngày sinh và quản lý toàn bộ con, cháu, chắt trực thuộc Cành mình; các Cành khác vẫn được bảo mật riêng tư.
                 </div>
 
                 <div class="permission-grid">
@@ -532,8 +532,8 @@
                                 </div>
                             </div>
 
-                            <div class="form-group" style="margin-bottom:16px;">
-                                <label class="easy-label" for="ba-branch">Chọn Chi giao phụ trách (*):</label>
+                            <div class="form-group" style="margin-bottom:12px;">
+                                <label class="easy-label" for="ba-branch">Chọn Chi trực thuộc (*):</label>
                                 <select id="ba-branch" class="easy-input">
                                     <option value="Chi Họ Trần Lãng Nam">🌾 Chi Họ Trần Lãng Nam (Toàn chi Lãng Nam)</option>
                                     <option value="Chi Cụ Chí Hòa">🏡 Phân Nhánh Cụ Chí Hòa</option>
@@ -546,8 +546,18 @@
                                 </select>
                             </div>
 
+                            <div class="form-group" style="margin-bottom:16px;">
+                                <label class="easy-label" for="ba-root-id">Phạm vi Cành được xem &amp; quản lý (Chọn vị gốc của Cành):</label>
+                                <select id="ba-root-id" class="easy-input">
+                                    <option value="">🌿 Toàn bộ Chi đã chọn ở trên (Không giới hạn riêng 1 Cành)</option>
+                                </select>
+                                <div style="font-size:0.86rem; color:var(--text-muted); margin-top:4px;">
+                                    💡 Chọn vị gốc của Cành (VD: <em>Trần Đức Vượng - Đời 21</em> hoặc <em>Trần Văn Khiên - Đời 22</em>) để hệ thống tự mở quyền xem ngày sinh &amp; quản lý toàn bộ con, cháu, chắt của vị đó.
+                                </div>
+                            </div>
+
                             <button type="submit" class="btn-big-primary w-100">
-                                ✅ CẤP QUYỀN PHỤ TRÁCH CHI
+                                ✅ CẤP QUYỀN TÀI KHOẢN CÀNH / CHI
                             </button>
                         </form>
                     </div>
@@ -562,7 +572,7 @@
                                 <thead>
                                     <tr>
                                         <th>Họ tên &amp; SĐT đăng nhập</th>
-                                        <th>Chi phụ trách</th>
+                                        <th>Phạm vi Cành / Chi</th>
                                         <th>Trạng thái</th>
                                         <th>Quản lý quyền</th>
                                     </tr>

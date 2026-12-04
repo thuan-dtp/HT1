@@ -89,32 +89,67 @@
     }
 
     /**
-     * Đổ danh sách Cha/Mẹ trực hệ (lọc gọn theo Chi phụ trách để bà con dễ chọn không nhầm)
+     * Đổ danh sách Cha/Mẹ trực hệ (lọc gọn theo Cành / Chi phụ trách để bà con dễ chọn không nhầm)
      */
     function populateParentSelect(selectedParentId = "", excludeId = "") {
         const sel = document.getElementById("m-parent-id");
         if (!sel) return;
         const isTQ = window.authManager.isTongQuan();
         const session = window.authManager.getCurrentSession();
+        const rootId = session ? (session.allowed_root_id || session.allowedRootId || "") : "";
 
         let candidates = window.familyDataManager.getAllMembers().filter(m => m.id !== excludeId);
-        if (!isTQ && session && session.scope_branch !== "Tất cả") {
-            // Lấy các thành viên trong Chi phụ trách + vị Tổ trực tiếp nối lên trên để con cháu đầu Chi vẫn giữ đúng gốc
-            const scoped = getScopedMembers();
-            const parentIds = new Set(scoped.map(m => m.id));
-            scoped.forEach(m => {
-                if (m.parent_id) parentIds.add(m.parent_id);
-            });
-            candidates = candidates.filter(m => parentIds.has(m.id));
+        if (!isTQ && session) {
+            if (rootId) {
+                const scoped = getScopedMembers();
+                const allowedIds = new Set(scoped.map(m => m.id));
+                // Nếu đang sửa chính vị gốc của Cành -> cho phép giữ nguyên Cha/Mẹ của vị gốc
+                if (excludeId === rootId) {
+                    const rootObj = window.familyDataManager.getMemberById(rootId);
+                    if (rootObj && rootObj.parent_id) allowedIds.add(rootObj.parent_id);
+                }
+                candidates = candidates.filter(m => allowedIds.has(m.id));
+            } else if (session.scope_branch !== "Tất cả") {
+                const scoped = getScopedMembers();
+                const parentIds = new Set(scoped.map(m => m.id));
+                scoped.forEach(m => {
+                    if (m.parent_id) parentIds.add(m.parent_id);
+                });
+                candidates = candidates.filter(m => parentIds.has(m.id));
+            }
         }
 
+        const effectiveSelected = selectedParentId || (!isTQ && rootId && excludeId !== rootId ? rootId : "");
         const topOption = isTQ
             ? `<option value="">— Không có (Thủy Tổ Đời 1) —</option>`
-            : `<option value="">— Chọn Cha hoặc Mẹ trong Chi —</option>`;
+            : (rootId ? "" : `<option value="">— Chọn Cha hoặc Mẹ trong Chi —</option>`);
 
         sel.innerHTML = topOption + candidates
-            .map(m => `<option value="${escapeHtml(m.id)}" ${m.id === selectedParentId ? "selected" : ""}>Đời ${m.doi_thu} — ${escapeHtml(m.ho_ten)} (${escapeHtml(m.chi_nhanh)})</option>`)
+            .map(m => `<option value="${escapeHtml(m.id)}" ${m.id === effectiveSelected ? "selected" : ""}>Đời ${m.doi_thu} — ${escapeHtml(m.ho_ten)} (${escapeHtml(m.chi_nhanh)})</option>`)
             .join("");
+    }
+
+    /**
+     * Đổ danh sách thành viên gốc của Cành vào ô chọn #ba-root-id (trong mục Phân Quyền Tài Khoản)
+     */
+    function populateBranchRootSelect() {
+        const rootSel = document.getElementById("ba-root-id");
+        const branchSel = document.getElementById("ba-branch");
+        if (!rootSel) return;
+
+        const dm = window.familyDataManager;
+        const selectedBranch = branchSel ? branchSel.value : "Chi Họ Trần Lãng Nam";
+        const currentVal = rootSel.value;
+
+        const branchMembers = dm.getAllMembers().filter(m => dm.isMemberInBranch(m, selectedBranch));
+        const optionsHtml = branchMembers.map(m => {
+            const descCount = Math.max(0, dm.getSubtreeMembers(m.id).length - 1);
+            const descLabel = descCount > 0 ? ` — [Gồm ${descCount} hậu duệ]` : "";
+            const prefix = descCount > 0 ? "🌳 " : "• ";
+            return `<option value="${escapeHtml(m.id)}" ${m.id === currentVal ? "selected" : ""}>${prefix}${escapeHtml(m.ho_ten)} - Đời ${m.doi_thu}${descLabel}</option>`;
+        }).join("");
+
+        rootSel.innerHTML = `<option value="">🌿 Toàn bộ [${escapeHtml(selectedBranch)}] (Không giới hạn riêng 1 Cành)</option>` + optionsHtml;
     }
 
     function renderScopeBanner() {
@@ -125,13 +160,19 @@
 
         if (isTQ) {
             banner.innerHTML = `
-                👑 <strong>Quyền Tổng Quản Trị Toàn Họ:</strong> Bác/Anh đang đăng nhập tài khoản <strong>${escapeHtml(session.holder)}</strong>.
-                Có toàn quyền xem, thêm, sửa, xóa ở <strong>tất cả các Chi</strong>, cấp hoặc thu hồi quyền cho người phụ trách từng Chi và giám sát toàn bộ lịch sử thay đổi bên dưới.
+                👑 <strong>Cấp 3 — Quyền Tổng Quản Trị Toàn Hệ Thống:</strong> Bác/Anh đang đăng nhập tài khoản <strong>${escapeHtml(session.holder)}</strong>.
+                Xem đầy đủ ngày tháng năm sinh của toàn bộ các đời, các chi, các cành; cấp quyền theo từng Cành gốc và giám sát toàn bộ lịch sử thay đổi bên dưới.
             `;
         } else {
+            const rootId = session.allowed_root_id || session.allowedRootId || "";
+            const rootMember = rootId ? window.familyDataManager.getMemberById(rootId) : null;
+            const scopeTitle = rootMember
+                ? `Cành ${rootMember.ho_ten} (Đời ${rootMember.doi_thu} — gồm ${window.familyDataManager.getSubtreeMembers(rootId).length} thành viên)`
+                : session.scope_branch;
+
             banner.innerHTML = `
-                🌿 <strong>Đã khóa an toàn tại Chi phụ trách: <span style="color:#B91C1C;">${escapeHtml(session.scope_branch)}</span></strong><br>
-                Bác/Anh/Chị <strong>${escapeHtml(session.holder)}</strong> (SĐT: <strong>${escapeHtml(session.username)}</strong>) chỉ xem, thêm, sửa, xóa các thành viên thuộc <strong>${escapeHtml(session.scope_branch)}</strong> — yên tâm thao tác không lo ảnh hưởng sang Chi khác!
+                🌿 <strong>Cấp 2 — Đã mở quyền Cành / Chi phụ trách: <span style="color:#B91C1C;">${escapeHtml(scopeTitle)}</span></strong><br>
+                Bác/Anh/Chị <strong>${escapeHtml(session.holder)}</strong> (SĐT: <strong>${escapeHtml(session.username)}</strong>) được xem đầy đủ ngày tháng năm sinh trên trang Gia Phả chính và quản lý toàn bộ con, cháu, chắt trực thuộc <strong>${escapeHtml(scopeTitle)}</strong>!
             `;
         }
     }
@@ -236,6 +277,14 @@
 
         tbody.innerHTML = branchAccounts.map(acc => {
             const isRevoked = acc.status === "revoked";
+            const rId = acc.allowed_root_id || acc.allowedRootId || "";
+            const rMem = rId ? window.familyDataManager.getMemberById(rId) : null;
+            const subtreeTotal = rId ? window.familyDataManager.getSubtreeMembers(rId).length : 0;
+            const scopeHtml = rMem
+                ? `<div style="color:var(--lacquer-primary); font-weight:800;">🌳 Cành: ${escapeHtml(rMem.ho_ten)} (Đời ${rMem.doi_thu})</div>
+                   <div style="font-size:0.84rem; color:var(--gold-bronze); font-weight:600;">Gồm ${subtreeTotal} thành viên • ${escapeHtml(acc.scope_branch)}</div>`
+                : `<strong>🌿 Toàn chi: ${escapeHtml(acc.scope_branch)}</strong>`;
+
             return `
                 <tr>
                     <td>
@@ -243,7 +292,7 @@
                         <div style="font-size:0.9rem;">📱 SĐT đăng nhập: <strong>${escapeHtml(acc.username)}</strong></div>
                         ${acc.password_hint ? `<div style="font-size:0.85rem; color:var(--text-muted);">🔑 Mật khẩu đã cấp: <code>${escapeHtml(acc.password_hint)}</code></div>` : ""}
                     </td>
-                    <td><strong>${escapeHtml(acc.scope_branch)}</strong></td>
+                    <td>${scopeHtml}</td>
                     <td>
                         ${isRevoked
                             ? '<span class="action-tag tag-del">🔴 Đã thu hồi</span>'
@@ -494,6 +543,7 @@
         renderStats();
         populateBranchSelect(session && !isTQ ? session.scope_branch : "Chi Họ Trần Lãng Nam");
         populateParentSelect(document.getElementById("m-parent-id")?.value || "", document.getElementById("m-id")?.value || "");
+        if (isTQ) populateBranchRootSelect();
         renderMembersTable();
         await renderBranchAccountsTable();
         await renderAuditLogs();
@@ -605,6 +655,16 @@
                 return;
             }
 
+            const rootScopeId = session.allowed_root_id || session.allowedRootId || "";
+            let chosenParentId = document.getElementById("m-parent-id").value || null;
+            if (!window.authManager.isTongQuan() && rootScopeId && existingId !== rootScopeId) {
+                if (!chosenParentId) chosenParentId = rootScopeId;
+                if (!window.familyDataManager.isDescendantOrSelf(chosenParentId, rootScopeId)) {
+                    toast("Vui lòng chọn Cha/Mẹ nằm trong phạm vi Cành mình phụ trách!", "error");
+                    return;
+                }
+            }
+
             const chosenBranch = window.authManager.isTongQuan()
                 ? (document.getElementById("m-chi-nhanh").value || "Chi Họ Trần Lãng Nam")
                 : (window.authManager.canManageBranch(document.getElementById("m-chi-nhanh").value)
@@ -614,7 +674,7 @@
             const id = existingId || ("TR_" + Date.now().toString(36).toUpperCase());
             const payload = {
                 id,
-                parent_id: document.getElementById("m-parent-id").value || null,
+                parent_id: chosenParentId,
                 ho_ten: document.getElementById("m-ho-ten").value.trim(),
                 ten_hieu: document.getElementById("m-ten-hieu").value.trim(),
                 gioi_tinh: document.getElementById("m-gioi-tinh").value,
@@ -652,23 +712,44 @@
         document.getElementById("admin-filter-input")?.addEventListener("input", renderMembersTable);
         document.getElementById("audit-action-filter")?.addEventListener("change", renderAuditLogs);
 
-        // Cấp quyền mới cho người phụ trách Chi (Chỉ Tổng Quản Trị)
+        document.getElementById("ba-branch")?.addEventListener("change", populateBranchRootSelect);
+
+        // Cấp quyền mới cho Trưởng Cành / Người phụ trách Chi (Chỉ Tổng Quản Trị)
         document.getElementById("form-branch-acc")?.addEventListener("submit", async (e) => {
             e.preventDefault();
             const holder = document.getElementById("ba-holder").value;
             const phone = document.getElementById("ba-phone").value;
             const password = document.getElementById("ba-pw").value;
-            const scopeBranch = document.getElementById("ba-branch").value;
+            let scopeBranch = document.getElementById("ba-branch").value;
+            const allowedRootId = document.getElementById("ba-root-id")?.value || "";
+            let allowedRootName = "";
 
-            const res = await window.authManager.addBranchAccount({ holder, phone, password, scopeBranch });
+            if (allowedRootId) {
+                const rootMem = window.familyDataManager.getMemberById(allowedRootId);
+                if (rootMem) {
+                    allowedRootName = `${rootMem.ho_ten} - Đời ${rootMem.doi_thu}`;
+                    if (rootMem.chi_nhanh) scopeBranch = rootMem.chi_nhanh;
+                }
+            }
+
+            const res = await window.authManager.addBranchAccount({
+                holder,
+                phone,
+                password,
+                scopeBranch,
+                allowedRootId,
+                allowedRootName
+            });
             if (!res.success) {
                 toast(res.message, "error");
                 return;
             }
             e.target.reset();
+            populateBranchRootSelect();
             await renderBranchAccountsTable();
             await renderAuditLogs();
-            toast(`Đã cấp quyền phụ trách [${scopeBranch}] cho ${holder} (SĐT: ${res.account.username})!`);
+            const labelDesc = allowedRootName ? `Cành ${allowedRootName}` : scopeBranch;
+            toast(`Đã cấp quyền [${labelDesc}] cho ${holder} (SĐT: ${res.account.username})!`);
         });
 
         // Đổi mật khẩu cá nhân

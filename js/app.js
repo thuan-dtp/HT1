@@ -68,15 +68,19 @@ window.currentTab = "tree";
     window.buildBiographySteleHTML = function (member, opts = {}) {
         const cfg = window.GIA_PHA_CONFIG;
         const dm = window.familyDataManager;
-        const privacy = window.isPrivacyMode && member.con_song;
+        const privacy = dm.shouldHideLivingDetails(member);
         const parent = member.parent_id ? dm.getMemberById(member.parent_id) : null;
         const children = dm.getChildren(member.id);
 
-        const rawLocation = member.mo_phan && member.mo_phan.trim()
+        const rawLocation = (!privacy && member.mo_phan && member.mo_phan.trim())
             ? member.mo_phan
             : cfg.tu_duong_chi_query;
         const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(rawLocation)}`;
         const curRate = window.ttsHelper ? window.ttsHelper.rate : 0.95;
+
+        const cleanAlias = dm.formatCleanCardSubtitle(member) || (privacy ? dm.sanitizeLivingText(member.danh_hieu) : member.danh_hieu) || "";
+        const displaySpouse = privacy ? dm.sanitizeLivingText(member.vo_chong) : member.vo_chong;
+        const displayBio = privacy ? dm.sanitizeLivingText(member.tieu_su) : member.tieu_su;
 
         return `
             <div class="biography-stele">
@@ -90,9 +94,9 @@ window.currentTab = "tree";
                     <div class="stele-avatar-frame">${member.doi_thu === 1 ? "👑" : (member.gioi_tinh === "Nữ" ? "👩" : "👨")}</div>
                     <div>
                         <div class="stele-name">${member.ho_ten}</div>
-                        <div class="stele-alias">${dm.formatCleanCardSubtitle(member) || member.danh_hieu || ""}</div>
+                        <div class="stele-alias">${cleanAlias}</div>
                         ${(() => {
-                            const st = dm.formatMemberCardStatus(member, privacy);
+                            const st = dm.formatMemberCardStatus(member);
                             const mainTag = member.truc_chinh ? "★ Trục Chính Thống" : "";
                             const combinedStatus = [st, mainTag].filter(Boolean).join(" • ");
                             return combinedStatus
@@ -140,7 +144,7 @@ window.currentTab = "tree";
                     </div>
                     <div class="stele-row">
                         <div class="stele-label">Năm / Ngày sinh:</div>
-                        <div>${privacy ? "🔒 Đang ẩn bảo mật người còn sống" : (member.ngay_sinh || "Đang cập nhật")}</div>
+                        <div>${privacy ? "🔒 Bảo mật riêng tư (Đăng nhập tài khoản Cành để xem)" : (member.ngay_sinh || "Đang cập nhật")}</div>
                     </div>
                     ${!member.con_song ? `
                         <div class="stele-row">
@@ -150,16 +154,18 @@ window.currentTab = "tree";
                     ` : ""}
                     <div class="stele-row">
                         <div class="stele-label">Phối ngẫu (Vợ/Chồng):</div>
-                        <div>${member.vo_chong || "Đang cập nhật"}</div>
+                        <div>${displaySpouse || "Đang cập nhật"}</div>
                     </div>
                     <div class="stele-row">
-                        <div class="stele-label">${member.con_song ? "Nơi cư ngụ / Từ đường:" : "Nơi an táng / Từ đường:"}</div>
+                        <div class="stele-label">${member.con_song ? "Từ đường hành lễ:" : "Nơi an táng / Từ đường:"}</div>
                         <div>
-                            <div>${member.mo_phan || cfg.noi_hanh_le}</div>
+                            <div>${privacy ? "🔒 Địa chỉ &amp; SĐT cá nhân được bảo mật riêng tư" : (member.mo_phan || cfg.noi_hanh_le)}</div>
                             <div style="margin-top:6px; display:flex; gap:6px; flex-wrap:wrap;">
-                                <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="btn-gps">
-                                    📍 Chỉ đường bản đồ
-                                </a>
+                                ${!privacy ? `
+                                    <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="btn-gps">
+                                        📍 Chỉ đường bản đồ
+                                    </a>
+                                ` : ""}
                                 <a href="${cfg.tu_duong_chi_url}" target="_blank" rel="noopener noreferrer" class="btn-gps">
                                     🏛️ GPS Từ Đường Chi Lãng Nam
                                 </a>
@@ -178,7 +184,7 @@ window.currentTab = "tree";
 
                 <div class="stele-section">
                     <div class="stele-sec-title">📜 TIỂU SỬ &amp; HÀNH TRẠNG</div>
-                    <div class="stele-sec-body">${member.tieu_su || "Đang cập nhật tiểu sử chi tiết."}</div>
+                    <div class="stele-sec-body">${displayBio || "Đang cập nhật tiểu sử chi tiết."}</div>
                 </div>
 
                 <div class="stele-section">
@@ -404,13 +410,51 @@ window.currentTab = "tree";
             }
         });
 
-        // Checkbox Ẩn tin người còn sống
+        // Checkbox Ẩn tin người còn sống (Đồng bộ với Phân quyền 3 cấp: Khách / Quản trị Cành / Tổng Quản Trị)
         const chkPrivacy = document.getElementById("chk-privacy-mode");
+        const syncPrivacyToolbarUI = () => {
+            if (!chkPrivacy) return;
+            const isLogged = window.authManager && window.authManager.isLoggedIn();
+            if (!isLogged) {
+                chkPrivacy.checked = true;
+                window.isPrivacyMode = false;
+            } else {
+                chkPrivacy.checked = Boolean(window.isPrivacyMode);
+            }
+            const adminBtn = document.querySelector(".util-btn-admin-row2");
+            if (adminBtn && window.authManager) {
+                const sess = window.authManager.getCurrentSession();
+                adminBtn.title = sess
+                    ? `Đang đăng nhập: ${sess.role_title} (Bấm để vào Quản Trị / Đổi tài khoản)`
+                    : "Đăng nhập Quản Trị Chi / Cành để cập nhật phả hệ & xem ngày sinh trong Cành";
+            }
+        };
         if (chkPrivacy) {
-            window.isPrivacyMode = chkPrivacy.checked;
+            syncPrivacyToolbarUI();
             chkPrivacy.addEventListener("change", () => {
+                const isLogged = window.authManager && window.authManager.isLoggedIn();
+                if (!isLogged && !chkPrivacy.checked) {
+                    chkPrivacy.checked = true;
+                    window.showToast("Thông tin ngày sinh, SĐT & địa chỉ người còn sống được bảo mật. Vui lòng vào '⚙️ Quản Trị Chi' đăng nhập tài khoản Cành để xem!", "info");
+                    return;
+                }
                 window.isPrivacyMode = chkPrivacy.checked;
                 window.switchTab(window.currentTab);
+                window.showToast(
+                    window.isPrivacyMode
+                        ? "Đã bật chế độ trình chiếu: Tạm ẩn toàn bộ ngày sinh & thông tin riêng tư người còn sống."
+                        : "Đã hiển thị thông tin người còn sống theo phạm vi quyền đăng nhập hiện tại.",
+                    "info"
+                );
+            });
+            window.addEventListener("storage", (ev) => {
+                if (window.authManager && ev.key === window.authManager.SESSION_KEY) {
+                    window.authManager.initialized = false;
+                    window.authManager.init().then(() => {
+                        syncPrivacyToolbarUI();
+                        window.switchTab(window.currentTab);
+                    });
+                }
             });
         }
 

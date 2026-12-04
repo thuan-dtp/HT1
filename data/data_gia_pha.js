@@ -3469,14 +3469,68 @@ class FamilyDataManager {
     }
 
     /**
+     * Kiểm tra một thành viên có thuộc cây hậu duệ (con, cháu, chắt, chút...) tính từ vị gốc rootId hay không
+     */
+    isDescendantOrSelf(memberId, rootId) {
+        if (!memberId || !rootId) return false;
+        if (memberId === rootId) return true;
+        let cur = this.getMemberById(memberId);
+        const visited = new Set();
+        while (cur && !visited.has(cur.id)) {
+            if (cur.id === rootId) return true;
+            visited.add(cur.id);
+            cur = cur.parent_id ? this.getMemberById(cur.parent_id) : null;
+        }
+        return false;
+    }
+
+    getSubtreeMembers(rootId) {
+        if (!rootId) return [];
+        return this.members.filter(m => this.isDescendantOrSelf(m.id, rootId));
+    }
+
+    /**
+     * Xác định có cần ẩn thông tin riêng tư (ngày/năm sinh, SĐT, địa chỉ) của người còn sống hay không
+     * theo 3 cấp phân quyền (Khách / Quản trị Cành / Tổng Quản Trị) + nút Ẩn tin nhanh trên thanh công cụ
+     */
+    shouldHideLivingDetails(member) {
+        if (!member || !member.con_song) return false;
+        if (window.isPrivacyMode) return true;
+        if (window.authManager && typeof window.authManager.canViewLivingMemberPrivateInfo === "function") {
+            return !window.authManager.canViewLivingMemberPrivateInfo(member);
+        }
+        return true;
+    }
+
+    /**
+     * Lọc bỏ ngày tháng năm sinh, số điện thoại và địa chỉ riêng tư lồng trong chuỗi văn bản của người còn sống khi ẩn bảo mật
+     */
+    sanitizeLivingText(rawText) {
+        if (!rawText) return "";
+        const trimmed = String(rawText).trim();
+        if (/^(?:xuất giá tại|cư ngụ tại|hiện ở tại)\b/i.test(trimmed)) {
+            return "Đã lập gia đình";
+        }
+        return trimmed
+            .replace(/\s*\([^)]*(?:sinh|đt|zalo|sđt|0\d{8,10}|hà nội|lâm đồng|bảo lộc|thanh oai|hà đông|chương mỹ)[^)]*\)/gi, "")
+            .replace(/,?\s*sinh\s*(?:ngày\s*)?\d{1,2}[\/\-]\d{1,2}[\/\-]\d{4}/gi, "")
+            .replace(/,?\s*sinh\s*(?:năm\s*)?\d{4}/gi, "")
+            .replace(/(?:[•\-–—]\s*)?(?:đt\/zalo|đt|sđt|zalo)?\s*:?\s*0\d{2,3}[\s.\-]?\d{3}[\s.\-]?\d{3,4}/gi, "")
+            .replace(/\s+,/g, ",")
+            .replace(/\s{2,}/g, " ")
+            .trim();
+    }
+
+    /**
      * Chuẩn hóa dòng trạng thái trên thẻ thành viên toàn hệ thống:
-     * - Người còn sống: KHÔNG hiện "Còn tại thế" / "Tại thế"; có ngày/năm sinh chỉ hiện "• Sinh ...", không có thì để trống ""
+     * - Người còn sống: KHÔNG hiện "Còn tại thế" / "Tại thế"; chỉ hiện "• Sinh ..." khi đủ quyền xem, ngược lại để trống ""
      * - Người đã mất: Hiện trang trọng "✦ Tiền nhân • Đã khuất" (kèm năm mất nếu có)
      */
-    formatMemberCardStatus(member, isPrivacyMode = false) {
+    formatMemberCardStatus(member, forcePrivacy = undefined) {
         if (!member) return "";
         if (member.con_song) {
-            if (isPrivacyMode) return "";
+            const hide = this.shouldHideLivingDetails(member) || Boolean(forcePrivacy);
+            if (hide) return "";
             const birth = String(member.ngay_sinh || "").trim();
             return birth ? `• Sinh ${birth}` : "";
         }
@@ -3657,18 +3711,19 @@ class FamilyDataManager {
         const tokens = qNorm.split(" ").filter(Boolean);
 
         return this.members.filter(m => {
+            const hideLiving = this.shouldHideLivingDetails(m);
             const hay = this.normalizeVietnamese([
                 m.ho_ten,
                 m.ten_hieu,
                 m.chi_nhanh,
                 `doi ${m.doi_thu}`,
                 `doi thu ${m.doi_thu}`,
-                m.danh_hieu,
-                m.vo_chong,
-                m.mo_phan,
-                m.tieu_su,
+                hideLiving ? this.sanitizeLivingText(m.danh_hieu) : m.danh_hieu,
+                hideLiving ? this.sanitizeLivingText(m.vo_chong) : m.vo_chong,
+                hideLiving ? "" : m.mo_phan,
+                hideLiving ? this.sanitizeLivingText(m.tieu_su) : m.tieu_su,
                 m.cong_duc,
-                (!isPrivacyMode || !m.con_song) ? m.ngay_sinh : ""
+                hideLiving ? "" : m.ngay_sinh
             ].join(" "));
             return tokens.every(t => hay.includes(t));
         });

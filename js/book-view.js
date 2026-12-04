@@ -39,11 +39,13 @@ class BookView {
         });
         const sortedGens = Object.keys(genMap).map(Number).sort((a, b) => a - b);
 
-        const missingList = members.filter(m =>
-            !m.ngay_sinh ||
-            (!m.con_song && !m.ngay_mat_am) ||
-            (!m.con_song && !m.vo_chong)
-        );
+        const dm = window.familyDataManager;
+        const missingList = members.filter(m => {
+            if (m.con_song && dm.shouldHideLivingDetails(m)) return false;
+            return !m.ngay_sinh ||
+                (!m.con_song && !m.ngay_mat_am) ||
+                (!m.con_song && !m.vo_chong);
+        });
 
         this.container.innerHTML = `
             <div class="book-layout">
@@ -206,7 +208,9 @@ class BookView {
                                                 const parent = m.parent_id ? dm.getMemberById(m.parent_id) : null;
                                                 const children = dm.getChildren(m.id);
                                                 const cleanSub = dm.formatCleanCardSubtitle(m);
-                                                const statusLine = dm.formatMemberCardStatus(m, window.isPrivacyMode);
+                                                const hideLiving = dm.shouldHideLivingDetails(m);
+                                                const statusLine = dm.formatMemberCardStatus(m);
+                                                const spouseText = hideLiving ? dm.sanitizeLivingText(m.vo_chong) : m.vo_chong;
                                                 return `
                                                     <div class="book-member-card ${m.truc_chinh ? "is-mainline" : ""}" data-search="${dm.normalizeVietnamese(m.ho_ten + " " + (m.ten_hieu || "") + " " + m.chi_nhanh)}" onclick="window.showMemberDetailModal('${m.id}')">
                                                         <div class="book-member-card-head">
@@ -224,7 +228,7 @@ class BookView {
                                                         ` : ""}
                                                         ${statusLine ? `<div style="font-size: 0.8rem; color: ${m.con_song ? "var(--text-muted)" : "var(--cinnabar-bright)"}; font-weight: 600; margin-bottom: 3px;">${statusLine}</div>` : ""}
                                                         ${parent ? `<div style="font-size: 0.8rem;"><strong>Thân sinh:</strong> ${parent.ho_ten}</div>` : ""}
-                                                        ${m.vo_chong ? `<div style="font-size: 0.8rem;"><strong>Phối ngẫu:</strong> ${m.vo_chong}</div>` : ""}
+                                                        ${spouseText ? `<div style="font-size: 0.8rem;"><strong>Phối ngẫu:</strong> ${spouseText}</div>` : ""}
                                                         ${!m.con_song && m.ngay_mat_am ? `<div style="font-size: 0.8rem; color: var(--cinnabar-bright);"><strong>Kỵ nhật:</strong> ${m.ngay_mat_am} ÂL</div>` : ""}
                                                         ${children.length > 0 ? `<div style="font-size: 0.8rem;"><strong>Hậu duệ (${children.length}):</strong> ${children.map(c => c.ho_ten).join(", ")}</div>` : ""}
                                                         <div style="margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap;">

@@ -63,7 +63,9 @@ class FamilyChart {
             ? dm.getChildren(parent.id).filter(m => m.id !== focusPerson.id)
             : [];
         const children = dm.getChildren(focusPerson.id);
-        const spouses = this.parseSpouses(focusPerson.vo_chong);
+        const hideFocusLiving = dm.shouldHideLivingDetails(focusPerson);
+        const rawSpouseStr = hideFocusLiving ? dm.sanitizeLivingText(focusPerson.vo_chong) : focusPerson.vo_chong;
+        const spouses = this.parseSpouses(rawSpouseStr);
 
         // Phân bổ thẻ Phối ngẫu sang hai bên Trái - Phải của thẻ Tâm Điểm ở giữa
         const leftSpouses = [];
@@ -165,8 +167,7 @@ class FamilyChart {
 
     renderCard(member, roleClass, isFocus = false) {
         const dm = window.familyDataManager;
-        const privacy = window.isPrivacyMode && member.con_song;
-        const dates = dm.formatMemberCardStatus(member, privacy);
+        const dates = dm.formatMemberCardStatus(member);
         const cleanSub = dm.formatCleanCardSubtitle(member);
 
         return `

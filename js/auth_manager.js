@@ -138,6 +138,8 @@ class HoTranAuthManager {
                         role: liveAcc.role,
                         role_title: liveAcc.role_title,
                         scope_branch: liveAcc.scope_branch || "Tất cả",
+                        allowed_root_id: liveAcc.allowed_root_id || liveAcc.allowedRootId || null,
+                        allowed_root_name: liveAcc.allowed_root_name || "",
                         logged_in_at: parsedSession.logged_in_at || new Date().toISOString()
                     };
                 } else {
@@ -312,6 +314,8 @@ class HoTranAuthManager {
             role: acc.role,
             role_title: acc.role_title,
             scope_branch: acc.scope_branch || "Tất cả",
+            allowed_root_id: acc.allowed_root_id || acc.allowedRootId || null,
+            allowed_root_name: acc.allowed_root_name || "",
             logged_in_at: new Date().toISOString()
         };
 
@@ -350,7 +354,37 @@ class HoTranAuthManager {
     }
 
     isTongQuan() {
-        return !!(this.currentSession && this.currentSession.role === "tong_quan");
+        return !!(
+            this.currentSession &&
+            (this.currentSession.role === "tong_quan" || this.currentSession.role === "super_admin")
+        );
+    }
+
+    /**
+     * PHÂN QUYỀN BẢO MẬT 3 CẤP CHO NGƯỜI CÒN SỐNG (Ngày sinh, SĐT, Địa chỉ):
+     * - Người đã khuất (con_song === false): Luôn hiển thị công khai 100% cho mọi người tri ân.
+     * - Cấp 1 (Khách chưa đăng nhập): Ẩn hoàn toàn ngày/tháng/năm sinh, SĐT, địa chỉ của mọi người còn sống.
+     * - Cấp 2 (Tài khoản Cành / Quản trị Cành): Duyệt cây từ allowed_root_id xuống toàn bộ hậu duệ (con, cháu, chắt, chút)
+     *   để hiển thị đầy đủ ngày sinh trong Cành được giao; các Cành khác vẫn ẩn bảo mật.
+     * - Cấp 3 (Tổng Quản Trị 0977181611): Xem đầy đủ toàn bộ mọi đời, mọi chi, mọi cành.
+     */
+    canViewLivingMemberPrivateInfo(member) {
+        if (!member) return false;
+        if (!member.con_song) return true;
+        if (window.isPrivacyMode) return false;
+        if (!this.currentSession) return false;
+        if (this.isTongQuan()) return true;
+
+        const rootId = this.currentSession.allowed_root_id || this.currentSession.allowedRootId || "";
+        if (rootId) {
+            if (window.familyDataManager && typeof window.familyDataManager.isDescendantOrSelf === "function") {
+                return window.familyDataManager.isDescendantOrSelf(member.id, rootId);
+            }
+            return member.id === rootId;
+        }
+
+        if (this.currentSession.scope_branch === "Tất cả") return true;
+        return this.canManageBranch(member.chi_nhanh);
     }
 
     /**
@@ -372,6 +406,13 @@ class HoTranAuthManager {
     canManageMember(member) {
         if (!member || !this.currentSession) return false;
         if (this.isTongQuan()) return true;
+        const rootId = this.currentSession.allowed_root_id || this.currentSession.allowedRootId || "";
+        if (rootId) {
+            if (window.familyDataManager && typeof window.familyDataManager.isDescendantOrSelf === "function") {
+                return window.familyDataManager.isDescendantOrSelf(member.id, rootId);
+            }
+            return member.id === rootId;
+        }
         return this.canManageBranch(member.chi_nhanh);
     }
 
@@ -414,12 +455,12 @@ class HoTranAuthManager {
     }
 
     /**
-     * Cấp quyền cho người phụ trách Chi (Chỉ Tổng Quản Trị mới được thực hiện)
+     * Cấp quyền cho Trưởng Cành / Người phụ trách Chi (Chỉ Tổng Quản Trị mới được thực hiện)
      */
-    async addBranchAccount({ holder, phone, scopeBranch, password }) {
+    async addBranchAccount({ holder, phone, scopeBranch, allowedRootId = "", allowedRootName = "", password }) {
         await this.init();
         if (!this.isTongQuan()) {
-            return { success: false, message: "Chỉ Tổng Quản Trị Trần Văn Thuần mới có quyền cấp tài khoản phụ trách Chi!" };
+            return { success: false, message: "Chỉ Tổng Quản Trị Trần Văn Thuần mới có quyền cấp tài khoản phụ trách Cành/Chi!" };
         }
 
         const cleanHolder = String(holder || "").trim();
@@ -427,11 +468,13 @@ class HoTranAuthManager {
         const uNorm = this.normalizeUsername(cleanPhone);
         const cleanPw = String(password || "").trim();
         const cleanBranch = String(scopeBranch || "").trim();
+        const cleanRootId = String(allowedRootId || "").trim();
+        const cleanRootName = String(allowedRootName || "").trim();
 
         if (!cleanHolder) return { success: false, message: "Vui lòng nhập Họ và tên người phụ trách!" };
         if (!uNorm || uNorm.length < 4) return { success: false, message: "Vui lòng nhập Số điện thoại hợp lệ để làm tên đăng nhập!" };
         if (!cleanPw || cleanPw.length < 4) return { success: false, message: "Mật khẩu cần ít nhất 4 ký tự dễ nhớ!" };
-        if (!cleanBranch) return { success: false, message: "Vui lòng chọn Chi phụ trách!" };
+        if (!cleanBranch && !cleanRootId) return { success: false, message: "Vui lòng chọn Chi hoặc Phạm vi Cành phụ trách!" };
 
         const accounts = await this.getAllAccounts();
         const existed = accounts.find(a => {
@@ -445,14 +488,21 @@ class HoTranAuthManager {
         }
 
         const pwHash = await this.hashPassword(cleanPw);
+        const scopeLabel = cleanRootId && cleanRootName
+            ? `Cành ${cleanRootName}`
+            : cleanBranch;
+
         const newAcc = {
             id: "chi_" + Date.now().toString(36),
             holder: cleanHolder,
             username: cleanPhone,
             aliases: [uNorm],
-            role: "truong_chi",
-            role_title: `${cleanHolder} (Phụ trách: ${cleanBranch})`,
-            scope_branch: cleanBranch,
+            role: "branch_admin",
+            role_title: `${cleanHolder} (Phụ trách: ${scopeLabel})`,
+            scope_branch: cleanBranch || "Chi Họ Trần Lãng Nam",
+            allowed_root_id: cleanRootId || null,
+            allowedRootId: cleanRootId || null,
+            allowed_root_name: cleanRootName || "",
             pin_hash: pwHash,
             password_hint: cleanPw, // Chỉ lưu phục vụ Tổng Quản Trị tra cứu nhắc lại cho bà con khi quên
             is_default_pin: false,
@@ -465,9 +515,9 @@ class HoTranAuthManager {
 
         await this.logAudit({
             action: "Cấp quyền",
-            branch: cleanBranch,
+            branch: scopeLabel,
             target: `${cleanHolder} (${cleanPhone})`,
-            details: `Cấp quyền phụ trách [${cleanBranch}] cho ${cleanHolder} — SĐT đăng nhập: ${cleanPhone}`
+            details: `Cấp quyền [${scopeLabel}] cho ${cleanHolder} — SĐT đăng nhập: ${cleanPhone}`
         });
 
         return { success: true, account: newAcc };
