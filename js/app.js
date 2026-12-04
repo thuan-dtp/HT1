@@ -90,11 +90,15 @@ window.currentTab = "tree";
                     <div class="stele-avatar-frame">${member.doi_thu === 1 ? "👑" : (member.gioi_tinh === "Nữ" ? "👩" : "👨")}</div>
                     <div>
                         <div class="stele-name">${member.ho_ten}</div>
-                        <div class="stele-alias">${member.ten_hieu || member.danh_hieu || member.chi_nhanh}</div>
-                        <div class="stele-status ${member.con_song ? "status-alive" : "status-deceased"}">
-                            ${member.con_song ? "● Đang tại thế" : "✦ Đã khuất / Bậc Tiền nhân"}
-                            ${member.truc_chinh ? " • ★ Trục Chính Thống" : ""}
-                        </div>
+                        <div class="stele-alias">${dm.formatCleanCardSubtitle(member) || member.danh_hieu || ""}</div>
+                        ${(() => {
+                            const st = dm.formatMemberCardStatus(member, privacy);
+                            const mainTag = member.truc_chinh ? "★ Trục Chính Thống" : "";
+                            const combinedStatus = [st, mainTag].filter(Boolean).join(" • ");
+                            return combinedStatus
+                                ? `<div class="stele-status ${member.con_song ? "status-alive" : "status-deceased"}">${combinedStatus}</div>`
+                                : "";
+                        })()}
                     </div>
                 </div>
 

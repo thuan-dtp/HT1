@@ -164,21 +164,19 @@ class FamilyChart {
     }
 
     renderCard(member, roleClass, isFocus = false) {
+        const dm = window.familyDataManager;
         const privacy = window.isPrivacyMode && member.con_song;
-        const dates = privacy
-            ? "● Tại thế"
-            : (member.con_song
-                ? (member.ngay_sinh ? `● Sinh ${member.ngay_sinh} • Tại thế` : "● Tại thế")
-                : (member.ngay_mat_am ? `✦ Đã mất • Kỵ ${member.ngay_mat_am}` : "✦ Đã khuất / Tiền nhân"));
+        const dates = dm.formatMemberCardStatus(member, privacy);
+        const cleanSub = dm.formatCleanCardSubtitle(member);
 
         return `
             <div class="fam-card fam-clickable ${roleClass} ${isFocus ? "is-focus-card" : ""}" data-id="${member.id}">
                 ${isFocus ? '<div class="focus-crown">★ TÂM ĐIỂM</div>' : ""}
-                <div class="card-tag">Đời ${member.doi_thu} • ${member.gioi_tinh}</div>
+                <div class="card-tag">ĐỜI ${member.doi_thu}</div>
                 <div class="card-avatar">${member.gioi_tinh === "Nữ" ? "👩" : "👨"}</div>
                 <div class="card-name">${member.ho_ten}</div>
-                <div class="card-dates">${dates}</div>
-                <div class="card-role">${member.ten_hieu || member.chi_nhanh}</div>
+                ${dates ? `<div class="card-dates">${dates}</div>` : ""}
+                ${cleanSub ? `<div class="card-role">${cleanSub}</div>` : ""}
                 ${!isFocus ? '<div class="card-hint">Bấm đặt làm tâm điểm ➔</div>' : ""}
             </div>
         `;

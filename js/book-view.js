@@ -202,22 +202,27 @@ class BookView {
                                         </div>
                                         <div class="gen-member-list">
                                             ${list.map(m => {
-                                                const parent = m.parent_id ? window.familyDataManager.getMemberById(m.parent_id) : null;
-                                                const children = window.familyDataManager.getChildren(m.id);
+                                                const dm = window.familyDataManager;
+                                                const parent = m.parent_id ? dm.getMemberById(m.parent_id) : null;
+                                                const children = dm.getChildren(m.id);
+                                                const cleanSub = dm.formatCleanCardSubtitle(m);
+                                                const statusLine = dm.formatMemberCardStatus(m, window.isPrivacyMode);
                                                 return `
-                                                    <div class="book-member-card ${m.truc_chinh ? "is-mainline" : ""}" data-search="${window.familyDataManager.normalizeVietnamese(m.ho_ten + " " + (m.ten_hieu || "") + " " + m.chi_nhanh)}" onclick="window.showMemberDetailModal('${m.id}')">
+                                                    <div class="book-member-card ${m.truc_chinh ? "is-mainline" : ""}" data-search="${dm.normalizeVietnamese(m.ho_ten + " " + (m.ten_hieu || "") + " " + m.chi_nhanh)}" onclick="window.showMemberDetailModal('${m.id}')">
                                                         <div class="book-member-card-head">
                                                             <span class="badge-pill ${m.truc_chinh ? "badge-mainline" : ""}">
-                                                                ${m.truc_chinh ? "★ Trục Chính Thống" : (m.gioi_tinh === "Nữ" ? "♀ Nữ" : "♂ Nam")}
+                                                                ĐỜI ${m.doi_thu}
                                                             </span>
-                                                            <span style="font-size: 0.75rem; color: var(--text-muted);">Đời ${m.doi_thu}</span>
                                                         </div>
-                                                        <div style="font-family: var(--font-royal); font-size: 1.05rem; font-weight: 700; color: var(--lacquer-primary);">
+                                                        <div style="font-family: var(--font-royal); font-size: 1.05rem; font-weight: 700; color: var(--text-dark);">
                                                             ${m.ho_ten}
                                                         </div>
-                                                        <div style="font-size: 0.79rem; color: var(--gold-bronze); font-style: italic; margin-bottom: 5px;">
-                                                            ${m.ten_hieu || m.danh_hieu || m.chi_nhanh}
-                                                        </div>
+                                                        ${cleanSub ? `
+                                                            <div style="font-size: 0.79rem; color: var(--gold-bronze); font-style: italic; margin-bottom: 5px;">
+                                                                ${cleanSub}
+                                                            </div>
+                                                        ` : ""}
+                                                        ${statusLine ? `<div style="font-size: 0.8rem; color: ${m.con_song ? "var(--text-muted)" : "var(--cinnabar-bright)"}; font-weight: 600; margin-bottom: 3px;">${statusLine}</div>` : ""}
                                                         ${parent ? `<div style="font-size: 0.8rem;"><strong>Thân sinh:</strong> ${parent.ho_ten}</div>` : ""}
                                                         ${m.vo_chong ? `<div style="font-size: 0.8rem;"><strong>Phối ngẫu:</strong> ${m.vo_chong}</div>` : ""}
                                                         ${!m.con_song && m.ngay_mat_am ? `<div style="font-size: 0.8rem; color: var(--cinnabar-bright);"><strong>Kỵ nhật:</strong> ${m.ngay_mat_am} ÂL</div>` : ""}

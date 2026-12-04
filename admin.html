@@ -386,8 +386,23 @@
                         </div>
 
                         <div>
-                            <label class="easy-label" for="m-thu-tu">6. Con thứ mấy trong nhà (1 = Con cả):</label>
-                            <input type="number" id="m-thu-tu" class="easy-input" min="1" max="30" value="1">
+                            <label class="easy-label" for="m-thu-bac-preset">6. Thứ bậc trong gia đình (Từ anh/chị cả xuống em út):</label>
+                            <div style="display:flex; gap:8px; align-items:stretch;">
+                                <select id="m-thu-bac-preset" class="easy-input" style="flex:1;">
+                                    <option value="1">1 - Con trưởng (Anh/Chị cả)</option>
+                                    <option value="2">2 - Con thứ hai</option>
+                                    <option value="3">3 - Con thứ ba</option>
+                                    <option value="4">4 - Con thứ tư</option>
+                                    <option value="5">5 - Con thứ năm</option>
+                                    <option value="6">6 - Con thứ sáu</option>
+                                    <option value="7">7 - Con thứ bảy</option>
+                                    <option value="8">8 - Con thứ tám</option>
+                                    <option value="9">9 - Con thứ chín</option>
+                                    <option value="10">10 - Con thứ mười</option>
+                                    <option value="custom">Số thứ tự khác (nhập ô bên phải)</option>
+                                </select>
+                                <input type="number" id="m-thu-tu" class="easy-input" min="1" max="30" value="1" style="width:86px; text-align:center;" title="Số thứ tự con trong gia đình">
+                            </div>
                         </div>
 
                         <div>
@@ -463,7 +478,7 @@
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
                     <div>
                         <div class="easy-card-title" style="margin-bottom:2px;">📋 DANH SÁCH THÀNH VIÊN HIỆN CÓ</div>
-                        <div style="font-size:0.94rem; color:var(--text-muted);">Muốn sửa ai thì bấm nút <strong>"✏️ Sửa"</strong> ở dòng của người đó.</div>
+                        <div style="font-size:0.94rem; color:var(--text-muted);">Muốn sửa ai bấm <strong>"✏️ Sửa"</strong>; muốn đổi thứ tự anh chị em cùng Cha/Mẹ từ trên xuống dưới bấm mũi tên <strong>"⬆️ Lên" / "⬇️ Xuống"</strong>.</div>
                     </div>
                     <input type="text" id="admin-filter-input" class="easy-input" style="max-width:360px;" placeholder="🔍 Gõ tên để tìm nhanh...">
                 </div>

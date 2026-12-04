@@ -35,7 +35,7 @@ window.GIA_PHA_CONFIG = {
     },
     db_name: "GiaPhaHoTranVN2111DB",
     storage_prefix: "hotran_vn2111_",
-    data_version: "2026.12.04-v5-lang-nam-canh-cu-vuong-137"
+    data_version: "2026.12.04-v6-card-clean-sibling-order"
 };
 
 /**
@@ -3371,13 +3371,193 @@ class FamilyDataManager {
         this.initialized = true;
     }
 
+    /**
+     * Trích xuất thứ bậc từ danh xưng truyền thống (Con trưởng, Chị cả, Thứ 1, Thứ 2, Tam nam, Em út...)
+     */
+    extractTitleRank(m) {
+        if (!m) return null;
+        const txt = this.normalizeVietnamese((m.ten_hieu || "") + " " + (m.thu_bac || ""));
+        if (!txt) return null;
+        const numMatch = txt.match(/\b(?:thu|con thu)\s*(\d{1,2})\b/);
+        if (numMatch) return parseInt(numMatch[1], 10);
+        if (/\b(?:con truong|truong nam|truong nu|chi ca|anh ca|con ca|thu nhat)\b/.test(txt)) return 1;
+        if (/\b(?:thu hai|thu nam|thu nu|nhi nam|nhi nu)\b/.test(txt)) return 2;
+        if (/\b(?:thu ba|tam nam|tam nu)\b/.test(txt)) return 3;
+        if (/\b(?:thu tu|tu nam|tu nu)\b/.test(txt)) return 4;
+        if (/\b(?:thu nam)\b/.test(txt)) return 5;
+        if (/\b(?:thu sau)\b/.test(txt)) return 6;
+        if (/\b(?:thu bay)\b/.test(txt)) return 7;
+        if (/\b(?:thu tam)\b/.test(txt)) return 8;
+        if (/\b(?:thu chin)\b/.test(txt)) return 9;
+        if (/\b(?:em ut|con ut|ut nam|ut nu)\b/.test(txt)) return 900;
+        return null;
+    }
+
+    /**
+     * Trích xuất mốc thời gian sinh (YYYYMMDD) để xếp anh/chị sinh trước đứng trước em sinh sau
+     */
+    extractBirthSortValue(m) {
+        if (!m || !m.ngay_sinh) return null;
+        const s = String(m.ngay_sinh).trim();
+        if (!s) return null;
+        const dmy = s.match(/\b(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})\b/);
+        if (dmy) {
+            return parseInt(dmy[3], 10) * 10000 + parseInt(dmy[2], 10) * 100 + parseInt(dmy[1], 10);
+        }
+        const my = s.match(/\b(\d{1,2})[\/\-](\d{4})\b/);
+        if (my) {
+            return parseInt(my[2], 10) * 10000 + parseInt(my[1], 10) * 100 + 1;
+        }
+        const yOnly = s.match(/\b(1\d{3}|20\d{2})\b/);
+        if (yOnly) {
+            return parseInt(yOnly[1], 10) * 10000 + 601;
+        }
+        return null;
+    }
+
+    /**
+     * Lấy vị trí khai báo gốc trong data_gia_pha.js để giữ nguyên 100% thứ tự khai báo khi cần
+     */
+    getDeclarationIndex(m) {
+        if (!m) return 999999;
+        if (typeof m._declIdx === "number") return m._declIdx;
+        if (!this._defaultDeclMap && Array.isArray(window.DEFAULT_MEMBERS_HO_TRAN)) {
+            this._defaultDeclMap = new Map();
+            window.DEFAULT_MEMBERS_HO_TRAN.forEach((item, idx) => {
+                if (item && item.id) this._defaultDeclMap.set(item.id, idx);
+            });
+        }
+        if (this._defaultDeclMap && this._defaultDeclMap.has(m.id)) {
+            return this._defaultDeclMap.get(m.id);
+        }
+        const curIdx = this.members ? this.members.indexOf(m) : -1;
+        return curIdx >= 0 ? 100000 + curIdx : 999999;
+    }
+
+    /**
+     * QUY TẮC KHÓA CỨNG SẮP XẾP ANH CHỊ EM CÙNG CHA/MẸ (TỪ CAO XUỐNG THẤP / TỪ TRÁI SANG PHẢI):
+     * - Ưu tiên 1: Trường thứ tự con (thu_tu / childOrder / order / rank) & danh xưng thứ bậc (Con trưởng, Thứ 1, Thứ 2...)
+     * - Ưu tiên 2: Ngày/năm sinh (sinh trước đứng trước)
+     * - Ưu tiên 3: Đúng thứ tự khai báo trong mảng data_gia_pha.js (tuyệt đối không đảo lộn theo bảng chữ cái ID)
+     */
+    compareSiblings(a, b) {
+        const rawOrderA = Number(a?.thu_tu ?? a?.childOrder ?? a?.order ?? a?.rank) || 0;
+        const rawOrderB = Number(b?.thu_tu ?? b?.childOrder ?? b?.order ?? b?.rank) || 0;
+
+        if (rawOrderA > 0 && rawOrderB > 0 && rawOrderA !== rawOrderB) {
+            return rawOrderA - rawOrderB;
+        }
+
+        const titleRankA = this.extractTitleRank(a);
+        const titleRankB = this.extractTitleRank(b);
+        const effRankA = rawOrderA > 0 ? rawOrderA : titleRankA;
+        const effRankB = rawOrderB > 0 ? rawOrderB : titleRankB;
+        if (effRankA !== null && effRankB !== null && effRankA !== effRankB) {
+            return effRankA - effRankB;
+        }
+        if (titleRankA !== null && titleRankB !== null && titleRankA !== titleRankB) {
+            return titleRankA - titleRankB;
+        }
+
+        const birthA = this.extractBirthSortValue(a);
+        const birthB = this.extractBirthSortValue(b);
+        if (birthA !== null && birthB !== null && birthA !== birthB) {
+            return birthA - birthB;
+        }
+
+        return this.getDeclarationIndex(a) - this.getDeclarationIndex(b);
+    }
+
+    /**
+     * Chuẩn hóa dòng trạng thái trên thẻ thành viên toàn hệ thống:
+     * - Người còn sống: KHÔNG hiện "Còn tại thế" / "Tại thế"; có ngày/năm sinh chỉ hiện "• Sinh ...", không có thì để trống ""
+     * - Người đã mất: Hiện trang trọng "✦ Tiền nhân • Đã khuất" (kèm năm mất nếu có)
+     */
+    formatMemberCardStatus(member, isPrivacyMode = false) {
+        if (!member) return "";
+        if (member.con_song) {
+            if (isPrivacyMode) return "";
+            const birth = String(member.ngay_sinh || "").trim();
+            return birth ? `• Sinh ${birth}` : "";
+        }
+        const deathRaw = String(member.ngay_mat_duong || "").trim();
+        const yearMatch = deathRaw.match(/\b(\d{4})\b/);
+        const deathYear = yearMatch ? yearMatch[1] : deathRaw;
+        return deathYear ? `✦ Tiền nhân • Đã khuất (${deathYear})` : "✦ Tiền nhân • Đã khuất";
+    }
+
+    /**
+     * Rút gọn dòng phụ đề tự hiệu/danh hiệu trên thẻ sơ đồ, loại bỏ phần lặp tên nhánh ("Nhánh ông Vượng"...) để thẻ thoáng sạch
+     */
+    formatCleanCardSubtitle(member) {
+        if (!member) return "";
+        let raw = String(member.ten_hieu || member.danh_hieu || "").trim();
+        if (!raw) return "";
+        raw = raw
+            .replace(/\s*[—–\-•]\s*(?:Cành|Nhánh|Chi Họ Trần|Phân Nhánh)[^;()]*/gi, "")
+            .replace(/\s*\((?:Nhánh|Cành|Chi Họ Trần)[^)]*\)/gi, "")
+            .replace(/^Đời\s*(?:thứ\s*)?\d+\s*(?:[—–\-•].*)?$/i, "")
+            .replace(/^Hậu\s*duệ\s*Đời\s*(?:thứ\s*)?\d+\s*(?:[—–\-•].*)?$/i, "")
+            .trim();
+        return raw;
+    }
+
     sortMembers() {
+        if (!Array.isArray(this.members) || !this.members.length) return;
+
+        // Ghi nhận chỉ số khai báo ban đầu nếu chưa có
+        this.members.forEach((m, idx) => {
+            if (m && typeof m._declIdx !== "number") {
+                m._declIdx = this.getDeclarationIndex(m) < 100000 ? this.getDeclarationIndex(m) : (100000 + idx);
+            }
+        });
+
+        // Dựng cây phân cấp tạm để gán thứ tự gia đình (_lineageOrder): Con cùng Cha/Mẹ luôn đứng liền nhau từ Anh/Chị cả xuống Em út
+        const idMap = new Map();
+        const childrenMap = new Map();
+        this.members.forEach(m => {
+            if (m && m.id) idMap.set(m.id, m);
+        });
+
+        const roots = [];
+        this.members.forEach(m => {
+            if (!m) return;
+            if (m.parent_id && idMap.has(m.parent_id)) {
+                if (!childrenMap.has(m.parent_id)) childrenMap.set(m.parent_id, []);
+                childrenMap.get(m.parent_id).push(m);
+            } else {
+                roots.push(m);
+            }
+        });
+
+        roots.sort((a, b) => {
+            const gDiff = (Number(a.doi_thu) || 1) - (Number(b.doi_thu) || 1);
+            if (gDiff !== 0) return gDiff;
+            return this.compareSiblings(a, b);
+        });
+
+        childrenMap.forEach(list => {
+            list.sort((a, b) => this.compareSiblings(a, b));
+        });
+
+        let seq = 0;
+        const visited = new Set();
+        const walk = (node) => {
+            if (!node || visited.has(node.id)) return;
+            visited.add(node.id);
+            node._lineageOrder = seq++;
+            const kids = childrenMap.get(node.id) || [];
+            kids.forEach(walk);
+        };
+        roots.forEach(walk);
+        this.members.forEach(m => {
+            if (m && !visited.has(m.id)) m._lineageOrder = seq++;
+        });
+
         this.members.sort((a, b) => {
             const genDiff = (Number(a.doi_thu) || 0) - (Number(b.doi_thu) || 0);
             if (genDiff !== 0) return genDiff;
-            const orderDiff = (Number(a.thu_tu) || 99) - (Number(b.thu_tu) || 99);
-            if (orderDiff !== 0) return orderDiff;
-            return String(a.id).localeCompare(String(b.id));
+            return (a._lineageOrder ?? 999999) - (b._lineageOrder ?? 999999);
         });
     }
 
@@ -3392,7 +3572,7 @@ class FamilyDataManager {
     getChildren(parentId) {
         return this.members
             .filter(m => m.parent_id === parentId)
-            .sort((a, b) => (Number(a.thu_tu) || 99) - (Number(b.thu_tu) || 99));
+            .sort((a, b) => this.compareSiblings(a, b));
     }
 
     isMemberInBranch(member, branch) {
@@ -3452,7 +3632,7 @@ class FamilyDataManager {
 
         const sortTree = (node) => {
             if (node.children && node.children.length > 0) {
-                node.children.sort((a, b) => (Number(a.thu_tu) || 99) - (Number(b.thu_tu) || 99));
+                node.children.sort((a, b) => this.compareSiblings(a, b));
                 node.children.forEach(sortTree);
             }
         };
@@ -3529,12 +3709,49 @@ class FamilyDataManager {
         if (idx >= 0) {
             this.members[idx] = { ...this.members[idx], ...memberData };
         } else {
+            memberData._declIdx = 100000 + this.members.length;
             this.members.push(memberData);
         }
         this.sortMembers();
         this.writeSyncedLocalStorage(this.members);
         await window.IDBStorage.putMember(this.getMemberById(memberData.id));
         return true;
+    }
+
+    /**
+     * Đổi vị trí thứ bậc Lên (-1) hoặc Xuống (+1) giữa các anh chị em cùng Cha/Mẹ
+     */
+    async moveSiblingOrder(memberId, direction) {
+        const target = this.getMemberById(memberId);
+        if (!target) throw new Error("Không tìm thấy thành viên cần đổi thứ tự.");
+
+        const siblings = this.members
+            .filter(m => (m.parent_id || null) === (target.parent_id || null) && Number(m.doi_thu) === Number(target.doi_thu))
+            .sort((a, b) => this.compareSiblings(a, b));
+
+        const curIdx = siblings.findIndex(s => s.id === memberId);
+        const swapIdx = curIdx + (direction < 0 ? -1 : 1);
+        if (curIdx < 0 || swapIdx < 0 || swapIdx >= siblings.length) {
+            return { moved: false, newOrder: curIdx + 1, totalSiblings: siblings.length };
+        }
+
+        const swappedSibling = siblings[swapIdx];
+        siblings[curIdx] = swappedSibling;
+        siblings[swapIdx] = target;
+
+        for (let i = 0; i < siblings.length; i++) {
+            siblings[i].thu_tu = i + 1;
+            await window.IDBStorage.putMember(siblings[i]);
+        }
+
+        this.sortMembers();
+        this.writeSyncedLocalStorage(this.members);
+        return {
+            moved: true,
+            newOrder: swapIdx + 1,
+            totalSiblings: siblings.length,
+            swappedWith: swappedSibling
+        };
     }
 
     async deleteMember(id) {
@@ -3660,7 +3877,13 @@ class FamilyDataManager {
             ...window.GIA_PHA_CONFIG,
             data_version: "backup-" + new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-")
         }, null, 4);
-        const membersJson = JSON.stringify(this.members, null, 4);
+        const cleanExportMembers = this.members.map(m => {
+            const copy = { ...m };
+            delete copy._declIdx;
+            delete copy._lineageOrder;
+            return copy;
+        });
+        const membersJson = JSON.stringify(cleanExportMembers, null, 4);
 
         const suKyJson = window.SU_KY_VUONG_TRIEU_TRAN
             ? `\nwindow.SU_KY_VUONG_TRIEU_TRAN = ${JSON.stringify(window.SU_KY_VUONG_TRIEU_TRAN, null, 4)};\n`

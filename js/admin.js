@@ -167,10 +167,22 @@
         }
 
         tbody.innerHTML = list.map(m => {
-            const parent = m.parent_id ? window.familyDataManager.getMemberById(m.parent_id) : null;
+            const dm = window.familyDataManager;
+            const parent = m.parent_id ? dm.getMemberById(m.parent_id) : null;
+            const siblings = m.parent_id
+                ? dm.getChildren(m.parent_id)
+                : dm.getAllMembers().filter(x => !x.parent_id && Number(x.doi_thu) === Number(m.doi_thu));
+            const sibIdx = siblings.findIndex(s => s.id === m.id);
+            const canMoveUp = sibIdx > 0;
+            const canMoveDown = sibIdx >= 0 && sibIdx < siblings.length - 1;
+            const displayOrder = sibIdx >= 0 ? (sibIdx + 1) : (m.thu_tu || 1);
+
             return `
                 <tr>
-                    <td><strong>Đời ${m.doi_thu}</strong></td>
+                    <td>
+                        <strong>Đời ${m.doi_thu}</strong>
+                        <div style="font-size:0.84rem; color:var(--gold-bronze); font-weight:700;">Thứ ${displayOrder}${siblings.length > 1 ? `/${siblings.length}` : ""}</div>
+                    </td>
                     <td>
                         <strong style="font-size:1.05rem; color:var(--lacquer-primary);">${escapeHtml(m.ho_ten)}</strong>
                         ${m.truc_chinh ? '<span class="badge-pill badge-mainline" style="margin-left:4px;">★ Trục Chính</span>' : ""}
@@ -180,9 +192,11 @@
                     <td>${escapeHtml(m.gioi_tinh)}</td>
                     <td>${parent ? escapeHtml(parent.ho_ten) : "<em>Thủy Tổ</em>"}</td>
                     <td><strong>${escapeHtml(m.chi_nhanh)}</strong></td>
-                    <td>${m.con_song ? "🟢 Còn sống" : `🕊️ Đã mất ${m.ngay_mat_am ? "(" + escapeHtml(m.ngay_mat_am) + " ÂL)" : ""}`}</td>
+                    <td>${m.con_song ? `🟢 Còn sống${m.ngay_sinh ? " (Sinh " + escapeHtml(m.ngay_sinh) + ")" : ""}` : `✦ Tiền nhân • Đã khuất ${m.ngay_mat_am ? "(" + escapeHtml(m.ngay_mat_am) + " ÂL)" : ""}`}</td>
                     <td>
-                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                            <button type="button" class="btn-row-action" style="background:#EFF6FF; color:#1E40AF; border-color:#93C5FD; padding:6px 10px; ${canMoveUp ? "" : "opacity:0.38; cursor:not-allowed;"}" ${canMoveUp ? "" : "disabled"} title="Đưa lên trên anh/chị liền kề (cùng Cha/Mẹ)" onclick="window.adminMoveMemberOrder('${escapeHtml(m.id)}', -1)">⬆️ Lên</button>
+                            <button type="button" class="btn-row-action" style="background:#EFF6FF; color:#1E40AF; border-color:#93C5FD; padding:6px 10px; ${canMoveDown ? "" : "opacity:0.38; cursor:not-allowed;"}" ${canMoveDown ? "" : "disabled"} title="Đưa xuống dưới em liền kề (cùng Cha/Mẹ)" onclick="window.adminMoveMemberOrder('${escapeHtml(m.id)}', 1)">⬇️ Xuống</button>
                             <button type="button" class="btn-row-action" style="background:#FEF3C7; color:#78350F;" onclick="window.adminEditMember('${escapeHtml(m.id)}')">✏️ Sửa</button>
                             <button type="button" class="btn-row-action" style="background:#FEE2E2; color:#991B1B; border-color:#FCA5A5;" onclick="window.adminDeleteMember('${escapeHtml(m.id)}')">🗑️ Xóa</button>
                         </div>
@@ -322,18 +336,52 @@
         `).join("");
     }
 
+    function syncThuBacPresetFromNumber(orderVal) {
+        const preset = document.getElementById("m-thu-bac-preset");
+        if (!preset) return;
+        const num = parseInt(orderVal, 10) || 1;
+        preset.value = (num >= 1 && num <= 10) ? String(num) : "custom";
+    }
+
     function resetForm() {
         const form = document.getElementById("member-form");
         if (form) form.reset();
         document.getElementById("m-id").value = "";
         document.getElementById("m-doi-thu").value = "24";
         document.getElementById("m-thu-tu").value = "1";
+        syncThuBacPresetFromNumber(1);
         document.getElementById("m-con-song").value = "true";
         document.getElementById("form-mode-title").textContent = "➕ THÊM NGƯỜI MỚI VÀO GIA PHẢ";
         const session = window.authManager.getCurrentSession();
         populateBranchSelect(session && !window.authManager.isTongQuan() ? session.scope_branch : "Chi Họ Trần Lãng Nam");
         populateParentSelect("", "");
     }
+
+    window.adminMoveMemberOrder = async function (id, direction) {
+        const m = window.familyDataManager.getMemberById(id);
+        if (!m) return;
+        if (!window.authManager.canManageMember(m)) {
+            toast("Tài khoản của Bác/Anh/Chị chỉ được sắp xếp thứ tự trong Chi mình phụ trách!", "error");
+            return;
+        }
+        try {
+            const res = await window.familyDataManager.moveSiblingOrder(id, direction);
+            if (!res.moved) {
+                toast("Thành viên này đã ở vị trí đầu/cuối trong anh chị em cùng Cha/Mẹ!", "info");
+                return;
+            }
+            await window.authManager.logAudit({
+                action: "Sửa",
+                branch: m.chi_nhanh,
+                target: `${m.ho_ten} (Đời ${m.doi_thu})`,
+                details: `Đổi thứ bậc trong gia đình của ${m.ho_ten} sang Thứ ${res.newOrder}/${res.totalSiblings}`
+            });
+            await refreshDashboard();
+            toast(`Đã xếp "${m.ho_ten}" sang vị trí Thứ ${res.newOrder}/${res.totalSiblings} trong gia đình và đồng bộ sang Phả Đồ!`);
+        } catch (err) {
+            toast(err.message, "error");
+        }
+    };
 
     window.adminEditMember = function (id) {
         const m = window.familyDataManager.getMemberById(id);
@@ -349,6 +397,7 @@
         document.getElementById("m-gioi-tinh").value = m.gioi_tinh || "Nam";
         document.getElementById("m-doi-thu").value = m.doi_thu || 1;
         document.getElementById("m-thu-tu").value = m.thu_tu || 1;
+        syncThuBacPresetFromNumber(m.thu_tu || 1);
         populateBranchSelect(m.chi_nhanh || "Chi Họ Trần Lãng Nam");
         document.getElementById("m-truc-chinh").checked = !!m.truc_chinh;
         document.getElementById("m-con-song").value = m.con_song ? "true" : "false";
@@ -494,7 +543,21 @@
             if (params.get("edit")) window.adminEditMember(params.get("edit"));
         });
 
-        // Tự động điền Đời thứ = Đời Cha/Mẹ + 1 & Chi nhánh khi chọn Cha/Mẹ (giúp bà con không sợ nhầm số đời!)
+        // Đồng bộ 2 chiều giữa ô chọn Thứ bậc trong gia đình (#m-thu-bac-preset) và ô số (#m-thu-tu)
+        document.getElementById("m-thu-bac-preset")?.addEventListener("change", (e) => {
+            const val = e.target.value;
+            const numInput = document.getElementById("m-thu-tu");
+            if (val !== "custom" && numInput) {
+                numInput.value = val;
+            } else if (numInput) {
+                numInput.focus();
+            }
+        });
+        document.getElementById("m-thu-tu")?.addEventListener("input", (e) => {
+            syncThuBacPresetFromNumber(e.target.value);
+        });
+
+        // Tự động điền Đời thứ = Đời Cha/Mẹ + 1 & Thứ bậc tiếp theo & Chi nhánh khi chọn Cha/Mẹ
         document.getElementById("m-parent-id")?.addEventListener("change", (e) => {
             const parentId = e.target.value;
             if (!parentId) return;
@@ -503,7 +566,9 @@
             document.getElementById("m-doi-thu").value = (Number(p.doi_thu) || 1) + 1;
             const existingChildren = window.familyDataManager.getChildren(parentId);
             if (!document.getElementById("m-id").value) {
-                document.getElementById("m-thu-tu").value = existingChildren.length + 1;
+                const nextOrd = existingChildren.length + 1;
+                document.getElementById("m-thu-tu").value = nextOrd;
+                syncThuBacPresetFromNumber(nextOrd);
             }
             if (window.authManager.canManageBranch(p.chi_nhanh)) {
                 populateBranchSelect(p.chi_nhanh);

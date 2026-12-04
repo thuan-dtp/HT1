@@ -198,7 +198,7 @@ class ClassicTree {
             .attr("stroke-width", 0.75)
             .attr("stroke-opacity", d => d.data.truc_chinh ? 0.8 : 0.45);
 
-        // Huy hiệu Đời thứ
+        // Huy hiệu Đời thứ ở góc trên bên trái (Đã lược bỏ nhãn nhánh ở góc trên bên phải cho thẻ thoáng sạch)
         nodeEnter.append("rect")
             .attr("x", -this.nodeWidth / 2 + 7)
             .attr("y", -this.nodeHeight / 2 + 6)
@@ -216,28 +216,16 @@ class ClassicTree {
             .attr("font-weight", "800")
             .text(d => `ĐỜI ${d.data.doi_thu}`);
 
-        // Nhãn nhánh / Trục Chính góc phải
-        nodeEnter.append("text")
-            .attr("x", this.nodeWidth / 2 - 8)
-            .attr("y", -this.nodeHeight / 2 + 17)
-            .attr("text-anchor", "end")
-            .attr("fill", d => d.data.truc_chinh ? "#FFE49E" : "#E6CE93")
-            .attr("font-size", "9.2px")
-            .attr("font-weight", "700")
-            .text(d => {
-                if (d.data.truc_chinh) return "★ Trục Chính";
-                const b = String(d.data.chi_nhanh || "");
-                if (b.includes(" - ")) return b.split(" - ").pop();
-                if (b.includes("Lãng Nam") || b.includes("L\u00E0ng Nam")) return "Chi Lãng Nam";
-                if (b.startsWith("Chi 1")) return "Chi 1 Đông A";
-                if (b.startsWith("Chi 2")) return "Chi 2 Đông A";
-                return b.length > 16 ? b.slice(0, 15) + "…" : b;
-            });
-
         // Họ và tên
         nodeEnter.append("text")
             .attr("x", 0)
-            .attr("y", 3)
+            .attr("y", d => {
+                const sub = window.familyDataManager.formatCleanCardSubtitle(d.data);
+                const st = window.familyDataManager.formatMemberCardStatus(d.data, window.isPrivacyMode);
+                if (!sub && !st) return 10;
+                if (!st) return 5;
+                return 3;
+            })
             .attr("text-anchor", "middle")
             .attr("fill", "#FFFFFF")
             .attr("font-size", "13.2px")
@@ -247,35 +235,30 @@ class ClassicTree {
                 return name.length > 23 ? name.substring(0, 21) + "…" : name;
             });
 
-        // Tự hiệu / Danh hiệu ngắn
+        // Tự hiệu / Thứ bậc ngắn gọn (không lặp nhãn nhánh)
         nodeEnter.append("text")
             .attr("x", 0)
-            .attr("y", 19)
+            .attr("y", d => {
+                const st = window.familyDataManager.formatMemberCardStatus(d.data, window.isPrivacyMode);
+                return st ? 19 : 23;
+            })
             .attr("text-anchor", "middle")
             .attr("fill", "#F3D06B")
             .attr("font-size", "9.8px")
             .attr("font-style", "italic")
             .text(d => {
-                const sub = d.data.ten_hieu || d.data.danh_hieu || "";
+                const sub = window.familyDataManager.formatCleanCardSubtitle(d.data);
                 return sub.length > 28 ? sub.substring(0, 26) + "…" : sub;
             });
 
-        // Năm sinh / Kỵ nhật
+        // Dòng trạng thái chuẩn hóa (Người sống: chỉ hiện ngày/năm sinh hoặc để trống; Người mất: ✦ Tiền nhân • Đã khuất)
         nodeEnter.append("text")
             .attr("x", 0)
             .attr("y", 33)
             .attr("text-anchor", "middle")
             .attr("fill", "#F7E6C4")
             .attr("font-size", "9.5px")
-            .text(d => {
-                if (d.data.con_song) {
-                    if (window.isPrivacyMode) return "● Còn tại thế";
-                    return d.data.ngay_sinh ? `● Sinh ${d.data.ngay_sinh} • Tại thế` : "● Còn tại thế";
-                }
-                const b = d.data.ngay_sinh ? `${d.data.ngay_sinh}` : "Tiền nhân";
-                const k = d.data.ngay_mat_am ? ` • Kỵ ${d.data.ngay_mat_am} ÂL` : " • Đã khuất";
-                return `✦ ${b}${k}`;
-            });
+            .text(d => window.familyDataManager.formatMemberCardStatus(d.data, window.isPrivacyMode));
 
         // Nút thu gọn / mở rộng nhánh (+ / -)
         const collapseBtn = nodeEnter.append("g")
