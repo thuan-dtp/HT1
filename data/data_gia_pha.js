@@ -35,7 +35,7 @@ window.GIA_PHA_CONFIG = {
     },
     db_name: "GiaPhaHoTranVN2111DB",
     storage_prefix: "hotran_vn2111_",
-    data_version: "2026.12.04-v3-su-ky-vuong-trieu-tran"
+    data_version: "2026.12.04-v4-chinh-su-di-san-nha-tran"
 };
 
 /**
@@ -44,7 +44,7 @@ window.GIA_PHA_CONFIG = {
 window.SU_KY_VUONG_TRIEU_TRAN = {
     khai_quat: "Vương triều Trần trị vì 175 năm chính thống (1225 – 1400) với 12 đời Hoàng đế và 6 năm Hậu Trần (1407 – 1413) với 2 vị Hoàng đế kháng Minh — đỉnh cao rực rỡ của văn minh Đại Việt: Vừa có Phật Hoàng Trần Nhân Tông, vừa có Đức Thánh Trần Hưng Đạo Đại Vương.",
     chinh_su: [
-        { stt: 1, ten_sach: "Đại Việt Sử Ký Toàn Thư", tac_gia: "Lê Văn Hưu, Phan Phu Tiên, Ngô Sĩ Liên", ghi_chu: "Bộ quốc sử chính thống chép trọn vẹn thế thứ, niên biểu, chiếu chế và võ công 12 đời vua Trần cùng 3 lần đại thắng Nguyên Mông." },
+        { stt: 1, ten_sach: "Đại Việt Sử Ký Toàn Thư", tac_gia: "Lê Văn Hưu, Phan Phu Tiên, Ngô Sĩ Liên", ghi_chu: "Bộ quốc sử chính thống chép trọn vẹn thế thứ từ Thủy Tổ Trần Kinh (Ý Tổ Hoàng Đế), niên biểu, chiếu chế và võ công 12 đời vua Trần cùng 3 lần đại thắng Nguyên Mông." },
         { stt: 2, ten_sach: "Khâm Định Việt Sử Thông Giám Cương Mục", tac_gia: "Quốc sử quán triều Nguyễn", ghi_chu: "Bộ sử biên niên khảo cứu, đối chiếu chi tiết các điển chương, cương vực, địa danh và nhân vật lịch sử thời Trần." },
         { stt: 3, ten_sach: "An Nam Chí Lược", tac_gia: "Lê Tắc", ghi_chu: "Tư liệu đương thời thế kỷ XIII – XIV ghi nhận phong tục, văn chương, bang giao và tiềm lực Đại Việt thời Trần." },
         { stt: 4, ten_sach: "Việt Sử Tiêu Án", tac_gia: "Ngô Thì Sĩ", ghi_chu: "Bộ sử bình luận sắc sảo về phép trị nước, trọng hiền tài và hào khí quân dân thời Đông A." },
@@ -53,9 +53,9 @@ window.SU_KY_VUONG_TRIEU_TRAN = {
         { stt: 7, ten_sach: "Dư Địa Chí & Bình Ngô Đại Cáo", tac_gia: "Nguyễn Trãi (ngoại tôn Đại tư đồ Trần Nguyên Đán)", ghi_chu: "Khẳng định cương vực văn hiến Đại Việt và lưu danh chiến công 'Cửa Hàm Tử bắt sống Toa Đô, sông Bạch Đằng giết tươi Ô Mã'." }
     ],
     vua_chinh_thong: [
-        { stt: 1, member_id: "TT_05", mieu_hieu: "Trần Thái Tông", ten_huy: "Trần Cảnh", nam_sinh_mat: "1218 – 1277", tri_vi: "1225 – 1258", so_nam: "33 năm", thuong_hoang: "1258 – 1277", nien_hieu: "Kiến Trung, Thiên Ứng Chính Bình, Nguyên Phong", cong_nghiep: "Khai sáng vương triều Trần, định lập luật pháp — khoa cử, đại thắng Nguyên Mông lần 1 (1258)." },
-        { stt: 2, member_id: "TST_06", mieu_hieu: "Trần Thánh Tông", ten_huy: "Trần Hoảng", nam_sinh_mat: "1240 – 1290", tri_vi: "1258 – 1278", so_nam: "20 năm", thuong_hoang: "1278 – 1290", nien_hieu: "Thiệu Long, Bảo Phù", cong_nghiep: "Trọng dụng hiền tài, hòa mục tôn thất, củng cố quốc phòng, chủ trì Hội nghị Diên Hồng." },
-        { stt: 3, member_id: "TNT_07", mieu_hieu: "Trần Nhân Tông (Đức Phật Hoàng)", ten_huy: "Trần Khâm", nam_sinh_mat: "1258 – 1308", tri_vi: "1278 – 1293", so_nam: "15 năm", thuong_hoang: "1293 – 1308", nien_hieu: "Thiệu Bảo, Trùng Hưng", cong_nghiep: "Đại thắng Nguyên Mông lần 2 & 3 (1285, 1288), sáng lập Thiền phái Trúc Lâm Yên Tử (Đức Phật Hoàng)." },
+        { stt: 1, member_id: "TT_05", mieu_hieu: "Trần Thái Tông", ten_huy: "Trần Cảnh", nam_sinh_mat: "1218 – 1277", tri_vi: "1225 – 1258", so_nam: "33 năm", thuong_hoang: "1258 – 1277", nien_hieu: "Kiến Trung, Thiên Ứng Chính Bình, Nguyên Phong", cong_nghiep: "Vua khai quốc, đại thắng Nguyên Mông lần 1 (1258), định chế độ Thái thượng hoàng, đặt lệ thi Tam khôi (1247)." },
+        { stt: 2, member_id: "TST_06", mieu_hieu: "Trần Thánh Tông", ten_huy: "Trần Hoảng", nam_sinh_mat: "1240 – 1290", tri_vi: "1258 – 1278", so_nam: "20 năm", thuong_hoang: "1278 – 1290", nien_hieu: "Thiệu Long, Bảo Phù", cong_nghiep: "Nhân từ thương dân, lập Quốc Tử Viện, chỉ đạo biên soạn bộ quốc sử Đại Việt Sử Ký (1272), cùng đánh thắng Nguyên Mông." },
+        { stt: 3, member_id: "TNT_07", mieu_hieu: "Trần Nhân Tông (Đức Phật Hoàng)", ten_huy: "Trần Khâm", nam_sinh_mat: "1258 – 1308", tri_vi: "1278 – 1293", so_nam: "15 năm", thuong_hoang: "1293 – 1308", nien_hieu: "Thiệu Bảo, Trùng Hưng", cong_nghiep: "Tổ chức Hội nghị Diên Hồng, đại thắng Nguyên Mông lần 2 & 3 (1285, 1288), sáng lập Thiền phái Trúc Lâm Yên Tử (Đức Phật Hoàng)." },
         { stt: 4, member_id: "TAT_08", mieu_hieu: "Trần Anh Tông", ten_huy: "Trần Thuyên", nam_sinh_mat: "1276 – 1320", tri_vi: "1293 – 1314", so_nam: "21 năm", thuong_hoang: "1314 – 1320", nien_hieu: "Hưng Long", cong_nghiep: "Giữ vững thái bình thịnh trị, mở mang bờ cõi phía Nam (Châu Ô, Châu Lý năm 1306)." },
         { stt: 5, member_id: "TMT_09", mieu_hieu: "Trần Minh Tông", ten_huy: "Trần Mạnh", nam_sinh_mat: "1300 – 1357", tri_vi: "1314 – 1329", so_nam: "15 năm", thuong_hoang: "1329 – 1357", nien_hieu: "Đại Khánh, Khai Thái", cong_nghiep: "Duy trì kỷ cương văn hiến, trọng dụng danh nho Chu Văn An cùng các bậc hiền thần." },
         { stt: 6, member_id: "THT_10", mieu_hieu: "Trần Hiến Tông", ten_huy: "Trần Vượng", nam_sinh_mat: "1319 – 1341", tri_vi: "1329 – 1341", so_nam: "12 năm", thuong_hoang: "—", nien_hieu: "Khai Hựu", cong_nghiep: "Giữ yên bờ cõi, phát triển nông nghiệp và giáo dục thái bình." },
@@ -69,6 +69,32 @@ window.SU_KY_VUONG_TRIEU_TRAN = {
     vua_hau_tran: [
         { stt: 1, member_id: "TGDD_11", mieu_hieu: "Giản Định Đế", ten_huy: "Trần Ngỗi", quan_he: "Con thứ vua Trần Nghệ Tông (Đời 11)", tri_vi: "1407 – 1409", so_nam: "2 năm", nien_hieu: "Hưng Khánh", cong_nghiep: "Dựng cờ khởi nghĩa tại Mô Độ (Ninh Bình) lập nhà Hậu Trần kháng chiến chống quân xâm lược nhà Minh, đại thắng trận Bô Cô (1408)." },
         { stt: 2, member_id: "TTQD_12", mieu_hieu: "Trùng Quang Đế", ten_huy: "Trần Quý Khoáng", quan_he: "Cháu nội vua Trần Nghệ Tông, con Trang Định Vương Trần Ngạc (Đời 12)", tri_vi: "1409 – 1413", so_nam: "4 năm", nien_hieu: "Trùng Quang", cong_nghiep: "Kiên cường lãnh đạo cuộc kháng chiến chống quân Minh suốt 4 năm; khi sa vào tay giặc quyết tuẫn tiết giữ trọn khí phách đế vương Đông A." }
+    ],
+    di_san_thoi_tran: [
+        {
+            stt: 1,
+            icon: "⚔️",
+            tieu_de: "Võ Công Vang Dội Hoàn Cầu: Ba Lần Đại Thắng Đế Quốc Nguyên Mông (1258, 1285, 1288)",
+            noi_dung: "Quân dân Đại Việt dưới sự lãnh đạo của các Vua Trần và Quốc Công Tiết Chế Hưng Đạo Đại Vương Trần Quốc Tuấn đã ba lần đánh tan đội quân xâm lược hùng mạnh bậc nhất thế giới thế kỷ XIII với các chiến công bất hủ tại Đông Bộ Đầu (1258), Chương Dương — Hàm Tử — Tây Kết — Vạn Kiếp (1285) và đại thắng Bạch Đằng Giang lịch sử (1288), giữ vững nền độc lập tự chủ của dân tộc."
+        },
+        {
+            stt: 2,
+            icon: "🌾",
+            tieu_de: "Quốc Kế Dân Sinh Ưu Việt: Chính Sách 'Ngụ Binh Ư Nông', 'Khoan Thư Sức Dân' & Trị Thủy Đê Đỉnh Nhĩ",
+            noi_dung: "Thực thi phép 'Ngụ binh ư nông' (thời bình cho quân lính luân phiên về quê cày cấy, khi có biến toàn dân thành đại quân tinh nhuệ), lấy phương châm 'Khoan thư sức dân để làm kế sâu rễ bền gốc' làm thượng sách giữ nước, đồng thời tổ chức đắp hệ thống đê quai vạc 'Đỉnh Nhĩ' quy mô lớn từ đầu nguồn sông Hồng đến tận cửa biển để trị thủy, bảo vệ mùa màng và mở rộng điền trang thái ấp."
+        },
+        {
+            stt: 3,
+            icon: "📜",
+            tieu_de: "Nền Quốc Học Rực Rỡ: Bộ Quốc Sử 'Đại Việt Sử Ký' (1272), Khoa Thi Tam Khôi (1247) & Chữ Nôm",
+            noi_dung: "Mở khoa thi Thái học sinh đầu tiên (1232), đặt danh hiệu Tam khôi (Trạng nguyên, Bảng nhãn, Thám hoa) năm 1247 để tuyển chọn hiền tài, thành lập Quốc Tử Viện và Quốc Học Viện; hoàn thành bộ quốc sử chính thống đầu tiên của dân tộc là 'Đại Việt Sử Ký' gồm 30 quyển do Lê Văn Hưu biên soạn năm 1272, và thúc đẩy sự phát triển rực rỡ của chữ Nôm cùng thơ phú tiếng Việt."
+        },
+        {
+            stt: 4,
+            icon: "🪷",
+            tieu_de: "Kết Tinh Tư Tưởng & Văn Hóa Dân Tộc: Thiền Phái Trúc Lâm Yên Tử & Tinh Thần Trung Nghĩa Đông A",
+            noi_dung: "Hội tụ hài hòa giữa đỉnh cao triết lý nhập thế từ bi 'Cư trần lạc đạo' của Thiền phái Trúc Lâm Yên Tử do Đức Phật Hoàng Trần Nhân Tông sáng lập với hào khí Đông A thượng võ, ý chí đại đoàn kết toàn dân tại Hội nghị Diên Hồng và tấm lòng đại trung nghĩa vì nước quên thân của Đức Thánh Trần Hưng Đạo Đại Vương."
+        }
     ]
 };
 
@@ -85,18 +111,18 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         chi_nhanh: "Trục Chính Thống",
         truc_chinh: true,
         ho_ten: "Trần Kinh",
-        ten_hieu: "Thủy Tổ Trần Tự Kinh",
+        ten_hieu: "Thủy Tổ Trần Tự Kinh — Ý Tổ Hoàng Đế (Truy tôn)",
         gioi_tinh: "Nam",
         ngay_sinh: "Đầu thế kỷ XII",
         con_song: false,
         ngay_mat_am: "18/01",
         ngay_mat_duong: "",
-        vo_chong: "Chính thất Phu nhân",
-        mo_phan: "Thôn Tức Mặc, phủ Thiên Trường (nay thuộc phường Lộc Vượng, TP. Nam Định)",
-        danh_hieu: "Đức Thủy Tổ Họ Trần Việt Nam — Tiền Hiền Tức Mặc",
+        vo_chong: "Mục Từ Hoàng Thái Hậu (Chính thất Phu nhân)",
+        mo_phan: "Hương Tức Mặc, phủ Thiên Trường (nay thuộc phường Lộc Vượng, TP. Nam Định)",
+        danh_hieu: "Đức Thủy Tổ Họ Trần Việt Nam — Ý Tổ Hoàng Đế",
         so_vang: true,
-        tieu_su: "Đức Thủy Tổ Họ Trần nguyên gốc đất Mân, sang cư ngụ tại hương Tức Mặc, phủ Thiên Trường (Nam Định). Sinh thời Cụ làm nghề chài lưới trên sông biển, tính tình hào sảng trượng nghĩa, chuộng điều nhân đức, mở mang điền địa, đặt nền móng phong thủy và thế đức muôn đời cho vương triều Đông A hiển hách.",
-        cong_duc: "Khai sáng cội nguồn Đại Tộc Họ Trần Việt Nam tại Tức Mặc — Thiên Trường; được các triều đại suy tôn Thủy Tổ Tiền Hiền Khai Khẩn."
+        tieu_su: "Theo Đại Việt Sử Ký Toàn Thư và Khâm Định Việt Sử Thông Giám Cương Mục, Đức Thủy Tổ Trần Kinh nguyên quán vùng Mân, sang định cư tại hương Tức Mặc, phủ Thiên Trường (Nam Định ngày nay), làm nghề đánh cá, tính tình chất phác hào sảng, tích đức hành thiện, đặt nền phúc đức sâu dày cho dòng họ Trần. Khi lập triều đại nhà Trần, Ngài được vua Trần Thái Tông truy tôn miếu hiệu là Ý Tổ Hoàng Đế.",
+        cong_duc: "Khai sáng cội nguồn Đại Tộc Họ Trần Việt Nam tại Tức Mặc — Thiên Trường; được vua Trần Thái Tông truy tôn là Ý Tổ Hoàng Đế."
     },
     {
         id: "TH_02",
@@ -106,18 +132,18 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         chi_nhanh: "Trục Chính Thống",
         truc_chinh: true,
         ho_ten: "Trần Hấp",
-        ten_hieu: "Đệ Nhị Thế Tổ — Ninh Tổ Hoàng Đế (truy tôn)",
+        ten_hieu: "Đệ Nhị Thế Tổ — Cung Tổ Hoàng Đế (Truy tôn)",
         gioi_tinh: "Nam",
         ngay_sinh: "Khoảng 1130",
         con_song: false,
         ngay_mat_am: "15/04",
         ngay_mat_duong: "",
-        vo_chong: "Thánh Từ Hoàng Thái Hậu (Phu nhân họ Vũ)",
+        vo_chong: "Ninh Từ Hoàng Thái Hậu (Phu nhân họ Vũ)",
         mo_phan: "Vùng đất Tam Đường, Lưu Xá, phủ Long Hưng (nay là huyện Hưng Hà, Thái Bình)",
-        danh_hieu: "Đệ Nhị Thế Cao Tổ",
+        danh_hieu: "Cung Tổ Hoàng Đế — Đệ Nhị Thế Cao Tổ",
         so_vang: true,
-        tieu_su: "Con trai Đức Thủy Tổ Trần Kinh. Nối nghiệp nghề sông nước, Cụ dời sang đất Thái Đường (Long Hưng, Thái Bình). Tương truyền Cụ tinh thông địa lý phong thủy, táng hài cốt thân phụ vào thế đất quý Tam Đường, từ đó gia tộc họ Trần phát tích rực rỡ.",
-        cong_duc: "Quy tụ dân cư, mở mang cơ nghiệp họ Trần tại vùng ngã ba sông Hóa — sông Luộc, tích lũy phúc đức sâu dày."
+        tieu_su: "Con trưởng Thủy Tổ Trần Kinh, tiếp nối nghiệp gia tộc tại vùng Hải Ấp — Tức Mặc, nổi tiếng nhân hậu hiếu nghĩa, chọn thế đất quý phát vương tại Tam Đường (Hưng Hà, Thái Bình ngày nay) để an táng thân phụ, từ đó gia tộc họ Trần phát tích rực rỡ. Được vương triều Trần truy tôn miếu hiệu là Cung Tổ Hoàng Đế.",
+        cong_duc: "Quy tụ dân cư vùng Hải Ấp — Tam Đường, bồi đắp cơ nghiệp và thế đức dòng họ; được truy tôn là Cung Tổ Hoàng Đế."
     },
     {
         id: "TL_03",
@@ -127,18 +153,18 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         chi_nhanh: "Trục Chính Thống",
         truc_chinh: true,
         ho_ten: "Trần Lý",
-        ten_hieu: "Nguyên Tổ Chiêu Vương — Minh Tự Trần Lý",
+        ten_hieu: "Chiêu Tổ Hoàng Đế (Nguyên Tổ Chiêu Vương) — Minh Tự Trần Lý",
         gioi_tinh: "Nam",
         ngay_sinh: "Khoảng 1155",
         con_song: false,
         ngay_mat_am: "10/08",
         ngay_mat_duong: "1210",
-        vo_chong: "Thánh Mẫu Tô Thị Từ (Tô Phu nhân, chị em với Tô Trung Từ)",
+        vo_chong: "Thánh Từ Hoàng Thái Hậu Tô Thị (chị em với Tô Trung Từ)",
         mo_phan: "Thái Đường Lăng, xã Tiến Đức, huyện Hưng Hà, tỉnh Thái Bình",
-        danh_hieu: "Nguyên Tổ Chiêu Vương (Truy tôn)",
+        danh_hieu: "Chiêu Tổ Hoàng Đế (Truy tôn)",
         so_vang: true,
-        tieu_su: "Con trai Cụ Trần Hấp, bậc hào trưởng có uy vọng lớn vùng Hải Ấp. Năm Kỷ Tỵ (1209), khi kinh thành Thăng Long có loạn Quách Bốc, Thái tử Lý Sảm chạy về Hải Ấp lánh nạn, Cụ Trần Lý đón rước phụng dưỡng chu đáo và kết thân hoàng tộc, được phong tước Minh Tự. Sau nhà Trần truy tôn là Nguyên Tổ Chiêu Vương.",
-        cong_duc: "Đặt nền móng chính trị — quân sự vững chắc đưa Họ Trần bước lên vũ đài gánh vác vận mệnh quốc gia Đại Việt."
+        tieu_su: "Con trưởng Cụ Trần Hấp, gây dựng thế lực hào kiệt hùng mạnh vùng Hải Ấp. Năm Kỷ Tỵ (1209), Cụ đón rước và gả con gái là Trần Thị Dung cho Thái tử Lý Sảm (vua Lý Huệ Tông), đem quân dẹp loạn Quách Bốc khôi phục kinh thành Thăng Long, được vua Lý phong tước Minh Tự và anh dũng hy sinh năm Canh Ngọ (1210). Được vương triều Trần truy tôn là Chiêu Tổ Hoàng Đế (Nguyên Tổ Hoàng Đế).",
+        cong_duc: "Dẹp loạn Quách Bốc cứu yên kinh thành Thăng Long, đặt nền móng chính trị — quân sự vững chắc đưa Họ Trần bước lên vũ đài lịch sử dân tộc."
     },
     {
         id: "TT_04",
@@ -148,7 +174,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         chi_nhanh: "Trục Chính Thống",
         truc_chinh: true,
         ho_ten: "Trần Thừa",
-        ten_hieu: "Thái Tổ Chiêu Đức Hoàng Đế",
+        ten_hieu: "Thượng Hoàng Trần Thừa — Thái Tổ Hoàng Đế (1184 – 1234)",
         gioi_tinh: "Nam",
         ngay_sinh: "1184",
         con_song: false,
@@ -156,10 +182,10 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_duong: "17/06/1234",
         vo_chong: "Thuận Từ Quốc Mẫu Lê Thị Thuận",
         mo_phan: "Thọ Lăng, Tam Đường, xã Tiến Đức, huyện Hưng Hà, tỉnh Thái Bình",
-        danh_hieu: "Thái Thượng Hoàng Đầu Tiên — Trần Thái Tổ",
+        danh_hieu: "Thượng Hoàng Trần Thừa — Thái Tổ Hoàng Đế",
         so_vang: true,
-        tieu_su: "Con trưởng Cụ Trần Lý. Làm Phụ quốc Thái úy thời cuối Lý, dẹp yên các thế lực cát cứ. Khi con thứ là Trần Cảnh lên ngôi lập nên triều Trần (1225), Cụ được tôn làm Thái Thượng Hoàng đầu tiên, cùng Thái sư Trần Thủ Độ định lập pháp độ, kỷ cương, thuế khóa và sổ bộ Đại Việt.",
-        cong_duc: "Miếu hiệu Trần Thái Tổ; kiến thiết nền tảng thái bình, đắp đê ngăn mặn, quy tụ hào kiệt bốn phương."
+        tieu_su: "Con trưởng Cụ Trần Lý (1184–1234). Giữ chức Phụ Quốc Thái Úy triều Lý, cùng Thái sư Trần Thủ Độ (em họ) mở đầu triều đại nhà Trần năm Ất Dậu (1225). Ngài làm Thái Thượng Hoàng nhiếp chính đầu tiên, định luật lệ Quốc triều Thông chế, chia cả nước làm 12 lộ, lập sổ hộ tịch và mở khoa thi Thái học sinh đầu tiên của nhà Trần (năm Nhâm Thìn 1232). Được tôn miếu hiệu là Thái Tổ Hoàng Đế.",
+        cong_duc: "Mở đầu vương triều Trần năm 1225, định lập kỷ cương pháp chế, chia 12 lộ và mở khoa thi Thái học sinh đầu tiên (1232)."
     },
     {
         id: "TK_04",
@@ -234,18 +260,18 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         chi_nhanh: "Chi 1 (An Sinh Vương & Hưng Đạo Vương)",
         truc_chinh: true,
         ho_ten: "An Sinh Vương Trần Liễu",
-        ten_hieu: "An Sinh Vương — Khâm Minh Đại Vương",
+        ten_hieu: "An Sinh Vương — Khâm Minh Đại Vương (1211 – 1251)",
         gioi_tinh: "Nam",
         ngay_sinh: "1211",
         con_song: false,
         ngay_mat_am: "01/04",
         ngay_mat_duong: "23/04/1251",
         vo_chong: "Thiện Đạo Quốc Mẫu; Thuận Thiên Công Chúa Lý Thị Oanh",
-        mo_phan: "Đền Cao An Phụ, thị xã Kinh Môn, tỉnh Hải Dương & Khu lăng mộ An Sinh, Đông Triều, Quảng Ninh",
+        mo_phan: "Đền Cao An Phụ, thị xã Kinh Môn, tỉnh Hải Dương & Khu lăng mộ Yên Sinh (An Sinh), Đông Triều, Quảng Ninh",
         danh_hieu: "An Sinh Vương — Thượng Tổ Nhánh Làng Nam & Nhánh Vạn Kiếp",
         so_vang: true,
-        tieu_su: "Con trưởng Thái Tổ Trần Thừa, anh ruột vua Trần Thái Tông. Được phong ấp tại vùng An Phụ, An Sinh, An Dưỡng, An Hưng, An Bang miền Đông Bắc, khai khẩn điền trang dựng nên phên giậu quốc phòng vững chãi. Ngài là thân phụ của Đức Thánh Trần Hưng Đạo Đại Vương, Tuệ Trung Thượng Sĩ Trần Tung và Cụ Tổ Trần Trí (thượng tổ Chi Họ Trần Làng Nam).",
-        cong_duc: "Khai cơ vùng Đông Bắc, sinh thành các bậc đại anh hùng và hiền triết kiệt xuất của dân tộc Đại Việt."
+        tieu_su: "Con trưởng Thượng hoàng Trần Thừa (1211–1251), anh ruột vua Trần Thái Tông. Ngài được phong thực ấp tại vùng Yên Sinh (Đông Triều, Quảng Ninh ngày nay), mở mang điền trang dựng nên phên giậu Đông Bắc, giữ trọn đại nghĩa quốc gia và dốc lòng tìm bậc kỳ tài nuôi dạy con trai là Trần Quốc Tuấn trở thành bậc đại anh hùng văn võ song toàn; đồng thời là thân phụ của Tuệ Trung Thượng Sĩ Trần Tung và Cụ Tổ Trần Trí (Thượng tổ Chi Họ Trần Làng Nam).",
+        cong_duc: "Khai cơ vùng Yên Sinh — Đông Bắc, giữ trọn đại nghĩa tông miếu, sinh thành và giáo dưỡng Đức Thánh Trần Hưng Đạo Đại Vương."
     },
     {
         id: "TT_05",
@@ -263,10 +289,10 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_duong: "05/05/1277",
         vo_chong: "Chiêu Thánh Hoàng Hậu (Lý Chiêu Hoàng); Thuận Thiên Hoàng Hậu (Lý Thị Oanh)",
         mo_phan: "Chiêu Lăng, Tam Đường, xã Tiến Đức, huyện Hưng Hà, tỉnh Thái Bình",
-        danh_hieu: "Hoàng Đế Khai Sáng Vương Triều Trần (1225 – 1258)",
+        danh_hieu: "Hoàng Đế Khai Quốc Vương Triều Trần (1218 – 1277)",
         so_vang: true,
-        tieu_su: "Vị Hoàng đế thứ nhất khai sáng vương triều Trần, tên húy Trần Cảnh (sinh 1218, băng hà 1277), trị vì 33 năm (1225–1258) và làm Thái Thượng Hoàng 19 năm (1258–1277). Ngài định lập luật pháp Hình Thư, mở khoa thi Thái học sinh, củng cố đê điều và trực tiếp cầm quân đại thắng quân xâm lược Mông Cổ lần thứ nhất (1258) tại Đông Bộ Đầu; đồng thời là bậc thiền gia lỗi lạc với tác phẩm 'Khóa Hư Lục'.",
-        cong_duc: "Khai sáng vương triều Đông A 175 năm hưng thịnh, đánh thắng đế quốc Mông Cổ lần thứ nhất, lập Quốc Học Viện và Giảng Võ Đường."
+        tieu_su: "Vị vua khai quốc vương triều Trần, tên húy Trần Cảnh (1218–1277), trị vì 33 năm (1225–1258) và làm Thái Thượng Hoàng 19 năm (1258–1277). Ngài cùng Thái sư Trần Thủ Độ lãnh đạo đại thắng quân xâm lược Nguyên Mông lần thứ nhất (1258), định ra chế độ Thái thượng hoàng ưu việt, ban bộ Quốc triều Hình luật, đắp đê Đỉnh Nhĩ trị thủy và đặt lệ thi Tam khôi (Trạng nguyên, Bảng nhãn, Thám hoa) năm Đinh Mùi (1247); tác giả kiệt tác thiền học 'Khóa Hư Lục'.",
+        cong_duc: "Khai quốc triều Trần, đại thắng Nguyên Mông lần thứ nhất (1258), định chế độ Thái thượng hoàng và đặt lệ thi Tam khôi (1247)."
     },
     {
         id: "TST_06",
@@ -284,10 +310,10 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_duong: "03/07/1290",
         vo_chong: "Nguyên Thánh Thiên Cảm Hoàng Hậu Trần Thị Thiều",
         mo_phan: "Dụ Lăng, Thái Đường, huyện Hưng Hà, tỉnh Thái Bình",
-        danh_hieu: "Hoàng Đế Nhân Hiếu — Chủ Trì Hội Nghị Diên Hồng (1258 – 1278)",
+        danh_hieu: "Hoàng Đế Nhân Hiếu — Lập Quốc Tử Viện & Đại Việt Sử Ký (1240 – 1290)",
         so_vang: true,
-        tieu_su: "Vị Hoàng đế thứ hai triều Trần, tên húy Trần Hoảng (sinh 1240, băng hà 1290), con trưởng vua Trần Thái Tông; trị vì 20 năm (1258–1278) và làm Thái Thượng Hoàng 12 năm (1278–1290). Ngài trọng dụng hiền tài, vun đắp tình hòa mục trong hoàng tộc, củng cố quốc phòng, khuyến khích vương hầu lập điền trang và cùng vua Trần Nhân Tông chủ trì Hội nghị Bình Than (1282), Hội nghị Diên Hồng (1285) đánh thắng quân Nguyên Mông.",
-        cong_duc: "Xây dựng khối đại đoàn kết toàn dân và tôn thất họ Trần vững như bàn thạch, đặt nền móng cho hai cuộc đại thắng Nguyên Mông 1285 và 1288."
+        tieu_su: "Vua thứ 2 triều Trần, tên húy Trần Hoảng (1240–1290), trị vì 20 năm (1258–1278) và làm Thái Thượng Hoàng 12 năm (1278–1290). Ngài nổi tiếng nhân từ, thương dân, hòa mục tôn thất, thành lập Quốc Tử Viện giảng dạy kinh sử, chỉ đạo Hàn lâm viện học sĩ Lê Văn Hưu biên soạn bộ quốc sử đầu tiên là 'Đại Việt Sử Ký' (hoàn thành năm 1272), và cùng Thượng hoàng, vua Nhân Tông, Hưng Đạo Vương đánh thắng giặc Nguyên Mông (1285, 1288).",
+        cong_duc: "Lập Quốc Tử Viện, chỉ đạo hoàn thành bộ quốc sử 'Đại Việt Sử Ký' (1272) và lãnh đạo thắng lợi kháng chiến chống Nguyên Mông."
     },
     {
         id: "TNT_07",
@@ -305,10 +331,10 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         ngay_mat_duong: "16/12/1308",
         vo_chong: "Khâm Từ Bảo Thánh Hoàng Hậu Trần Thị Trinh (con gái Hưng Đạo Đại Vương)",
         mo_phan: "Đức Lăng (Hưng Hà, Thái Bình) & Tháp Huệ Quang, Chùa Hoa Yên, Yên Tử, Quảng Ninh",
-        danh_hieu: "Đức Phật Hoàng Trần Nhân Tông — Sơ Tổ Thiền Phái Trúc Lâm Yên Tử",
+        danh_hieu: "Phật Hoàng Trần Nhân Tông — Sơ Tổ Thiền Phái Trúc Lâm Yên Tử (1258 – 1308)",
         so_vang: true,
-        tieu_su: "Vị Hoàng đế thứ ba triều Trần, tên húy Trần Khâm (1258–1308), trị vì 15 năm (1278–1293, niên hiệu Thiệu Bảo, Trùng Hưng) và làm Thái Thượng Hoàng 15 năm. Ngài là bậc minh quân hai lần trực tiếp lãnh đạo quân dân Đại Việt đánh tan đế quốc Nguyên Mông (1285, 1288). Khi đất nước thái bình, Ngài nhường ngôi cho con, lên núi Yên Tử xuất gia tu hành, hợp nhất các dòng thiền đương thời sáng lập ra Thiền phái Trúc Lâm Yên Tử mang đậm bản sắc dân tộc Việt Nam với tư tưởng 'Cư trần lạc đạo' (gắn đạo với đời, hộ quốc an dân), được hậu thế tôn xưng là Điều Ngự Giác Hoàng — Đức Phật Hoàng của Việt Nam.",
-        cong_duc: "Hai lần đại thắng quân Nguyên Mông bảo toàn non sông Đại Việt, sáng lập Thiền phái Trúc Lâm Yên Tử, để lại kiệt tác 'Cư Trần Lạc Đạo Phú'."
+        tieu_su: "Vua thứ 3 triều Trần, tên húy Trần Khâm (1258–1308), trị vì 15 năm (1278–1293, niên hiệu Thiệu Bảo, Trùng Hưng) và làm Thái Thượng Hoàng 15 năm. Ngài tổ chức Hội nghị Diên Hồng biểu trưng ý chí toàn dân đoàn kết, hai lần trực tiếp cầm quân đại thắng đế quốc Nguyên Mông (1285, 1288). Khi đất nước thái bình, Ngài nhường ngôi xuất gia tu hành tại núi Yên Tử, hợp nhất các dòng thiền sáng lập Thiền phái Trúc Lâm Yên Tử ('Cư trần lạc đạo') — vị Phật Hoàng của Việt Nam.",
+        cong_duc: "Tổ chức Hội nghị Diên Hồng, hai lần đại thắng Nguyên Mông (1285, 1288) và sáng lập Thiền phái Trúc Lâm Yên Tử."
     },
     {
         id: "TAT_08",
@@ -624,7 +650,7 @@ window.DEFAULT_MEMBERS_HO_TRAN = [
         mo_phan: "Đền Kiếp Bạc (TP. Chí Linh, Hải Dương) & Đền Bảo Lộc (Mỹ Lộc, Nam Định)",
         danh_hieu: "Đức Thánh Trần — Thiên Tài Quân Sự Kiệt Xuất Nhân Loại",
         so_vang: true,
-        tieu_su: "Con trai thứ ba An Sinh Vương Trần Liễu (sinh 1228, hóa thánh ngày 20/08 năm Canh Tý 1300). Quốc Công Tiết Chế thống lĩnh toàn quân Đại Việt, thiên tài quân sự kiệt xuất của nhân loại, ba lần góp công đánh thắng quân xâm lược Nguyên Mông (1258, 1285, 1288) với đại thắng Bạch Đằng Giang lịch sử; tác giả thiên cổ hùng văn 'Hịch Tướng Sĩ' và bộ binh pháp 'Binh Thư Yếu Lược'. Cả cuộc đời Ngài đặt lợi ích quốc gia dân tộc lên trên hết, gạt bỏ hiềm khích riêng tư để giữ vững đoàn kết nội bộ hoàng tộc và quân dân. Vì công đức cứu nước vĩ đại và tấm lòng trung nghĩa tuyệt đối, nhân dân Việt Nam tôn kính phong Ngài là Đức Thánh Trần (Cửu Thiên Vũ Đế), lập đền thờ phụng muôn đời tại Kiếp Bạc và khắp mọi miền Tổ quốc.",
+        tieu_su: "Con trai An Sinh Vương Trần Liễu (1228–1300). Quốc Công Tiết Chế thống lĩnh toàn quân Đại Việt đánh tan đế quốc Nguyên Mông năm 1285 (chiến thắng Chương Dương, Hàm Tử, Tây Kết, Vạn Kiếp) và năm 1288 (đại thắng Bạch Đằng Giang lịch sử), đồng thời góp công lớn từ cuộc kháng chiến lần thứ nhất (1258); tác giả thiên cổ hùng văn 'Hịch Tướng Sĩ' và bộ binh pháp 'Binh Thư Yếu Lược'. Cả cuộc đời Ngài đặt lợi ích quốc gia dân tộc lên trên hết, gạt bỏ hiềm khích riêng tư để giữ vững đoàn kết hoàng tộc và quân dân, được nhân dân Việt Nam muôn đời tôn phụng là Đức Thánh Trần (Cửu Thiên Vũ Đế).",
         cong_duc: "Ba lần đánh thắng đế quốc Nguyên Mông bảo toàn giang sơn Đại Việt, nêu gương đại đoàn kết và đại trung nghĩa muôn đời cho con cháu họ Trần và dân tộc Việt Nam."
     },
     {

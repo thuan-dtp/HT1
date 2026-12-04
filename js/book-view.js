@@ -304,7 +304,7 @@ class BookView {
     }
 
     renderSuKyTrieuTranSection() {
-        const sk = window.SU_KY_VUONG_TRIEU_TRAN || { chinh_su: [], vua_chinh_thong: [], vua_hau_tran: [] };
+        const sk = window.SU_KY_VUONG_TRIEU_TRAN || { chinh_su: [], vua_chinh_thong: [], vua_hau_tran: [], di_san_thoi_tran: [] };
 
         return `
             <section class="book-section" id="sec-sukytrieutran">
@@ -499,6 +499,30 @@ class BookView {
                             </table>
                         </div>
                     </div>
+
+                    <!-- PHẦN D: DI SẢN VĂN HÓA, QUÂN SỰ & QUỐC HỌC VĨ ĐẠI THỜI TRẦN (1225 – 1400) -->
+                    ${(sk.di_san_thoi_tran && sk.di_san_thoi_tran.length) ? `
+                        <div style="margin-top: 24px; padding-top: 18px; border-top: 1.5px dashed var(--border-warm);">
+                            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+                                <h4 style="font-family: var(--font-royal); font-size: 1.08rem; color: var(--text-dark); margin: 0;">
+                                    🏛️ Phần D — Di Sản Văn Hóa, Quân Sự &amp; Quốc Học Vĩ Đại Thời Trần (1225 – 1400)
+                                </h4>
+                                <button type="button" class="btn-royal-sm-outline" onclick="window.bookView.speakRoyalHistory('di_san')">🔊 Nghe Di Sản Thời Trần</button>
+                            </div>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px;">
+                                ${sk.di_san_thoi_tran.map(ds => `
+                                    <div style="background: var(--paper-alt); border: 1.5px solid var(--gold-primary); border-left: 4px solid var(--lacquer-primary); border-radius: 10px; padding: 14px 16px;">
+                                        <div style="font-family: var(--font-royal); font-weight: 700; font-size: 0.96rem; color: var(--text-dark); margin-bottom: 6px;">
+                                            ${ds.icon} ${ds.stt}. ${ds.tieu_de}
+                                        </div>
+                                        <p style="font-size: 0.89rem; line-height: 1.72; text-align: justify; margin: 0;">
+                                            ${ds.noi_dung}
+                                        </p>
+                                    </div>
+                                `).join("")}
+                            </div>
+                        </div>
+                    ` : ""}
                 </div>
             </section>
         `;
@@ -507,26 +531,32 @@ class BookView {
     speakRoyalHistory(mode = "all") {
         if (!window.ttsHelper) return;
         const partA = `Sử ký Vương triều Trần từ năm một nghìn hai trăm hai mươi lăm đến năm một nghìn bốn trăm: Nhà Trần vĩ đại, vừa có Phật, vừa có Thánh. ` +
-            `Thứ nhất, Đức Phật Hoàng, Vị Vua Hóa Phật: Chính là Hoàng đế Trần Nhân Tông, tên húy Trần Khâm, sinh năm một nghìn hai trăm năm mươi tám, hóa Phật năm một nghìn ba trăm linh tám, vua thứ ba triều Trần. Ngài hai lần trực tiếp lãnh đạo quân dân Đại Việt đánh tan đế quốc Nguyên Mông năm một nghìn hai trăm tám mươi lăm và một nghìn hai trăm tám mươi tám. Khi đất nước thái bình, Ngài nhường ngôi cho con, lên núi Yên Tử xuất gia tu hành, sáng lập Thiền phái Trúc Lâm Yên Tử mang đậm bản sắc dân tộc Việt Nam, lấy tư tưởng Cư trần lạc đạo làm kim chỉ nam, được tôn xưng là Điều Ngự Giác Hoàng Trần Nhân Tông, Đức Phật Hoàng của Việt Nam. ` +
-            `Thứ hai, Đức Thánh Trần, Vị Tướng Hóa Thánh: Chính là Quốc Công Tiết Chế Hưng Đạo Đại Vương Trần Quốc Tuấn, sinh năm một nghìn hai trăm hai mươi tám, mất năm một nghìn ba trăm, con trai An Sinh Vương Trần Liễu. Ngài là thiên tài quân sự kiệt xuất của nhân loại, ba lần góp công đánh thắng quân xâm lược Nguyên Mông, tác giả Hịch Tướng Sĩ và Binh Thư Yếu Lược. Cả cuộc đời Ngài đặt lợi ích quốc gia dân tộc lên trên hết, gạt bỏ hiềm khích riêng tư để giữ vững đoàn kết hoàng tộc và quân dân, được nhân dân Việt Nam tôn kính phong là Đức Thánh Trần, lập đền thờ phụng muôn đời khắp mọi miền Tổ quốc. ` +
+            `Thứ nhất, Đức Phật Hoàng, Vị Vua Hóa Phật: Chính là Hoàng đế Trần Nhân Tông, tên húy Trần Khâm, sinh năm một nghìn hai trăm năm mươi tám, hóa Phật năm một nghìn ba trăm linh tám, vua thứ ba triều Trần. Ngài tổ chức Hội nghị Diên Hồng, hai lần trực tiếp lãnh đạo quân dân Đại Việt đánh tan đế quốc Nguyên Mông năm một nghìn hai trăm tám mươi lăm và một nghìn hai trăm tám mươi tám. Khi đất nước thái bình, Ngài nhường ngôi cho con, lên núi Yên Tử xuất gia tu hành, sáng lập Thiền phái Trúc Lâm Yên Tử mang đậm bản sắc dân tộc Việt Nam, lấy tư tưởng Cư trần lạc đạo làm kim chỉ nam, được tôn xưng là Điều Ngự Giác Hoàng Trần Nhân Tông, Đức Phật Hoàng của Việt Nam. ` +
+            `Thứ hai, Đức Thánh Trần, Vị Tướng Hóa Thánh: Chính là Quốc Công Tiết Chế Hưng Đạo Đại Vương Trần Quốc Tuấn, sinh năm một nghìn hai trăm hai mươi tám, mất năm một nghìn ba trăm, con trai An Sinh Vương Trần Liễu. Ngài thống lĩnh toàn quân đánh tan đế quốc Nguyên Mông tại Chương Dương, Hàm Tử năm một nghìn hai trăm tám mươi lăm và đại thắng Bạch Đằng năm một nghìn hai trăm tám mươi tám, tác giả Hịch Tướng Sĩ và Binh Thư Yếu Lược, được nhân dân Việt Nam tôn phụng là Đức Thánh Trần. ` +
             `Ý nghĩa cho con cháu Họ Trần: Con cháu họ Trần lấy đức Từ Bi của Phật Hoàng để tu tâm dưỡng tính, lấy khí phách Trung Nghĩa của Đức Thánh Trần để giữ gia phong và phụng sự đất nước. `;
 
         const partB = `Bảy bộ chính sử biên chép về Vương triều Trần gồm: Một, Đại Việt Sử Ký Toàn Thư của Lê Văn Hưu, Phan Phu Tiên và Ngô Sĩ Liên. Hai, Khâm Định Việt Sử Thông Giám Cương Mục của Quốc sử quán triều Nguyễn. Ba, An Nam Chí Lược của Lê Tắc. Bốn, Việt Sử Tiêu Án của Ngô Thì Sĩ. Năm, Lịch Triều Hiến Chương Loại Chí của Phan Huy Chú. Sáu, Đại Việt Sử Lược. Và bảy, Dư Địa Chí cùng Bình Ngô Đại Cáo của Nguyễn Trãi. `;
 
         const partC = `Mười hai đời vua chính thống Vương triều Trần trị vì một trăm bảy mươi lăm năm gồm: ` +
-            `Một, Trần Thái Tông Trần Cảnh, trị vì ba mươi ba năm, khai sáng triều Trần, đại thắng Nguyên Mông lần một. ` +
-            `Hai, Trần Thánh Tông Trần Hoảng, trị vì hai mươi năm, trọng dụng hiền tài, củng cố quốc phòng. ` +
-            `Ba, Trần Nhân Tông Trần Khâm, trị vì mười lăm năm, đại thắng Nguyên Mông lần hai và ba, sáng lập Thiền phái Trúc Lâm Yên Tử. ` +
+            `Một, Trần Thái Tông Trần Cảnh, trị vì ba mươi ba năm, khai quốc triều Trần, đại thắng Nguyên Mông lần một, đặt lệ thi Tam khôi năm một nghìn hai trăm bốn mươi bảy. ` +
+            `Hai, Trần Thánh Tông Trần Hoảng, trị vì hai mươi năm, nhân từ thương dân, lập Quốc Tử Viện, chỉ đạo biên soạn bộ quốc sử Đại Việt Sử Ký năm một nghìn hai trăm bảy mươi hai. ` +
+            `Ba, Trần Nhân Tông Trần Khâm, trị vì mười lăm năm, tổ chức Hội nghị Diên Hồng, đại thắng Nguyên Mông lần hai và ba, sáng lập Thiền phái Trúc Lâm Yên Tử. ` +
             `Bốn, Trần Anh Tông Trần Thuyên, trị vì hai mươi mốt năm, giữ vững thái bình, mở mang Châu Ô, Châu Lý. ` +
             `Năm, Trần Minh Tông Trần Mạnh, trị vì mười lăm năm, duy trì kỷ cương văn hiến, trọng dụng danh nho Chu Văn An. ` +
             `Sáu, Trần Hiến Tông Trần Vượng, trị vì mười hai năm, giữ yên bờ cõi, phát triển nông nghiệp và giáo dục. ` +
-            `Bảy, Trần Dụ Tông Trần Hạo, trị vì hai mươi tám năm, thời kỳ đầu thịnh trị, cuối đời suy yếu. Ghi chú: Dương Nhật Lễ từ một nghìn ba trăm sáu mươi chín đến một nghìn ba trăm bảy mươi là người ngoại tộc cướp ngôi một năm, chính sử không tính vào mười hai đời vua họ Trần. ` +
+            `Bảy, Trần Dụ Tông Trần Hạo, trị vì hai mươi tám năm, thời kỳ đầu thịnh trị, cuối đời suy yếu. Ghi chú: Dương Nhật Lễ cướp ngôi một năm từ một nghìn ba trăm sáu mươi chín đến một nghìn ba trăm bảy mươi là người ngoại tộc, chính sử không tính vào mười hai đời vua họ Trần. ` +
             `Tám, Trần Nghệ Tông Trần Phủ, trị vì hai năm, dẹp loạn Dương Nhật Lễ, khôi phục cơ nghiệp họ Trần. ` +
             `Chín, Trần Duệ Tông Trần Kính, trị vì năm năm, trực tiếp cầm quân nam chinh, hy sinh nơi trận mạc. ` +
             `Mười, Trần Phế Đế Trần Hiện, trị vì mười một năm. ` +
             `Mười một, Trần Thuận Tông Trần Ngung, trị vì mười năm. ` +
             `Mười hai, Trần Thiếu Đế Trần An, trị vì hai năm, vị vua cuối cùng trước khi chuyển giao sang nhà Hồ năm một nghìn bốn trăm. ` +
-            `Tiếp nối là hai vị vua giai đoạn Hậu Trần sáu năm kháng chiến chống quân Minh từ một nghìn bốn trăm linh bảy đến một nghìn bốn trăm mười ba: Giản Định Đế Trần Ngỗi và Trùng Quang Đế Trần Quý Khoáng.`;
+            `Tiếp nối là hai vị vua giai đoạn Hậu Trần sáu năm kháng chiến chống quân Minh từ một nghìn bốn trăm linh bảy đến một nghìn bốn trăm mười ba: Giản Định Đế Trần Ngỗi và Trùng Quang Đế Trần Quý Khoáng. `;
+
+        const partD = `Di sản văn hóa, quân sự và quốc học vĩ đại thời Trần gồm bốn trụ cột chính thống: ` +
+            `Một, ba lần đại thắng đế quốc Nguyên Mông năm một nghìn hai trăm năm mươi tám, một nghìn hai trăm tám mươi lăm và một nghìn hai trăm tám mươi tám. ` +
+            `Hai, chính sách Ngụ binh ư nông, Khoan thư sức dân để làm kế sâu rễ bền gốc và đắp đê Đỉnh Nhĩ trị thủy. ` +
+            `Ba, nền quốc học rực rỡ với bộ quốc sử đầu tiên Đại Việt Sử Ký năm một nghìn hai trăm bảy mươi hai, kỳ thi Tam khôi năm một nghìn hai trăm bốn mươi bảy và phát triển chữ Nôm. ` +
+            `Bốn, tư tưởng văn hóa kết tinh qua Thiền phái Trúc Lâm Yên Tử của Phật Hoàng Trần Nhân Tông và tinh thần trung nghĩa của Đức Thánh Trần.`;
 
         if (mode === "phat_thanh") {
             window.ttsHelper.speak("Sử Ký Triều Trần — Vừa Có Phật, Vừa Có Thánh", partA);
@@ -534,8 +564,10 @@ class BookView {
             window.ttsHelper.speak("7 Bộ Chính Sử Biên Chép Về Vương Triều Trần", partB);
         } else if (mode === "cac_doi_vua") {
             window.ttsHelper.speak("12 Đời Vua Chính Thống Triều Trần & 2 Vua Hậu Trần", partC);
+        } else if (mode === "di_san") {
+            window.ttsHelper.speak("Di Sản Văn Hóa, Quân Sự & Quốc Học Thời Trần", partD);
         } else {
-            window.ttsHelper.speak("Sử Ký Vương Triều Trần (1225 – 1400)", partA + partB + partC);
+            window.ttsHelper.speak("Sử Ký Vương Triều Trần (1225 – 1400)", partA + partB + partC + partD);
         }
     }
 }
